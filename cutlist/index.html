@@ -58,21 +58,25 @@ const formulas={
 'هوایی':'کف زیر بغل‌ها؛ بغل = ارتفاع کل − ۱٫۶؛ سقف بین بغل‌ها با عمق ۲ سانتی کمتر؛ پشت داخل شیار با کاهش ۱٫۷ از عرض و ۰٫۸ از ارتفاع؛ سقف میانی، طبقه و فیتینگ.',
 'ایستاده':'کف و سقف روی بغل‌ها؛ بغل = ارتفاع کل − ۳٫۲؛ سقف میانی؛ طبقات با عمق ۳ سانتی کمتر؛ پشت روی لبه‌ها.',
 'سفارشی':'یونیت سفارشی با قطعات قابل تعریف و ویرایش دستی.'};
-function makeParts(type,w,h,d,s,drawerCount=0,drawerWidth=18){
+function makeParts(type,w,h,d,s){
 let a=w-3.2,p=[];
-if(type==='زمینی'){p=[['کف',1,w,d],['بغل',2,h-1.6,d],['وادار بالا',2,a,6],['پشت ۳ میل',1,w,h],['طبقه',s,a,d-3]];for(let k=0;k<drawerCount;k++)p.push(['کشو '+(k+1),1,w-9.1,drawerWidth]);}
+if(type==='زميني'){p=[['کف',1,w,d],['بغل',2,h-1.6,d],['وادار بالا',2,a,6],['پشت ۳ میل',1,w,h],['طبقه',s,a,d-3]];}
+if(type==='زمینی'){p=[['کف',1,w,d],['بغل',2,h-1.6,d],['وادار بالا',2,a,6],['پشت ۳ میل',1,w,h],['طبقه',s,a,d-3]];}
 if(type==='هوایی')p=[['کف',1,w,d],['بغل',2,h-1.6,d],['سقف',1,a,d-2],['سقف میانی',1,a,d-2],['پشت ۳ میل',1,w-1.7,h-.8],['طبقه',s,a,d-3],['فیتینگ دیواری',1,a,8]];
 if(type==='ایستاده')p=[['کف',1,w,d],['سقف',1,w,d],['بغل',2,h-3.2,d],['سقف میانی',1,a,d],['پشت ۳ میل',1,w,h],['طبقه',s,a,d-3]];
 return p.filter(x=>x[1]>0).map(x=>({name:x[0],qty:x[1],length:+x[2].toFixed(1),width:+x[3].toFixed(1)}));
 }
 function selectType(t){selectedType=t;document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('active',b.dataset.type===t));$('formulaHint').textContent=formulas[t]}
 document.querySelectorAll('#types button').forEach(b=>b.onclick=()=>selectType(b.dataset.type));
+function renderDrawerSettings(){let count=Math.max(0,Math.min(20,Math.floor(+$('drawerCount').value||0)));let box=$('drawerSettings');if(!box)return;if(selectedType!=='زمینی'||!count){box.classList.add('hidden');box.innerHTML='';return}box.classList.remove('hidden');box.innerHTML='<b>تنظیم جداگانه هر کشو</b><div class="small" style="margin:6px 0 10px">عمق بغل و ارتفاع بدنه هر کشو مستقل است؛ جلو و عقب با فرمول عرض یونیت محاسبه می‌شود.</div>'+Array.from({length:count},(_,i)=>'<div style="padding:9px 0;border-top:1px solid var(--line)"><b>کشو '+(i+1)+'</b><div class="grid" style="margin-top:7px"><div class="field"><label>عمق بغل کشو (cm)</label><input type="number" step=".1" id="drawerDepth'+i+'" value="'+(+$('depth').value||50)+'"></div><div class="field"><label>ارتفاع بدنه کشو (cm)</label><input type="number" step=".1" id="drawerHeight'+i+'" value="'+(+$('drawerWidth').value||18)+'"></div></div></div>').join('')}
+$('drawerCount').addEventListener('input',renderDrawerSettings);$('drawerWidth').addEventListener('change',renderDrawerSettings);$('depth').addEventListener('input',renderDrawerSettings);
 function addUnit(){let w=+$('width').value,h=+$('height').value,d=+$('depth').value,s=Math.max(0,+$('shelves').value||0);if(!w||!h||!d||w<=0||h<=0||d<=0){alert('لطفاً عرض، ارتفاع و عمق معتبر وارد کن.');return}
 let dc=selectedType==='زمینی'?Math.max(0,Math.min(20,Math.floor(+$('drawerCount').value||0))):0,dw=+$('drawerWidth').value||18;
-let parts=selectedType==='سفارشی'?[{name:'قطعه جدید',qty:1,length:w,width:d}]:makeParts(selectedType,w,h,d,s,dc,dw);
-units.push({id:Date.now()+Math.random(),name:$('unitName').value.trim()||selectedType+' '+(units.length+1),type:selectedType,w,h,d,s,drawerCount:dc,drawerWidth:dw,door:$('door').value,note:$('unitNote').value,parts});
+let parts=selectedType==='سفارشی'?[{name:'قطعه جدید',qty:1,length:w,width:d}]:makeParts(selectedType,w,h,d,s);
+let drawerSpecs=[];for(let k=0;k<dc;k++){let side=+($('drawerDepth'+k)?.value||d),dh=+($('drawerHeight'+k)?.value||dw),front=+(w-9.1).toFixed(1);drawerSpecs.push({depth:side,height:dh,frontLength:front});parts.push({name:'کشو '+(k+1)+' - بغل',qty:2,length:+side.toFixed(1),width:+dh.toFixed(1)},{name:'کشو '+(k+1)+' - جلو و عقب',qty:2,length:front,width:+dh.toFixed(1)},{name:'کشو '+(k+1)+' - کف ۳ میل',qty:1,length:+(front+1.5).toFixed(1),width:+(side-1.7).toFixed(1)});}
+units.push({id:Date.now()+Math.random(),name:$('unitName').value.trim()||selectedType+' '+(units.length+1),type:selectedType,w,h,d,s,drawerCount:dc,drawerWidth:dw,drawerSpecs,door:$('door').value,note:$('unitNote').value,parts});
 $('unitName').value='';$('unitNote').value='';render();}
-$('addUnit').onclick=addUnit;$('drawerCount').value=0;renderDrawerSettings();
+$('addUnit').onclick=addUnit;$('drawerCount').addEventListener('input',renderDrawerSettings);$('drawerWidth').addEventListener('change',renderDrawerSettings);$('depth').addEventListener('input',renderDrawerSettings);renderDrawerSettings();
 function render(){ $('unitCount').textContent=units.length+' یونیت';let root=$('units');if(!units.length){root.innerHTML='<div class="empty">هنوز یونیتی به پروژه اضافه نشده است.</div>';return}
 root.innerHTML=units.map((u,i)=>'<div class="unit-card"><div class="unit-head"><div><div class="unit-name">'+esc(u.name)+'</div><div class="small">'+esc(u.type)+' · '+fmt(u.w)+' × '+fmt(u.h)+' × '+fmt(u.d)+' cm · درب: '+esc(u.door)+'</div></div><span class="pill">'+u.parts.length+' ردیف قطعه</span></div><div class="table-wrap"><table><thead><tr><th>قطعه</th><th>تعداد</th><th>طول</th><th>عرض</th><th>عملیات</th></tr></thead><tbody>'+u.parts.map((p,j)=>'<tr><td>'+esc(p.name)+'</td><td class="num">'+p.qty+'</td><td class="num">'+fmt(p.length)+'</td><td class="num">'+fmt(p.width)+'</td><td><button class="light" style="padding:6px 9px" onclick="editPart('+i+','+j+')">ویرایش</button> <button class="danger" style="padding:7px 10px;font-size:12px" onclick="removePart('+i+','+j+')">✕ حذف قطعه</button></td></tr>').join('')+'</tbody></table></div><div class="small" style="margin-top:8px">'+(u.note?'یادداشت: '+esc(u.note):'بدون یادداشت')+'</div><div class="actions noprint" style="margin-top:10px"><button class="light" onclick="addPart('+i+')">＋ افزودن قطعه</button><button class="light" onclick="printOne('+i+')">چاپ این یونیت</button><button class="danger" onclick="removeUnit('+i+')">حذف یونیت</button></div></div>').join('')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
