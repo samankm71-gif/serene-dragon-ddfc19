@@ -29,11 +29,11 @@
 <div class="field"><label>عمق (سانتی‌متر)</label><input id="depth" type="number" step=".1" value="55"></div>
 <div class="field"><label>تعداد طبقات</label><input id="shelves" type="number" min="0" step="1" value="1"></div>
 <div class="field"><label>تعداد کشو (فقط یونیت زمینی)</label><input id="drawerCount" type="number" min="0" max="20" step="1" value="0"></div>
-<div class="field"><label>عرض هر کشو (سانتی‌متر)</label><select id="drawerWidth"><option value="17">۱۷</option><option value="18" selected>۱۸</option></select></div>
+<div class="field"><label>ارتفاع پیش‌فرض کشو (سانتی‌متر)</label><select id="drawerWidth"><option value="17">۱۷</option><option value="18" selected>۱۸</option></select></div>
 <div class="field"><label>نوع درب</label><select id="door"><option>بدون درب</option><option>معمولی لولایی</option><option>جکی تک‌تکه</option><option>جکی دو‌تکه</option><option>جکی سه‌تکه</option><option>کتابی دو لنگه</option><option>سفارشی</option></select></div>
 </div>
 <div class="field" style="margin-top:10px"><label>توضیحات مونتاژ / محل یونیت</label><input id="unitNote" placeholder="مثلاً سمت راست سینک، برش لوله و ..."></div>
-<div class="hint" id="formulaHint">فرمول استاندارد یونیت زمینی: کف کامل، بغل‌ها با ارتفاع منهای ۱٫۶، دو وادار ۶ سانتی، پشت روی لبه و طبقه با عمق ۳ سانتی کمتر.</div>
+<div id="drawerSettings" class="hint hidden" style="background:#fbfdfb;border:1px solid var(--line);color:var(--ink)"></div>\n<div class="hint" id="formulaHint">فرمول استاندارد یونیت زمینی: کف کامل، بغل‌ها با ارتفاع منهای ۱٫۶، دو وادار ۶ سانتی، پشت روی لبه و طبقه با عمق ۳ سانتی کمتر.</div>
 <div class="actions" style="margin-top:13px"><button class="primary" id="addUnit">＋ افزودن یونیت به پروژه</button></div>
 </section>
 <section class="card">
@@ -72,7 +72,7 @@ let dc=selectedType==='زمینی'?Math.max(0,Math.min(20,Math.floor(+$('drawerC
 let parts=selectedType==='سفارشی'?[{name:'قطعه جدید',qty:1,length:w,width:d}]:makeParts(selectedType,w,h,d,s,dc,dw);
 units.push({id:Date.now()+Math.random(),name:$('unitName').value.trim()||selectedType+' '+(units.length+1),type:selectedType,w,h,d,s,drawerCount:dc,drawerWidth:dw,door:$('door').value,note:$('unitNote').value,parts});
 $('unitName').value='';$('unitNote').value='';render();}
-$('addUnit').onclick=addUnit;
+$('addUnit').onclick=addUnit;$('drawerCount').value=0;renderDrawerSettings();
 function render(){ $('unitCount').textContent=units.length+' یونیت';let root=$('units');if(!units.length){root.innerHTML='<div class="empty">هنوز یونیتی به پروژه اضافه نشده است.</div>';return}
 root.innerHTML=units.map((u,i)=>'<div class="unit-card"><div class="unit-head"><div><div class="unit-name">'+esc(u.name)+'</div><div class="small">'+esc(u.type)+' · '+fmt(u.w)+' × '+fmt(u.h)+' × '+fmt(u.d)+' cm · درب: '+esc(u.door)+'</div></div><span class="pill">'+u.parts.length+' ردیف قطعه</span></div><div class="table-wrap"><table><thead><tr><th>قطعه</th><th>تعداد</th><th>طول</th><th>عرض</th><th>عملیات</th></tr></thead><tbody>'+u.parts.map((p,j)=>'<tr><td>'+esc(p.name)+'</td><td class="num">'+p.qty+'</td><td class="num">'+fmt(p.length)+'</td><td class="num">'+fmt(p.width)+'</td><td><button class="light" style="padding:6px 9px" onclick="editPart('+i+','+j+')">ویرایش</button> <button class="danger" style="padding:7px 10px;font-size:12px" onclick="removePart('+i+','+j+')">✕ حذف قطعه</button></td></tr>').join('')+'</tbody></table></div><div class="small" style="margin-top:8px">'+(u.note?'یادداشت: '+esc(u.note):'بدون یادداشت')+'</div><div class="actions noprint" style="margin-top:10px"><button class="light" onclick="addPart('+i+')">＋ افزودن قطعه</button><button class="light" onclick="printOne('+i+')">چاپ این یونیت</button><button class="danger" onclick="removeUnit('+i+')">حذف یونیت</button></div></div>').join('')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
