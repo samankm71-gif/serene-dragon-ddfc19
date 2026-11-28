@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17251f"><title>زیباسازان | محاسبه و ریز قطعات</title>
+<style>
+:root{--green:#168653;--deep:#17251f;--ink:#202a25;--muted:#758078;--line:#e4eae6;--bg:#f4f7f5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 15px;font-weight:700}.app{max-width:980px;margin:auto;padding:14px}.top{background:var(--deep);color:#fff;border-radius:20px;padding:19px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:23px;font-weight:900;letter-spacing:1px}.brand span{color:#52c78b}.sub{color:#b6c8bd;font-size:12px;margin-top:6px}.tag{border:1px solid #47745b;color:#b9e8cc;border-radius:30px;padding:7px 10px;font-size:11px;white-space:nowrap}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 3px 14px #183b2810}.section-title{font-size:15px;font-weight:800;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;color:#69756d;font-size:12px;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5df;background:#fbfdfb;border-radius:11px;padding:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.types{display:flex;gap:7px;flex-wrap:wrap}.types button{background:#f0f4f1;color:#4b5a50;flex:1}.types button.active{background:var(--deep);color:#fff}.primary{background:var(--green);color:white}.dark{background:var(--deep);color:#fff}.light{background:#edf3ef;color:#30463a}.danger{background:#fff0ef;color:#b33d36}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.unit-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.unit-name{font-weight:800}.small{font-size:11px;color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:11px;color:#718077;background:#f7faf8}td{font-size:13px}.num{font-variant-numeric:tabular-nums}.unit-card{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}.pill{display:inline-block;background:#e8f5ed;color:#147346;padding:5px 9px;border-radius:30px;font-size:11px}.empty{text-align:center;color:#89958d;padding:25px}.foot{font-size:11px;color:#7a867e;text-align:center;padding:10px}.hidden{display:none!important}.hint{background:#f1f7f3;border-radius:12px;padding:11px;color:#4c6556;font-size:12px;line-height:1.9;margin-top:10px}
+@media(min-width:700px){.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.app{padding:24px}.card{padding:20px}}
+@media print{body{background:#fff}.app,.top,.noprint{display:none!important}#printArea{display:block!important;color:#111;font-family:Tahoma,Arial,sans-serif} .printpage{page-break-after:always;padding:10mm} .printpage h2{margin:0 0 8px}.printpage table{min-width:0}.printpage th,.printpage td{border:1px solid #aaa}.printmeta{line-height:2;font-size:12px;margin-bottom:15px}.sign{display:flex;justify-content:space-between;margin-top:45px}.printpage .small{color:#333}}
+</style></head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand"><span>Z</span>IBASAZAN</div><div class="sub">سیستم محاسبه و ریز قطعات کابینت</div></div><div class="tag">CUT LIST · نسخه آزمایشی</div></header>
+<section class="card">
+<h3 class="section-title">مشخصات پروژه</h3>
+<div class="grid">
+<div class="field"><label>نام پروژه / مشتری</label><input id="projectName" placeholder="مثلاً پروژه آقای احمدی"></div>
+<div class="field"><label>تاریخ</label><input id="projectDate" type="date"></div>
+<div class="field" style="grid-column:1/-1"><label>آدرس پروژه</label><input id="projectAddress" placeholder="آدرس محل اجرا"></div>
+</div></section>
+<section class="card">
+<h3 class="section-title">افزودن یونیت جدید</h3>
+<div class="types" id="types"><button data-type="زمینی" class="active">زمینی</button><button data-type="هوایی">هوایی</button><button data-type="ایستاده">ایستاده</button><button data-type="سفارشی">سفارشی</button></div>
+<div class="grid three" style="margin-top:14px">
+<div class="field"><label>نام / شماره یونیت</label><input id="unitName" placeholder="مثلاً کابینت زیر سینک"></div>
+<div class="field"><label>عرض (سانتی‌متر)</label><input id="width" type="number" step=".1" value="90"></div>
+<div class="field"><label>ارتفاع (سانتی‌متر)</label><input id="height" type="number" step=".1" value="72.6"></div>
+<div class="field"><label>عمق (سانتی‌متر)</label><input id="depth" type="number" step=".1" value="55"></div>
+<div class="field"><label>تعداد طبقات</label><input id="shelves" type="number" min="0" step="1" value="1"></div>
+<div class="field"><label>نوع درب</label><select id="door"><option>بدون درب</option><option>معمولی لولایی</option><option>جکی تک‌تکه</option><option>جکی دو‌تکه</option><option>جکی سه‌تکه</option><option>کتابی دو لنگه</option><option>سفارشی</option></select></div>
+</div>
+<div class="field" style="margin-top:10px"><label>توضیحات مونتاژ / محل یونیت</label><input id="unitNote" placeholder="مثلاً سمت راست سینک، برش لوله و ..."></div>
+<div class="hint" id="formulaHint">فرمول استاندارد یونیت زمینی: کف کامل، بغل‌ها با ارتفاع منهای ۱٫۶، دو وادار ۶ سانتی، پشت روی لبه و طبقه با عمق ۳ سانتی کمتر.</div>
+<div class="actions" style="margin-top:13px"><button class="primary" id="addUnit">＋ افزودن یونیت به پروژه</button></div>
+</section>
+<section class="card">
+<div class="unit-head"><h3 class="section-title" style="margin:0">یونیت‌های پروژه</h3><span class="pill" id="unitCount">۰ یونیت</span></div>
+<div id="units"><div class="empty">هنوز یونیتی به پروژه اضافه نشده است.</div></div>
+</section>
+<section class="card noprint">
+<h3 class="section-title">ذخیره و خروجی</h3>
+<div class="actions">
+<button class="primary" id="save">ذخیره روی این دستگاه</button><button class="light" id="load">بازیابی ذخیره</button><button class="light" id="export">خروجی فایل پروژه</button><button class="light" id="importBtn">ورود فایل پروژه</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"><button class="dark" id="printAll">چاپ کل پروژه / PDF</button>
+</div>
+<p class="small" style="line-height:1.9;margin-bottom:0">اطلاعات فعلاً در حافظه همین مرورگر ذخیره می‌شود و بین گوشی و کامپیوتر همگام نیست. برای انتقال پروژه از خروجی فایل استفاده کن. در چاپ، گزینه «ذخیره به‌صورت PDF» را انتخاب کن.</p>
+</section>
+<div class="foot">ZIBASAZAN · طراحی و اجرای فضاهای داخلی</div>
+</div>
+<div id="printArea" class="hidden"></div>
+<script>
+const $=id=>document.getElementById(id);let selectedType='زمینی',units=[],editing=null;
+const fmt=n=>Number(n).toFixed(1).replace(/\.0$/,'');
+const formulas={
+'زمینی':'کف کامل زیر بغل‌ها؛ بغل = ارتفاع کل − ۱٫۶؛ دو وادار ۶ سانتی؛ طبقه با عمق ۳ سانتی کمتر؛ پشت روی لبه‌ها.',
+'هوایی':'کف زیر بغل‌ها؛ بغل = ارتفاع کل − ۱٫۶؛ سقف بین بغل‌ها با عمق ۲ سانتی کمتر؛ پشت داخل شیار با کاهش ۱٫۷ از عرض و ۰٫۸ از ارتفاع؛ سقف میانی، طبقه و فیتینگ.',
+'ایستاده':'کف و سقف روی بغل‌ها؛ بغل = ارتفاع کل − ۳٫۲؛ سقف میانی؛ طبقات با عمق ۳ سانتی کمتر؛ پشت روی لبه‌ها.',
+'سفارشی':'یونیت سفارشی با قطعات قابل تعریف و ویرایش دستی.'};
+function makeParts(type,w,h,d,s){
+let a=w-3.2,p=[];
+if(type==='زمینی')p=[['کف',1,w,d],['بغل',2,h-1.6,d],['وادار بالا',2,a,6],['پشت ۳ میل',1,w,h],['طبقه',s,a,d-3]];
+if(type==='هوایی')p=[['کف',1,w,d],['بغل',2,h-1.6,d],['سقف',1,a,d-2],['سقف میانی',1,a,d-2],['پشت ۳ میل',1,w-1.7,h-.8],['طبقه',s,a,d-3],['فیتینگ دیواری',1,a,8]];
+if(type==='ایستاده')p=[['کف',1,w,d],['سقف',1,w,d],['بغل',2,h-3.2,d],['سقف میانی',1,a,d],['پشت ۳ میل',1,w,h],['طبقه',s,a,d-3]];
+return p.filter(x=>x[1]>0).map(x=>({name:x[0],qty:x[1],length:+x[2].toFixed(1),width:+x[3].toFixed(1)}));
+}
+function selectType(t){selectedType=t;document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('active',b.dataset.type===t));$('formulaHint').textContent=formulas[t]}
+document.querySelectorAll('#types button').forEach(b=>b.onclick=()=>selectType(b.dataset.type));
+function addUnit(){let w=+$('width').value,h=+$('height').value,d=+$('depth').value,s=Math.max(0,+$('shelves').value||0);if(!w||!h||!d||w<=0||h<=0||d<=0){alert('لطفاً عرض، ارتفاع و عمق معتبر وارد کن.');return}
+let parts=selectedType==='سفارشی'?[{name:'قطعه جدید',qty:1,length:w,width:d}]:makeParts(selectedType,w,h,d,s);
+units.push({id:Date.now()+Math.random(),name:$('unitName').value.trim()||selectedType+' '+(units.length+1),type:selectedType,w,h,d,s,door:$('door').value,note:$('unitNote').value,parts});
+$('unitName').value='';$('unitNote').value='';render();}
+$('addUnit').onclick=addUnit;
+function render(){ $('unitCount').textContent=units.length+' یونیت';let root=$('units');if(!units.length){root.innerHTML='<div class="empty">هنوز یونیتی به پروژه اضافه نشده است.</div>';return}
+root.innerHTML=units.map((u,i)=>'<div class="unit-card"><div class="unit-head"><div><div class="unit-name">'+esc(u.name)+'</div><div class="small">'+esc(u.type)+' · '+fmt(u.w)+' × '+fmt(u.h)+' × '+fmt(u.d)+' cm · درب: '+esc(u.door)+'</div></div><span class="pill">'+u.parts.length+' ردیف قطعه</span></div><div class="table-wrap"><table><thead><tr><th>قطعه</th><th>تعداد</th><th>طول</th><th>عرض</th><th>عملیات</th></tr></thead><tbody>'+u.parts.map((p,j)=>'<tr><td>'+esc(p.name)+'</td><td class="num">'+p.qty+'</td><td class="num">'+fmt(p.length)+'</td><td class="num">'+fmt(p.width)+'</td><td><button class="light" style="padding:6px 9px" onclick="editPart('+i+','+j+')">ویرایش</button> <button class="danger" style="padding:6px 9px" onclick="removePart('+i+','+j+')">حذف</button></td></tr>').join('')+'</tbody></table></div><div class="small" style="margin-top:8px">'+(u.note?'یادداشت: '+esc(u.note):'بدون یادداشت')+'</div><div class="actions noprint" style="margin-top:10px"><button class="light" onclick="addPart('+i+')">＋ افزودن قطعه</button><button class="light" onclick="printOne('+i+')">چاپ این یونیت</button><button class="danger" onclick="removeUnit('+i+')">حذف یونیت</button></div></div>').join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.editPart=(i,j)=>{let p=units[i].parts[j],n=prompt('نام قطعه:',p.name);if(n===null)return;let q=prompt('تعداد:',p.qty);if(q===null)return;let l=prompt('طول (سانتی‌متر):',p.length);if(l===null)return;let w=prompt('عرض (سانتی‌متر):',p.width);if(w===null)return;Object.assign(p,{name:n,qty:+q,length:+l,width:+w});render()};
+window.removePart=(i,j)=>{if(confirm('این قطعه حذف شود؟')){units[i].parts.splice(j,1);render()}};
+window.addPart=i=>{let name=prompt('نام قطعه جدید:','قطعه جدید');if(!name)return;let qty=+(prompt('تعداد:','1')||1),l=+(prompt('طول:','0')||0),w=+(prompt('عرض:','0')||0);units[i].parts.push({name,qty,length:l,width:w});render()};
+window.removeUnit=i=>{if(confirm('این یونیت از پروژه حذف شود؟')){units.splice(i,1);render()}};
+function meta(){return {name:$('projectName').value,date:$('projectDate').value,address:$('projectAddress').value}}
+function payload(){return {version:2,meta:meta(),units}}
+function apply(data){$('projectName').value=data.meta?.name||'';$('projectDate').value=data.meta?.date||'';$('projectAddress').value=data.meta?.address||'';units=Array.isArray(data.units)?data.units:[];render()}
+$('save').onclick=()=>{localStorage.setItem('zibasazan_cutlist_project',JSON.stringify(payload()));alert('پروژه در همین مرورگر ذخیره شد.')};
+$('load').onclick=()=>{let x=localStorage.getItem('zibasazan_cutlist_project');if(!x){alert('ذخیره‌ای پیدا نشد.');return}try{apply(JSON.parse(x));alert('پروژه بازیابی شد.')}catch(e){alert('فایل ذخیره خراب است.')}};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zibasazan-project.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{apply(JSON.parse(await f.text()))}catch(err){alert('فایل پروژه معتبر نیست.')}e.target.value=''};
+function printDoc(list){let m=meta();$('printArea').innerHTML=list.map((u,i)=>'<section class="printpage"><h2>زیباسازان | برگه ریز قطعات</h2><div class="printmeta">پروژه: '+esc(m.name||'—')+'<br>آدرس: '+esc(m.address||'—')+'<br>تاریخ: '+esc(m.date||'—')+'<br>یونیت: '+esc(u.name)+' | نوع: '+esc(u.type)+' | ابعاد: '+fmt(u.w)+' × '+fmt(u.h)+' × '+fmt(u.d)+' سانتی‌متر<br>نوع درب: '+esc(u.door)+'<br>توضیحات: '+esc(u.note||'—')+'</div><table><thead><tr><th>ردیف</th><th>نام قطعه</th><th>تعداد</th><th>طول (cm)</th><th>عرض (cm)</th></tr></thead><tbody>'+u.parts.map((p,j)=>'<tr><td>'+(j+1)+'</td><td>'+esc(p.name)+'</td><td>'+p.qty+'</td><td>'+fmt(p.length)+'</td><td>'+fmt(p.width)+'</td></tr>').join('')+'</tbody></table><div class="sign"><span>تحویل‌دهنده: ................</span><span>نصاب / امضا: ................</span></div></section>').join('');$('printArea').classList.remove('hidden');window.print();setTimeout(()=>$('printArea').classList.add('hidden'),700)}
+window.printOne=i=>printDoc([units[i]]);
+$('printAll').onclick=()=>{if(!units.length){alert('اول حداقل یک یونیت اضافه کن.');return}printDoc(units)};
+$('projectDate').value=new Date().toISOString().slice(0,10);
+</script></body></html>
