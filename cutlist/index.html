@@ -150,7 +150,8 @@ function downloadSmartCutCSV(category){
  const rows=smartCutRows(category);
  if(!rows.length){alert('برای این دسته قطعه‌ای جهت خروجی وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
- // SmartCUT import: keep the quantity visible in Description; leave Qty and all other optional fields empty.
+ // SmartCUT Pro CSV: columns are part number, blank, length, width, quantity, then three blank optional fields.
+ const csv=rows.map((r,i)=>[i+1,'',num(r.length)+' cm',num(r.width)+' cm',r.qty,'','',''].join(',')).join('\\r\\n');
  const csv=rows.map((r,i)=>[i+1,'',num(r.length)+' cm',num(r.width)+' cm','','Y','تعداد: '+r.qty,''].join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
