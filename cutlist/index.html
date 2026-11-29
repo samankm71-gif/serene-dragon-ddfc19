@@ -152,7 +152,7 @@ function downloadSmartCutCSV(category){
  const num=n=>String(Number(n.toFixed(3)));
  // SmartCUT import: No, Description, Length, Width, Qty, Turn, Material, Part code.
  // Keep Description and optional fields empty; Qty is read directly from each part.
- const csv=rows.map((r,i)=>[i+1,'',num(r.length)+' cm',num(r.width)+' cm',r.qty,'Y','',''].join(',')).join('\r\n');
+ const csv=rows.map((r,i)=>[i+1,'\u00A0',num(r.length)+' cm',num(r.width)+' cm',r.qty,'Y','',''].join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=({16:'zibasazan-MDF-16mm.csv',3:'zibasazan-MDF-3mm.csv'})[category];
