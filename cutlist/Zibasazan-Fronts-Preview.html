@@ -39,7 +39,7 @@ function edgeUI(r){
   if(state==='نوار')out+='<path class="edge-band" d="'+sides[side]+'"/>';
   else if(state==='شیار'){let ticks='';if(side==='top'||side==='bottom'){const yy=side==='top'?y:y+rh;for(let xx=x+3;xx<x+rw-1;xx+=5)ticks+='<path d="M'+xx+' '+(yy-3)+' v6"/>';}else{const xx=side==='left'?x:x+rw;for(let yy=y+3;yy<y+rh-1;yy+=5)ticks+='<path d="M'+(xx-3)+' '+yy+' h6"/>';}out+='<g class="edge-groove">'+ticks+'</g>';}
   else if(state==='فارسی'){const mx=side==='top'||side==='bottom'?x+rw/2:(side==='left'?x:x+rw),my=side==='top'?y-3:side==='bottom'?y+rh+9:y+rh/2;out+='<text class="edge-f" x="'+mx+'" y="'+my+'" text-anchor="middle">F</text>';}
-  out+='<path class="edge-hit" d="'+sides[side]+'" onclick="cycleEdge('+r.id+',\\''+side+'\\')"/>';
+  out+='<path class="edge-hit" d="'+sides[side]+'" onclick="cycleEdge('+r.id+',\''+side+'\')"/>';
  }
  return out+'</svg>';
 }
