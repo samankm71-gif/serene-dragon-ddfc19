@@ -137,24 +137,21 @@ function smartCutCategory(unit,part){
  return /۳\s*میل|3\s*میل|3mm/i.test(String(part.name||''))?'3':'16';
 }
 function smartCutRows(category){
- const map=new Map();
+ const rows=[];
  units.forEach(unit=>(unit.parts||[]).forEach(part=>{
   if(smartCutCategory(unit,part)!==category)return;
   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
-  const edges=part.edges||{},edgeKey=['top','right','bottom','left'].map(k=>edges[k]||'').join('|');
-  const key=[length.toFixed(3),width.toFixed(3),edgeKey].join('|');
-  if(!map.has(key))map.set(key,{length,width,qty:0});
-  map.get(key).qty+=qty;
+  rows.push({length,width,qty});
  }));
- return [...map.values()];
+ return rows;
 }
 function downloadSmartCutCSV(category){
  const rows=smartCutRows(category);
  if(!rows.length){alert('برای این دسته قطعه‌ای جهت خروجی وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
  // SmartCUT import: No, Description, Length, Width, Qty, Turn, Material, Part code.
- // Keep Description and optional fields empty; Qty is the summed real part quantity.
+ // Keep Description and optional fields empty; Qty is read directly from each part.
  const csv=rows.map((r,i)=>[i+1,'',num(r.length)+' cm',num(r.width)+' cm',r.qty,'','',''].join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
