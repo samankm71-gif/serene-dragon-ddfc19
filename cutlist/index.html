@@ -150,9 +150,8 @@ function downloadSmartCutCSV(category){
  const rows=smartCutRows(category);
  if(!rows.length){alert('برای این دسته قطعه‌ای جهت خروجی وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
- // SmartCUT CSV import field order: No, Material, Length, Width, Qty, Description, Turn, Part code.
- // Keep Material and Description empty; put the real quantity directly in Qty.
- const csv=rows.map((r,i)=>[i+1,'',num(r.length)+' cm',num(r.width)+' cm',r.qty,'','',''].join(',')).join('\r\n');
+ // SmartCUT import: keep the quantity visible in Description; leave Qty and all other optional fields empty.
+ const csv=rows.map((r,i)=>[i+1,'تعداد: '+r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',''].join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=({16:'zibasazan-MDF-16mm.csv',3:'zibasazan-MDF-3mm.csv'})[category];
