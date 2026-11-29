@@ -47,7 +47,7 @@
 <section class="card noprint">
 <h3 class="section-title">ذخیره و خروجی</h3>
 <div class="actions">
-<button class="primary" id="save">ذخیره روی این دستگاه</button><button class="light" id="load">بازیابی ذخیره</button><button class="light" id="export">خروجی فایل پروژه</button><button class="light" id="importBtn">ورود فایل پروژه</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"><button class="dark" id="printAll">چاپ کل پروژه / PDF</button><button class="primary" id="csv16">CSV اسمارت‌کات · MDF ۱۶ میل</button><button class="light" id="csv3">CSV اسمارت‌کات · MDF ۳ میل</button><button class="light" id="csvUpvc">CSV اسمارت‌کات · UPVC</button>
+<button class="primary" id="save">ذخیره روی این دستگاه</button><button class="light" id="load">بازیابی ذخیره</button><button class="light" id="export">خروجی فایل پروژه</button><button class="light" id="importBtn">ورود فایل پروژه</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"><button class="dark" id="printAll">چاپ کل پروژه / PDF</button><button class="primary" id="csv16">CSV اسمارت‌کات · MDF ۱۶ میل</button><button class="light" id="csv3">CSV اسمارت‌کات · MDF ۳ میل</button>
 </div>
 <p class="small" style="line-height:1.9;margin-bottom:0">ذخیره خودکار و دستی روی همین دستگاه و مرورگر انجام می‌شود و بین گوشی و کامپیوتر همگام نیست. برای انتقال پروژه از خروجی فایل استفاده کن. در چاپ، گزینه «ذخیره به‌صورت PDF» را انتخاب کن.</p>
 </section>
@@ -133,10 +133,8 @@ function edgeDiagram(p,unitIndex,partIndex,print=false,partIndices=null){
 window.cycleEdgeGroup=(i,indices,side)=>{const order=['','نوار','شیار','فارسی'];const current=units[i]?.parts[indices[0]]?.edges?.[side]||'';const next=order[(order.indexOf(current)+1)%order.length];indices.forEach(j=>{const p=units[i]?.parts[j];if(p){p.edges=p.edges||{};p.edges[side]=next}});render();scheduleAutoSave()};
 function groupedParts(parts){const groups=[],map=new Map();parts.forEach((p,index)=>{const e=p.edges||{},edgeKey=['top','right','bottom','left'].map(k=>e[k]||'').join('|');const thickness=/۳\s*میل|3\s*میل|3mm/i.test(p.name)?3:16;const key=[Number(p.length),Number(p.width),thickness,edgeKey].join('|');if(!map.has(key)){const g={part:p,indices:[index],names:[p.name],qty:Number(p.qty)||0};map.set(key,g);groups.push(g)}else{const g=map.get(key);g.indices.push(index);g.qty+=Number(p.qty)||0;if(!g.names.includes(p.name))g.names.push(p.name)}});return groups.map(g=>{let displayName=g.names.join(' + ');const matches=g.names.map(n=>n.match(/^(بغل کشوهای |جلو و عقب کشوهای |کف ۳ میل کشوهای )(.+)$/));if(matches.length&&matches.every(Boolean)&&matches.every(m=>m[1]===matches[0][1])){const nums=[...new Set(matches.flatMap(m=>(m[2].match(/\d+/g)||[]).map(Number)))].sort((a,b)=>a-b);if(nums.length)displayName=matches[0][1]+nums.join(' و ')}return {...g,displayName,thickness:/۳\s*میل|3\s*میل|3mm/i.test(g.names.join(' '))?3:16}})}
 function smartCutCategory(unit,part){
- const isThree=/۳\s*میل|3\s*میل|3mm/i.test(String(part.name||''));
- if(isThree)return '3';
- if(unit.customName==='سینک')return 'upvc';
- return '16';
+ if(String(unit.customName||'').trim()==='سینک')return null;
+ return /۳\s*میل|3\s*میل|3mm/i.test(String(part.name||''))?'3':'16';
 }
 function smartCutRows(category){
  const map=new Map();
@@ -155,15 +153,14 @@ function downloadSmartCutCSV(category){
  const rows=smartCutRows(category);
  if(!rows.length){alert('برای این دسته قطعه‌ای جهت خروجی وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
- const csv='Length,Width,Qty\r\n'+rows.map(r=>[num(r.length),num(r.width),r.qty].join(',')).join('\r\n');
- const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8;'});
+ const csv=rows.map((r,i)=>[i+1,'',num(r.length)+' cm',num(r.width)+' cm',r.qty,'Y','',''].join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=({16:'zibasazan-MDF-16mm.csv',3:'zibasazan-MDF-3mm.csv',upvc:'zibasazan-UPVC.csv'})[category];
+ a.href=url;a.download=({16:'zibasazan-MDF-16mm.csv',3:'zibasazan-MDF-3mm.csv'})[category];
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $('csv16').onclick=()=>downloadSmartCutCSV('16');
 $('csv3').onclick=()=>downloadSmartCutCSV('3');
-$('csvUpvc').onclick=()=>downloadSmartCutCSV('upvc');
 const doorOptions=['جکی دو تکه','کتابی یک لنگه','کتابی دو لنگه','بصورت کشو','داشبوردی','ترکیبی جکی و بازشو کتابی'];
 const doorLabel=value=>String(value||'').replace(/^درب\\s*/,'');
 function recalcFromBase(u,part,field,delta){
