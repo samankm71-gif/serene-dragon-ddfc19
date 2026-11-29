@@ -137,16 +137,14 @@ function smartCutCategory(unit,part){
  return /۳\s*میل|3\s*میل|3mm/i.test(String(part.name||''))?'3':'16';
 }
 function smartCutRows(category){
- const grouped=new Map();
+ const rows=[];
  units.forEach(unit=>(unit.parts||[]).forEach(part=>{
   if(smartCutCategory(unit,part)!==category)return;
   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
-  const key=[length,width].join('|');
-  if(!grouped.has(key))grouped.set(key,{length,width,qty:0});
-  grouped.get(key).qty+=qty;
+  rows.push({length,width,qty});
  }));
- return [...grouped.values()];
+ return rows;
 }
 function downloadSmartCutCSV(category){
  const rows=smartCutRows(category);
