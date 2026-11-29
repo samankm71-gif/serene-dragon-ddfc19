@@ -48,11 +48,10 @@ function render(){const body=document.getElementById('rows');body.innerHTML=data
 function edit(id,k,v){let r=data.find(x=>x.id===id);if(r)r[k]=v}
 function changeDesc(id,v){let r=data.find(x=>x.id===id);if(!r)return;r.desc=v;
 if(v==='پاخور'){r.width='13.7';r.edges={top:'نوار'};}
-if(v==='دستگیره مخفی'){r.width='8.6';r.edges=['top'];r.note='تبدیل به ۳ سانت و ۵٫۳';}
+if(v==='دستگیره مخفی'){r.width='8.6';r.edges={top:'نوار'};r.note='تبدیل به ۳ سانت و ۵٫۳';}
 if(v==='زمینی'){r.length='68.6';r.edges={top:'نوار',right:'نوار',bottom:'نوار',left:'نوار'};}
 render()}
-function toggleEdge(id,k){let r=data.find(x=>x.id===id);if(!r)return;r.edges=r.edges.includes(k)?r.edges.filter(x=>x!==k):[...r.edges,k];render()}
-function toggleShape(id,k){let r=data.find(x=>x.id===id);if(r)r[k]=!r[k];render()}
+function cycleEdge(id,k){let r=data.find(x=>x.id===id);if(!r)return;if(Array.isArray(r.edges))r.edges=Object.fromEntries(r.edges.map(x=>[x,'نوار']));r.edges=r.edges||{};const order=['','نوار','شیار','فارسی'];const next=order[(order.indexOf(r.edges[k]||'')+1)%order.length];if(next)r.edges[k]=next;else delete r.edges[k];render()}
 function addRow(){data.push({id:Date.now(),unit:'U1',length:'',width:'',qty:'1',color:'',desc:'',note:'',edges:{},groove:false,miter:false});render()}
 function duplicate(id){let r=data.find(x=>x.id===id);if(r)data.push({...r,id:Date.now(),edges:{...(Array.isArray(r.edges)?Object.fromEntries(r.edges.map(k=>[k,'نوار'])):(r.edges||{}))}});render()}
 function removeRow(id){data=data.filter(x=>x.id!==id);render()}
