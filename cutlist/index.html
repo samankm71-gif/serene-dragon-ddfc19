@@ -207,7 +207,7 @@ window.removePart=(i,j)=>{let part=units[i].parts[j];if(confirm('قطعه «'+pa
 window.addPart=i=>{let name=prompt('نام قطعه جدید:','قطعه جدید');if(!name)return;let qty=+(prompt('تعداد:','1')||1),l=+(prompt('طول:','0')||0),w=+(prompt('عرض:','0')||0);units[i].parts.push({name,qty,length:l,width:w});render();scheduleAutoSave()};
 window.removeUnit=i=>{if(confirm('این یونیت از پروژه حذف شود؟')){units.splice(i,1);render();scheduleAutoSave()}};
 function meta(){return {name:$('projectName').value,date:$('projectDate').dataset.iso||'',address:$('projectAddress').value}}
-function payload(){return {version:2,meta:meta(),units}}
+function payload(){return {version:2,updatedAt:Date.now(),meta:meta(),units}}
 function switchToFronts(){try{clearTimeout(autoSaveTimer);writeAutoDraft();window.location.href='Zibasazan-Fronts-Preview.html'}catch(e){alert('باز کردن بخش درب و نما انجام نشد.')}}
 function openFrontsModule(){try{clearTimeout(autoSaveTimer);writeAutoDraft();localStorage.setItem('zibasazan_fronts_transfer_v1',JSON.stringify(payload()));window.location.href='Zibasazan-Fronts-Preview.html?from=body'}catch(e){alert('انتقال اطلاعات به ماژول درب و نما انجام نشد.')}}
 function apply(data){$('projectName').value=data.meta?.name||'';setProjectDate(data.meta?.date||'');$('projectAddress').value=data.meta?.address||'';units=Array.isArray(data.units)?data.units:[];let seq=0;units=units.map(u=>{let m=String(u.name||'').match(/^U\s*(\d+)\s*(?:\((.*)\))?$/i);if(!u.unitNo)u.unitNo=m?+m[1]:++seq;if(u.customName===undefined)u.customName=m?(m[2]||'').trim():String(u.name||'').trim();u.name='U'+u.unitNo+(u.customName?' ('+u.customName+')':'');return u});render();scheduleAutoSave()}
