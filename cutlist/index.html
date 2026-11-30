@@ -188,7 +188,7 @@ function recalcFromBase(u,part,field,delta){
  const adjust=(test,key,amount=delta)=>{u.parts.forEach(p=>{if(test(p))p[key]=+(Number(p[key]||0)+amount).toFixed(1)})};
  if(n==='کف'){
   if(field==='length'){
-   if(type==='زمینی')adjust(p=>/وادار سقف|طبقه|پشت ۳ میل|جلو و عقب کشو|کف ۳ میل کشو/.test(p.name),'length');
+   if(type==='زمینی')adjust(p=>/وادار سقف|قید|طبقه|پشت ۳ میل|جلو و عقب کشو|کف ۳ میل کشو/.test(p.name),'length');
    if(type==='هوایی')adjust(p=>/سقف$|سقف میانی|طبقه|قید مهار به دیوار|پشت ۳ میل/.test(p.name),'length');
    if(type==='ایستاده')adjust(p=>/سقف$|سقف میانی|طبقه/.test(p.name),'length');
    u.w=+(Number(u.w||0)+delta).toFixed(1);
