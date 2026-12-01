@@ -267,6 +267,34 @@ td .qty{font-weight:800;color:#24583b}
  .print-quote-mark{font-size:17px!important}
  .print-quote-brand{font-size:11px!important}
 }
+
+/* اصلاح نهایی خطوط جدول در چاپ کروم */
+@media print{
+ #printArea .print-section table{
+  width:100%!important;
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+  border:1px solid #66736a!important;
+  table-layout:fixed!important;
+ }
+ #printArea .print-section th,
+ #printArea .print-section td{
+  border:1px solid #66736a!important;
+  border-style:solid!important;
+  border-width:1px!important;
+  color:#17231b!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+  background-clip:padding-box!important;
+ }
+ #printArea .print-section th{
+  border-bottom:1.5px solid #536257!important;
+ }
+ #printArea .print-section .print-unit-row td{
+  border:1px solid #66736a!important;
+  background:#eaf2ec!important;
+ }
+}
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
