@@ -1,0 +1,16 @@
+{
+  "appId": "ir.zibasazan.cutlist",
+  "appName": "زیباسازان",
+  "webDir": "www",
+  "server": {
+    "url": "https://samankm71-gif.github.io/serene-dragon-ddfc19/cutlist/",
+    "cleartext": false,
+    "allowNavigation": [
+      "samankm71-gif.github.io"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}
