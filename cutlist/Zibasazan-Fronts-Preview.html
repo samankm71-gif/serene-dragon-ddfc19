@@ -103,6 +103,11 @@ function calcDoorParts(u,index=0){
  const h=door==='بصورت کشو'?rawH:(unitType==='زمینی'?Math.max(0,rawH-4):rawH);
  const mk=(l,ww,qty=1,partNote='')=>{let partIndex=out.length;out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:+l.toFixed(2),width:+ww.toFixed(2),qty:String(qty),desc:unitType,note:door+(partNote?' - '+partNote:''),edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|'+partIndex}))};
  if(!w||!h||unitType==='سفارشی')return out;
+ if(unitType==='هوایی'&&u.customName==='بالا یخچالی'&&u.fridgeVariant==='side'){
+  if(door==='تک لنگه جکی')mk(w,h,1);
+  else if(door==='دو لنگه بازشو')mk(w/2,h,2);
+  return out;
+ }
  if(unitType==='هوایی'&&u.customName==='بالا یخچالی'&&u.fridgeVariant==='twin'){
   if(door==='سه لنگه بازشو')mk(h,w/3,3);
   else if(door==='غیره'){
