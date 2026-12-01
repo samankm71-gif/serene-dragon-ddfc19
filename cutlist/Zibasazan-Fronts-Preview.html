@@ -151,19 +151,27 @@ td .qty{font-weight:800;color:#24583b}
 }
 
 
-/* آمار فشرده رنگ‌ها */
+/* آمار رنگ‌ها با خوانایی متناسب با جدول */
 @media screen{
- .color-stats-card{padding:10px 13px!important;background:linear-gradient(115deg,#f1f8f3,#e7f2eb)!important;border-color:#cfe2d5!important}
+ .color-stats-card{padding:14px 16px!important;background:linear-gradient(115deg,#f1f8f3,#e7f2eb)!important;border-color:#cfe2d5!important}
  .color-stats-card:before{background:#238553!important}
- .color-stats-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
- .color-stats-head .section-title{font-size:13px;margin:0;color:#205d3b}
- .color-stats-list{display:flex;flex-wrap:wrap;gap:6px}
- .color-stat{display:flex;align-items:center;gap:8px;background:#ffffffc9;border:1px solid #d6e6db;border-radius:9px;padding:6px 9px;min-width:145px;flex:1 1 145px}
- .color-stat-name{font-weight:800;color:#28563a;min-width:0;overflow-wrap:anywhere}
- .color-stat-values{margin-right:auto;white-space:nowrap;color:#52685a;font-size:10px}
- .color-stat-values b{color:#17683f;font-size:12px}
- .color-stats-empty{font-size:10px;color:#718078;padding:3px}
- @media(max-width:700px){.color-stat{flex:1 1 135px;min-width:0;padding:6px 7px}.color-stat-values{font-size:9px}}
+ .color-stats-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+ .color-stats-head .section-title{font-size:16px;margin:0;color:#205d3b}
+ .color-stats-head .muted{font-size:12px}
+ .color-stats-list{display:flex;flex-wrap:wrap;gap:9px}
+ .color-stat{display:flex;align-items:center;gap:10px;background:#ffffffd9;border:1px solid #c9dfd0;border-radius:11px;padding:10px 13px;min-width:180px;flex:1 1 180px;min-height:44px}
+ .color-stat-name{font-size:14px;font-weight:800;color:#28563a;min-width:0;overflow-wrap:anywhere}
+ .color-stat-values{margin-right:auto;white-space:nowrap;color:#52685a;font-size:13px}
+ .color-stat-values b{color:#17683f;font-size:15px}
+ .color-stats-empty{font-size:13px;color:#52685a;padding:6px}
+ @media(max-width:700px){
+  .color-stats-card{padding:13px!important}
+  .color-stats-head .section-title{font-size:15px}
+  .color-stat{flex:1 1 155px;min-width:0;padding:9px 10px;min-height:42px}
+  .color-stat-name{font-size:13px}
+  .color-stat-values{font-size:12px}
+  .color-stat-values b{font-size:14px}
+ }
 }
 @media print{.color-stats-card{display:none!important}}
 
