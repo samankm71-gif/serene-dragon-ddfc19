@@ -163,7 +163,7 @@ function isThreeMMPart(p){return /^(?:3MM|3\\s*mm|۳\\s*میل|3\\s*میل|سه\
     const mx=horizontal?x+rw/2:(side==='left'?x:x+rw),my=horizontal?(side==='top'?y:y+rh):y+rh/2,dx=side==='left'?-1:side==='right'?1:0,dy=side==='top'?-1:side==='bottom'?1:0;
     const ex=mx+dx*10,ey=my+dy*10;
     out+='<g fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M'+mx+' '+my+' L'+ex+' '+ey+'"/><path d="M'+(mx+dx*3-dy*2)+' '+(my+dy*3+dx*2)+' L'+mx+' '+my+' L'+(mx+dx*3+dy*2)+' '+(my+dy*3-dx*2)+'"/></g>';
-    if(state==='شیار')out+='<path d="'+(horizontal?'M'+(ex-3)+' '+(ey-dy*2)+' l2 '+(dy*4)+' l2 '+(-dy*4)+' l2 '+(dy*4):'M'+(ex-dx*2)+' '+(ey-3)+' l'+(dx*4)+' 2 l'+(-dx*4)+' 2 l'+(dx*4)+' 2')+'" fill="none" stroke="#111" stroke-width="1.5"/>';
+    if(state==='شیار')out+='<path d="M'+(ex-5)+' '+ey+' H'+(ex+5)+' M'+(ex-3)+' '+(ey-3)+' V'+(ey+3)+' M'+ex+' '+(ey-3)+' V'+(ey+3)+' M'+(ex+3)+' '+(ey-3)+' V'+(ey+3)+'" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>';
     else out+='<text x="'+(ex+dx*4)+'" y="'+(ey+dy*4+(dy===0?3:0))+'" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#111">F</text>';
    }else if(state==='شیار'){
     let ticks='';if(horizontal){const yy=side==='top'?y:y+rh;for(let xx=x+3;xx<x+rw-1;xx+=5)ticks+='<path d="M'+xx+' '+(yy-3)+' v6"/>';}else{const xx=side==='left'?x:x+rw;for(let yy=y+3;yy<y+rh-1;yy+=5)ticks+='<path d="M'+(xx-3)+' '+yy+' h6"/>';}out+='<g class="edge-groove">'+ticks+'</g>';
