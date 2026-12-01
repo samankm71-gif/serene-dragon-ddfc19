@@ -99,7 +99,7 @@ function freshPart(unit,overrides={}){return {id:Date.now()+Math.random(),unit,l
 function unitSourceKey(u,i){return String(u.id??u.unitNo??u.name??('row'+i))}
 function unitSignature(u){return JSON.stringify({type:u?.type,w:u?.w,h:u?.h,d:u?.d,door:u?.door,drawerCount:u?.drawerCount,drawerWidth:u?.drawerWidth,drawerSpecs:u?.drawerSpecs||[],parts:(u?.parts||[]).map(p=>({name:p.name,qty:p.qty,length:p.length,width:p.width}))})}
 function calcDoorParts(u,index=0){
- const w=Number(u.w)||0,rawH=Number(u.h)||0,unitType=String(u.type||''),door=String(u.door||'').replace(/^درب\s*/,'');let out=[],sourceUnitId=unitSourceKey(u,index);
+ const w=Number(u.w)||0,rawH=Number(u.h)||0,unitType=String(u.type||''),incomingDoor=String(u.door||'').replace(/^درب\s*/,''),door=({'کشویی':'بصورت کشو','تک لنگه بازشو':'کتابی یک لنگه','دو لنگه بازشو':'کتابی دو لنگه','ترکیب جکی و بازشو':'ترکیبی جکی و بازشو کتابی'})[incomingDoor]||incomingDoor;let out=[],sourceUnitId=unitSourceKey(u,index);
  const h=door==='بصورت کشو'?rawH:(unitType==='زمینی'?Math.max(0,rawH-4):rawH);
  const mk=(l,ww,qty=1,partNote='')=>{let partIndex=out.length;out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:+l.toFixed(2),width:+ww.toFixed(2),qty:String(qty),desc:unitType,note:door+(partNote?' - '+partNote:''),edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|'+partIndex}))};
  if(!w||!h||unitType==='سفارشی')return out;
