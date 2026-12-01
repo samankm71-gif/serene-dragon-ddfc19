@@ -2,6 +2,10 @@ name: Build Zibasazan Android APK
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-android-apk.yml'
+      - 'cutlist/android-wrapper/**'
 
 jobs:
   build:
