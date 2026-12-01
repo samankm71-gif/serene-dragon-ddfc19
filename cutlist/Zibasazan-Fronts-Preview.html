@@ -291,7 +291,7 @@ function unitSignature(u){return JSON.stringify({type:u?.type,w:u?.w,h:u?.h,d:u?
 function calcDoorParts(u,index=0){
  const w=Number(u.w)||0,rawH=Number(u.h)||0,unitType=String(u.type||''),incomingDoor=String(u.door||'').replace(/^درب\s*/,''),door=({'کشویی':'بصورت کشو','تک لنگه بازشو':'کتابی یک لنگه','دو لنگه بازشو':'کتابی دو لنگه','ترکیب جکی و بازشو':'ترکیبی جکی و بازشو کتابی'})[incomingDoor]||incomingDoor;let out=[],sourceUnitId=unitSourceKey(u,index);
  const h=door==='بصورت کشو'?rawH:(unitType==='زمینی'?Math.max(0,rawH-4):rawH);
- const mk=(l,ww,qty=1,partNote='')=>{let partIndex=out.length;out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:+l.toFixed(2),width:+ww.toFixed(2),qty:String(qty),desc:unitType,note:String(u.note||''),edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|'+partIndex}))};
+ const mk=(l,ww,qty=1,partNote='')=>{let partIndex=out.length;out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:+l.toFixed(2),width:+ww.toFixed(2),qty:String(qty),desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|'+partIndex}))};
  if(!w||!h||unitType==='سفارشی')return out;
 if(unitType==='ایستاده'&&u.customName==='بدنه پکیج'){
   if(door==='کتابی یک لنگه')mk(rawH,w,1);
@@ -306,13 +306,13 @@ if(unitType==='ایستاده'&&u.customName==='بدنه پکیج'){
  if(unitType==='هوایی'&&u.customName==='بالا یخچالی'&&u.fridgeVariant==='twin'){
   if(door==='سه لنگه بازشو')mk(h,w/3,3);
   else if(door==='غیره'){
-   for(let i=0;i<2;i++)out.push(freshPart(u.name,{unit:u.name,sourceUnitId,desc:unitType,note:String(u.note||''),edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|غیره|'+i}));
+   for(let i=0;i<2;i++)out.push(freshPart(u.name,{unit:u.name,sourceUnitId,desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|غیره|'+i}));
   }
   return out;
  }
  if(door==='جکی دو تکه')mk(w,h/2,2);else if(door==='کتابی یک لنگه')mk(h,w,1);else if(door==='کتابی دو لنگه')mk(h,w/2,2);else if(door==='ترکیبی جکی و بازشو کتابی'){mk(w,h*40/90,1,'جکی');mk(w/2,h*50/90,2,'بازشو کتابی')}
- else if(door==='بصورت کشو'){const n=Math.max(0,Math.floor(Number(u.drawerCount)||0));if(n){const each=(rawH-4-4*(n-1))/n;mk(w,each,n)}else out.push(freshPart(u.name,{unit:u.name,sourceUnitId,desc:unitType,note:String(u.note||''),edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|0'}))}
- else if(door==='داشبوردی')out.push(freshPart(u.name,{unit:u.name,sourceUnitId,desc:unitType,note:String(u.note||''),edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|0'}));
+ else if(door==='بصورت کشو'){const n=Math.max(0,Math.floor(Number(u.drawerCount)||0));if(n){const each=(rawH-4-4*(n-1))/n;mk(w,each,n)}else out.push(freshPart(u.name,{unit:u.name,sourceUnitId,desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|0'}))}
+ else if(door==='داشبوردی')out.push(freshPart(u.name,{unit:u.name,sourceUnitId,desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|0'}));
  return out;
 }
 function importFromBody(){
@@ -344,7 +344,7 @@ function importFromBody(){
     kept.push(next);seen.add(old.sourceKey);
    }else if(old.origin==='body'){
     const retained={...old,edges:{...(old.edges||{})},manualFields:{...(old.manualFields||{})},reviewFields:{...(old.reviewFields||{})}};
-    if(newU)retained.note=String(newU.note||'');
+    if(newU)retained.note=String(newU.door||'').replace(/^درب\s*/,'');
     retained.reviewFields={...(retained.reviewFields||{}),unit:true,length:true,width:true};
     kept.push(retained);
    }else{
