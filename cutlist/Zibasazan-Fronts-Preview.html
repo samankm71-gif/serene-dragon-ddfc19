@@ -269,4 +269,46 @@ $('loadLocal').onclick=()=>{const x=localStorage.getItem('zibasazan_fronts_proje
 $('exportProject').onclick=()=>{const d={version:1,project:$('project').value,customer:$('customer').value,doors,handles,plinths,independent,sourceUnits},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='Zibasazan-Fronts-Project.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('importProject').onclick=()=>$('projectFile').click();$('projectFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());$('project').value=d.project||'';$('customer').value=d.customer||'';doors=d.doors||[];handles=d.handles||[];plinths=d.plinths||[];independent=d.independent||[];sourceUnits=d.sourceUnits||[];render();saveDraft();alert('فایل پروژه وارد شد.')}catch(err){alert('فایل پروژه معتبر نیست.')}e.target.value=''};
 document.addEventListener('input',e=>{if(e.target.closest('.app'))saveDraft()});document.addEventListener('change',e=>{if(e.target.closest('.app'))saveDraft()});window.addEventListener('beforeunload',saveDraft);
-</script><script src="drive-sync.js"></script></body></html>
+</script><script src="drive-sync.js"></script>
+<script>
+(function(){
+ const digitMap={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+ const latinDigits=value=>String(value??'').replace(/[۰-۹٠-٩]/g,d=>digitMap[d]);
+ function normalizeNode(node){
+  if(node.nodeType===Node.TEXT_NODE){
+   const next=latinDigits(node.nodeValue);
+   if(next!==node.nodeValue)node.nodeValue=next;
+   return;
+  }
+  if(node.nodeType!==Node.ELEMENT_NODE)return;
+  ['placeholder','title','aria-label','value'].forEach(attr=>{
+   if(node.hasAttribute(attr)){
+    const old=node.getAttribute(attr),next=latinDigits(old);
+    if(next!==old)node.setAttribute(attr,next);
+   }
+  });
+  if((node instanceof HTMLInputElement||node instanceof HTMLTextAreaElement)&&node.value){
+   const next=latinDigits(node.value);
+   if(next!==node.value)node.value=next;
+  }
+  node.childNodes.forEach(normalizeNode);
+ }
+ document.body.childNodes.forEach(normalizeNode);
+ new MutationObserver(records=>records.forEach(record=>{
+  if(record.type==='characterData')normalizeNode(record.target);
+  else if(record.type==='attributes')normalizeNode(record.target);
+  else record.addedNodes.forEach(normalizeNode);
+ })).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label','value']});
+ document.addEventListener('input',event=>{
+  const el=event.target;
+  if(!(el instanceof HTMLInputElement||el instanceof HTMLTextAreaElement))return;
+  const old=el.value,next=latinDigits(old);
+  if(next!==old){
+   const start=el.selectionStart,end=el.selectionEnd;
+   el.value=next;
+   try{el.setSelectionRange(start,end)}catch(_){}
+  }
+ },true);
+})();
+</script>
+</body></html>
