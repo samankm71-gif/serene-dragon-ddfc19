@@ -92,7 +92,7 @@ if(type==='هوایی')p=[['کف',1,w,d],['بغل',2,h-1.6,d],['سقف',1,a,d-2]
 if(type==='ایستاده')p=[['کف',1,w,d],['بغل',2,h-3.2,d],['سقف',1,w,d],['سقف میانی',1,a,d],['طبقه',s,a,d-3],['پشت ۳ میل',1,h,w]];
 return p.filter(x=>x[1]>0).map(x=>({name:x[0],qty:x[1],length:+x[2].toFixed(1),width:+x[3].toFixed(1)}));
 }
-function partsForUnit(type,w,h,d,s,customName){if(type==='زمینی'&&customName==='گاز')s=0;if(type==='هوایی'&&customName==='هود')return [{name:'بغل',qty:2,length:90,width:33,edges:{top:'نوار',right:'نوار',bottom:'شیار'}},{name:'سقف میانی',qty:1,length:84.8,width:33,edges:{top:'نوار',bottom:'شیار'}},{name:'سقف',qty:1,length:84.8,width:31,edges:{top:'نوار'}},{name:'طبقه',qty:1,length:84.8,width:30,edges:{top:'نوار'}},{name:'کفی هود',qty:1,length:84.8,width:32.9,edges:{top:'نوار'}},{name:'وادار پشتی',qty:2,length:84.8,width:8},{name:'پشت ۳ میل',qty:1,length:86.3,width:52}];let parts=makeParts(type,w,h,d,s);if(type==='زمینی'&&customName==='سینک'){parts=parts.filter(p=>['کف','بغل','وادار سقف'].includes(p.name)).map(p=>{let q={...p};if(p.name==='وادار سقف')q.name='قید';else q.edges={top:'نوار'};return q})}if(type==='زمینی'&&customName==='گاز'){parts=parts.map(p=>['کف','بغل'].includes(p.name)?{...p,edges:{top:'نوار'}}:p)}return parts;}
+function partsForUnit(type,w,h,d,s,customName){if(type==='زمینی'&&customName==='گاز')s=0;if(type==='هوایی'&&['هود','آبچکان'].includes(customName))return [{name:'بغل',qty:2,length:90,width:33,edges:{top:'نوار',right:'نوار',bottom:'شیار'}},{name:'سقف میانی',qty:1,length:84.8,width:33,edges:{top:'نوار',bottom:'شیار'}},{name:'سقف',qty:1,length:84.8,width:31,edges:{top:'نوار'}},{name:'طبقه',qty:1,length:84.8,width:30,edges:{top:'نوار'}},{name:'وادار پشتی',qty:2,length:84.8,width:8},{name:'پشت ۳ میل',qty:1,length:86.3,width:52}];let parts=makeParts(type,w,h,d,s);if(type==='زمینی'&&customName==='سینک'){parts=parts.filter(p=>['کف','بغل','وادار سقف'].includes(p.name)).map(p=>{let q={...p};if(p.name==='وادار سقف')q.name='قید';else q.edges={top:'نوار'};return q})}if(type==='زمینی'&&customName==='گاز'){parts=parts.map(p=>['کف','بغل'].includes(p.name)?{...p,edges:{top:'نوار'}}:p)}return parts;}
 const unitOptions={زمینی:['زمینی معمولی','سینک','گاز','بایفولدی (کنج)','روی ستون','غیره'],هوایی:['هوایی','هود','آبچکان','بالا یخچالی','روی ستون','غیره'],ایستاده:['ایستاده فر دار','ایستاده','بدنه پکیج'],سفارشی:['غیره']};
 function refreshUnitNameOptions(preserve=true){const el=$('unitName'),old=preserve?el.value:'';el.innerHTML='<option value="">انتخاب نام یونیت</option>'+unitOptions[selectedType].map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');el.value=old&&unitOptions[selectedType].includes(old)?old:'';updateUnitNameUI();}
 const typeDefaults={زمینی:{w:90,h:72.6,d:55,s:1},هوایی:{w:90,h:90,d:33,s:2},ایستاده:{w:80,h:240,d:60,s:1}};
@@ -107,7 +107,7 @@ $('drawerCount').addEventListener('input',renderDrawerSettings);$('drawerWidth')
 function nextUnitNumber(){return units.reduce((m,u)=>Math.max(m,Number(u.unitNo)||0),0)+1}
 function currentUnitLabel(){return $('unitName').value==='غیره'?$('unitNameOther').value.trim():$('unitName').value.trim()}
 function updateUnitNameUI(){const manual=$('unitName').value==='غیره';$('unitNameOther').classList.toggle('hidden',!manual);$('unitNamePreview').textContent='U'+nextUnitNumber()+' ('+(currentUnitLabel()||'نام یونیت')+')'}
-$('unitName').addEventListener('change',()=>{if($('unitName').value==='سینک')$('door').value='کتابی دو لنگه';if(selectedType==='هوایی'&&$('unitName').value==='هود'){$('width').value=88;$('height').value=90;$('depth').value=33;$('shelves').value=1;}updateUnitNameUI();updateDrawerFields()});$('unitNameOther').addEventListener('input',updateUnitNameUI);
+$('unitName').addEventListener('change',()=>{if($('unitName').value==='سینک')$('door').value='کتابی دو لنگه';if(selectedType==='هوایی'&&['هود','آبچکان'].includes($('unitName').value)){$('width').value=88;$('height').value=90;$('depth').value=33;$('shelves').value=1;}updateUnitNameUI();updateDrawerFields()});$('unitNameOther').addEventListener('input',updateUnitNameUI);
 function addUnit(){let w=+$('width').value,h=+$('height').value,d=+$('depth').value,s=Math.max(0,+$('shelves').value||0);if(selectedType!=='سفارشی'&&(!w||!h||!d||w<=0||h<=0||d<=0)){alert('لطفاً عرض، ارتفاع و عمق معتبر وارد کن.');return}
 let customName=currentUnitLabel();if(!customName){alert('لطفاً نام یونیت را از فهرست انتخاب کن یا در گزینه «غیره» نام دلخواه بنویس.');$('unitName').focus();return}if(selectedType==='زمینی'&&customName==='گاز')s=0;
 let dc=hasDrawerSupport()?Math.max(0,Math.min(20,Math.floor(+$('drawerCount').value||0))):0,dw=+$('drawerWidth').value||17;
@@ -202,6 +202,10 @@ function recalcFromBase(u,part,field,delta){
    u.d=+(Number(u.d||0)+delta).toFixed(1);
   }
  }
+ if(n==='سقف میانی'&&type==='هوایی'&&['هود','آبچکان'].includes(u.customName)){
+  if(field==='length'){adjust(p=>['سقف','طبقه','وادار پشتی','پشت ۳ میل'].includes(p.name),'length');u.w=+(Number(u.w||0)+delta).toFixed(1);}
+  if(field==='width'){adjust(p=>['بغل','سقف','طبقه'].includes(p.name),'width');u.d=+(Number(u.d||0)+delta).toFixed(1);}
+ }
  if(/^بغل کشوهای /.test(n)&&field==='length'){const ids=n.replace('بغل کشوهای ','');adjust(p=>p.name==='کف ۳ میل کشوهای '+ids,'width',delta);}
  if(/^جلو و عقب کشوهای /.test(n)&&field==='length'){const ids=n.replace('جلو و عقب کشوهای ','');adjust(p=>p.name==='کف ۳ میل کشوهای '+ids,'length',delta);}
  if(n==='بغل'&&field==='length'){
@@ -217,7 +221,7 @@ function applyGroupedEdit(u,ids,field,value){
   return;
  }
  const sources=new Map();
- ids.forEach(j=>{const p=u.parts[j];if(p){const delta=+(value-Number(p[field]||0)).toFixed(1);if(delta&&(['کف','بغل'].includes(p.name)||(/^بغل کشوهای /.test(p.name)&&field==='length')||(/^جلو و عقب کشوهای /.test(p.name)&&field==='length'))){const key=p.name;if(!sources.has(key))sources.set(key,{part:p,delta});}}});
+ ids.forEach(j=>{const p=u.parts[j];if(p){const delta=+(value-Number(p[field]||0)).toFixed(1);if(delta&&(['کف','بغل'].includes(p.name)||(p.name==='سقف میانی'&&u.type==='هوایی'&&['هود','آبچکان'].includes(u.customName))||(/^بغل کشوهای /.test(p.name)&&field==='length')||(/^جلو و عقب کشوهای /.test(p.name)&&field==='length'))){const key=p.name;if(!sources.has(key))sources.set(key,{part:p,delta});}}});
  sources.forEach(({part,delta})=>recalcFromBase(u,part,field,delta));
  ids.forEach(j=>{if(u.parts[j])u.parts[j][field]=value});
 }
