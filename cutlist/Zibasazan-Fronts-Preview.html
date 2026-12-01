@@ -225,7 +225,7 @@ function addPartToUnit(unit){if(!unit)unit=doors.length?doors[doors.length-1].un
 function addUnit(){const nums=doors.map(r=>String(r.unit||'').match(/^U\s*(\d+)/i)).filter(Boolean).map(m=>Number(m[1]));const n=Math.max(0,...nums)+1;doors.push(freshPart('U'+n));render();saveDraft()}
 function duplicateDoor(id){const p=doors.find(x=>x.id===id);if(p)doors.push(clonePartForCopy(p));render();saveDraft()}
 function removeDoor(id){doors=doors.filter(x=>x.id!==id);render();saveDraft()}
-function addSpecial(kind){const arr=kind==='handle'?handles:kind==='plinth'?plinths:independent,prev=arr[arr.length-1],def=kind==='handle'?'8.6':kind==='plinth'?'13.7':'';let r=prev?clonePartForCopy(prev):freshPart('',{width:def,note:kind==='handle'?'بشود ۳cm و ۵٫۳cm':'',edges:kind==='plinth'?{}:{top:'نوار'}});arr.push(r);render();saveDraft()}
+function addSpecial(kind){const arr=kind==='handle'?handles:kind==='plinth'?plinths:independent,prev=arr[arr.length-1],def=kind==='handle'?'8.6':kind==='plinth'?'13.7':'';let r=kind==='plinth'?freshPart('',{width:def,edges:{top:'نوار'}}):prev?clonePartForCopy(prev):freshPart('',{width:def,note:kind==='handle'?'بشود ۳cm و ۵٫۳cm':'',edges:{top:'نوار'}});arr.push(r);render();saveDraft()}
 function duplicateSpecial(kind,id){const arr=kind==='handle'?handles:kind==='plinth'?plinths:independent,p=arr.find(x=>x.id===id);if(p)arr.push(clonePartForCopy(p));render();saveDraft()}
 function removeSpecial(kind,id){if(kind==='handle')handles=handles.filter(x=>x.id!==id);else if(kind==='plinth')plinths=plinths.filter(x=>x.id!==id);else independent=independent.filter(x=>x.id!==id);render();saveDraft()}
 function smartCutEdgeCode(r){
