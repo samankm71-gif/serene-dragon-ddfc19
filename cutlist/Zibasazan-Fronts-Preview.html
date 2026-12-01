@@ -239,6 +239,8 @@ td .qty{font-weight:800;color:#24583b}
  .iconbtn,.review-ok{font-size:13px!important}
 }
 
+
+@media print{.print-quote{display:flex;align-items:center;justify-content:center;gap:8px;margin:7mm 0 0;padding:3mm 2mm 0;border-top:1px solid #8eaa96;color:#315b40;text-align:center;font-size:9px;line-height:1.8;break-inside:avoid;page-break-inside:avoid}.print-quote-mark{color:#399363;font-size:12px}.print-quote-brand{font-size:8px;color:#71877a;white-space:nowrap}}
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
@@ -394,8 +396,12 @@ function printEdgeGraphic(r){
  return out+'</svg>';
 }
 function printCell(v){return esc(v===undefined||v===null||v===''?'—':String(v))}
-function printFronts(){
+
+async function getPrintMotivation(){const fallback=["کیفیت، حاصل توجه به جزئیاتیه که دیگران نمی‌بینن.","هر برش دقیق، یک قدم به اجرای بی‌نقص نزدیک‌تره.","کار خوب با دقت شروع می‌شه و با رضایت مشتری تموم می‌شه.","تفاوت کار حرفه‌ای، در جزئیاتیه که از چشم دیگران پنهانه.","ساختنِ درست، از اندازه‌گیری دقیق شروع می‌شه.","برای نتیجه‌ای ماندگار، هیچ جزئیاتی کوچک نیست.","مهارت یعنی هر بار، کمی بهتر از دفعه قبل کار کنی.","اعتماد مشتری، بهترین نتیجه‌ی یک اجرای دقیق و متعهده.","زیبایی در نگاه اول دیده می‌شه؛ کیفیت در گذر زمان.","هر پروژه فرصتیه برای ساختن چیزی بهتر از دیروز.","دقت امروز، آرامش فردای اجراست.","کار تمیز، امضای بی‌صدای یک حرفه‌ایه.","موفقیت از تصمیم‌های کوچک و اجرای درست ساخته می‌شه.","وقتی به جزئیات اهمیت بدی، نتیجه خودش حرف می‌زنه.","بهترین تبلیغ، کاریه که با افتخار تحویل می‌دی."];let list=fallback;try{const response=await fetch('motivational-quotes.json?v=1',{cache:'no-store'});if(response.ok){const data=await response.json();if(Array.isArray(data.quotes)&&data.quotes.length)list=data.quotes}}catch(e){}let index=Math.floor(Math.random()*list.length);try{const last=Number(sessionStorage.getItem('zibasazan_last_print_quote'));if(list.length>1&&index===last)index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;sessionStorage.setItem('zibasazan_last_print_quote',String(index))}catch(e){}return String(list[index]||fallback[0])}
+function printMotivationHTML(quote){return '<div class="print-quote"><span class="print-quote-mark">✦</span><span>'+esc(quote)+'</span><span class="print-quote-brand">زیباسازان</span></div>}
+async function printFronts(){
  try{
+  const quote=await getPrintMotivation();
   const project=printCell($('project').value),customer=printCell($('customer').value);
   const section=(title,headers,rows)=>rows.length?'<section class="print-section"><h3>'+title+'</h3><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></section>':'';
   const doorGroups=[...new Set(doors.map(r=>r.unit||'بدون نام'))];
@@ -403,7 +409,7 @@ function printFronts(){
   const specialRows=(arr,kind)=>arr.map(r=>'<tr>'+(kind==='independent'?'<td>'+printCell(r.desc)+'</td>':'')+'<td>'+printCell(r.length)+'</td><td>'+printCell(r.width)+'</td><td>'+printCell(r.qty)+'</td><td>'+printCell(edgeText(r))+'</td><td>'+printCell(r.color)+'</td><td class="print-note">'+printCell(r.note)+'</td></tr>');
   const doorHead=['طول (cm)','عرض (cm)','تعداد','وضعیت لبه‌ها','رنگ / کد رنگ','نوع قطعه','توضیحات','منبع'];
   const commonHead=['طول (cm)','عرض (cm)','تعداد','وضعیت لبه‌ها','رنگ / کد رنگ','توضیحات'];
-  $('printArea').innerHTML='<header class="print-project"><h2>زیباسازان | برگه درب و نمای کابینت</h2><div class="print-project-meta">پروژه: '+project+'　 |　 مشتری: '+customer+'　 |　 تاریخ چاپ: '+new Intl.DateTimeFormat('fa-IR-u-nu-latn').format(new Date())+'</div></header>'+section('۱. درب‌ها و نماها',doorHead,doorRows)+section('۲. دستگیره مخفی',commonHead,specialRows(handles,'handle'))+section('۳. پاخور',commonHead,specialRows(plinths,'plinth'))+section('۴. قطعات مستقل',['نوع قطعه',...commonHead],specialRows(independent,'independent'))+'<div class="print-sign"><span>تهیه‌کننده: ........................</span><span>تأیید / امضا: ........................</span></div>';
+  $('printArea').innerHTML='<header class="print-project"><h2>زیباسازان | برگه درب و نمای کابینت</h2><div class="print-project-meta">پروژه: '+project+'　 |　 مشتری: '+customer+'　 |　 تاریخ چاپ: '+new Intl.DateTimeFormat('fa-IR-u-nu-latn').format(new Date())+'</div></header>'+section('۱. درب‌ها و نماها',doorHead,doorRows)+section('۲. دستگیره مخفی',commonHead,specialRows(handles,'handle'))+section('۳. پاخور',commonHead,specialRows(plinths,'plinth'))+section('۴. قطعات مستقل',['نوع قطعه',...commonHead],specialRows(independent,'independent'))+'<div class="print-sign"><span>تهیه‌کننده: ........................</span><span>تأیید / امضا: ........................</span></div>'+printMotivationHTML(quote);
   window.print();
  }catch(error){console.error('خطای چاپ درب و نما:',error);alert('چاپ اجرا نشد. خطا: '+(error?.message||error));}
 }
