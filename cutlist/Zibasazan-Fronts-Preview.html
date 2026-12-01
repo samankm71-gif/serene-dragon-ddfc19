@@ -196,7 +196,29 @@ function importFromBody(){
   render();saveDraft();
  }catch(e){console.error(e);alert('اطلاعات انتقال‌یافته معتبر نیست.')}
 }
-function printEdgeGraphic(r){return edgeUI({...r,id:0},'print')}
+function printEdgeGraphic(r){
+ const e=r.edges||{},L=Math.max(1,Number(r.length)||1),W=Math.max(1,Number(r.width)||1),scale=Math.min(48/L,28/W),rw=Math.max(14,L*scale),rh=Math.max(10,W*scale),x=(76-rw)/2,y=(48-rh)/2;
+ const sides={top:'M'+x+' '+y+' H'+(x+rw),bottom:'M'+x+' '+(y+rh)+' H'+(x+rw),left:'M'+x+' '+y+' V'+(y+rh),right:'M'+(x+rw)+' '+y+' V'+(y+rh)};
+ let out='<svg class="edge-svg" viewBox="0 0 76 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نمایش وضعیت لبه‌های قطعه"><rect class="edge-base" x="'+x+'" y="'+y+'" width="'+rw+'" height="'+rh+'"/>';
+ for(const side of ['top','bottom','left','right']){
+  const state=e[side],horizontal=side==='top'||side==='bottom',span=horizontal?rw:rh;
+  if(state==='نوار'){out+='<path class="edge-band" d="'+sides[side]+'"/>';continue}
+  if(state!=='شیار'&&state!=='فارسی')continue;
+  if(span<15){
+   const mx=horizontal?x+rw/2:(side==='left'?x:x+rw),my=horizontal?(side==='top'?y:y+rh):y+rh/2,dx=side==='left'?-1:side==='right'?1:0,dy=side==='top'?-1:side==='bottom'?1:0,ex=mx+dx*10,ey=my+dy*10;
+   out+='<g fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M'+mx+' '+my+' L'+ex+' '+ey+'"/><path d="M'+(mx+dx*3-dy*2)+' '+(my+dy*3+dx*2)+' L'+mx+' '+my+' L'+(mx+dx*3+dy*2)+' '+(my+dy*3-dx*2)+'"/></g>';
+   if(state==='شیار')out+='<path d="M'+(ex-5)+' '+ey+' H'+(ex+5)+' M'+(ex-3)+' '+(ey-3)+' V'+(ey+3)+' M'+ex+' '+(ey-3)+' V'+(ey+3)+' M'+(ex+3)+' '+(ey-3)+' V'+(ey+3)+'" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>';
+   else out+='<text x="'+(ex+dx*4)+'" y="'+(ey+dy*4+(dy===0?3:0))+'" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#111">F</text>';
+  }else if(state==='شیار'){
+   let ticks='';if(horizontal){const yy=side==='top'?y:y+rh;for(let xx=x+3;xx<x+rw-1;xx+=5)ticks+='<path d="M'+xx+' '+(yy-3)+' v6"/>'}else{const xx=side==='left'?x:x+rw;for(let yy=y+3;yy<y+rh-1;yy+=5)ticks+='<path d="M'+(xx-3)+' '+yy+' h6"/>'}
+   out+='<g class="edge-groove">'+ticks+'</g>';
+  }else{
+   const mx=horizontal?x+rw/2:(side==='left'?x:x+rw),my=side==='top'?y-2:side==='bottom'?y+rh+9:y+rh/2;
+   out+='<text class="edge-f" x="'+mx+'" y="'+my+'" text-anchor="middle">F</text>';
+  }
+ }
+ return out+'</svg>';
+}
 function printCell(v){return esc(v===undefined||v===null||v===''?'—':String(v))}
 function printFronts(){
  const project=printCell($('project').value),customer=printCell($('customer').value);
