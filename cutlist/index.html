@@ -208,6 +208,10 @@ function recalcFromBase(u,part,field,delta){
  }
  if(/^بغل کشوهای /.test(n)&&field==='length'){const ids=n.replace('بغل کشوهای ','');adjust(p=>p.name==='کف ۳ میل کشوهای '+ids,'width',delta);}
  if(/^جلو و عقب کشوهای /.test(n)&&field==='length'){const ids=n.replace('جلو و عقب کشوهای ','');adjust(p=>p.name==='کف ۳ میل کشوهای '+ids,'length',delta);}
+ if(n==='بغل'&&field==='width'&&type==='هوایی'&&['هود','آبچکان'].includes(u.customName)){
+  adjust(p=>['سقف میانی','سقف','طبقه'].includes(p.name),'width',delta);
+  u.d=+(Number(u.d||0)+delta).toFixed(1);
+ }
  if(n==='بغل'&&field==='length'){
   if(type==='زمینی'||type==='هوایی')adjust(p=>/پشت ۳ میل/.test(p.name),'width',delta);
   if(type==='ایستاده')adjust(p=>/پشت ۳ میل/.test(p.name),'length',delta);
