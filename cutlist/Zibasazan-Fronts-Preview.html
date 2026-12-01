@@ -64,6 +64,9 @@
 #printArea{display:none}
 @page{size:A4 portrait;margin:8mm}
 @media print{html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important}body{font-family:Tahoma,Arial,sans-serif;color:#111!important;font-size:9px!important}.app{display:none!important}#printArea{display:block!important;width:100%!important;margin:0!important;padding:0!important}.print-project{border-bottom:1px solid #777;padding:0 0 5px;margin:0 0 9px}.print-project h2{font-size:14px;margin:0 0 4px;font-weight:800}.print-project-meta{font-size:9px;line-height:1.7}.print-section{margin:0 0 10px;break-inside:auto;page-break-inside:auto}.print-section h3{font-size:11px;margin:0 0 4px;padding:4px 6px;background:#eee;border:1px solid #aaa}.print-section table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}.print-section th,.print-section td{border:1px solid #aaa;padding:3px 4px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;line-height:1.45;font-size:10px}.print-section th{background:#f1f1f1;font-weight:700}.print-section .print-unit-row td{text-align:right;background:#f7f7f7;font-weight:700}.print-section .print-note{text-align:right}.print-sign{display:flex;justify-content:space-between;margin-top:12px;padding-top:7px;border-top:1px solid #aaa;font-size:9px;break-inside:avoid}}
+
+.action-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.action-group{border:1px solid var(--line);background:#fbfdfb;border-radius:12px;padding:10px;min-width:0}.action-group-title{font-size:11px;font-weight:800;color:#718077;margin:0 0 8px}.action-group .toolbar{display:grid;grid-template-columns:1fr;gap:7px}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group .btn{width:100%;min-height:40px;padding:9px 8px;font-size:11px}.action-group .btn.primary-action{background:var(--green);color:#fff}.utility-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.utility-toolbar .btn{min-height:40px}.utility-toolbar .btn.clear-action{background:#fff5f4;color:#a33b3b;border:1px solid #f2d9d6}.action-status{display:block;margin-top:8px}
+@media(max-width:700px){.action-groups{grid-template-columns:1fr;gap:8px}.action-group .toolbar{grid-template-columns:1fr 1fr}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group{padding:9px}.utility-toolbar .btn{flex:1}}
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
@@ -71,7 +74,20 @@
 <div class="field"><label>نام پروژه</label><input id="project" placeholder="نام پروژه"></div>
 <div class="field"><label>نام مشتری</label><input id="customer" placeholder="نام مشتری"></div>
 <div class="field"><label>وضعیت اتصال</label><input id="sourceStatus" value="در انتظار دریافت اطلاعات از بدنه" disabled></div>
-</div><div class="toolbar" style="margin-top:10px"><button class="btn secondary" onclick="importFromBody()">⟳ به‌روزرسانی از یونیت‌ها</button><button class="btn light" type="button" onclick="clearFrontsPage()" style="background:#fff0f0;color:#a33b3b">پاکسازی صفحه</button><button class="btn light" id="saveLocal">ذخیره روی این دستگاه</button><button class="btn light" id="loadLocal">بازیابی ذخیره</button><button class="btn light" id="exportProject">خروجی فایل پروژه</button><button class="btn light" id="importProject">ورود فایل پروژه</button><input id="projectFile" type="file" accept=".json,application/json" style="display:none"><button class="btn light" onclick="printFronts()">چاپ کل جداول / PDF</button><button class="btn light" onclick="exportCSV()">خروجی SmartCUT · MDF ۱۶ میل</button><span id="autoSaveStatus" class="muted">ذخیره خودکار با اولین تغییر فعال است</span></div><div class="hint">یونیت‌ها و نوع انتخاب‌شده در منوی «درب بصورت» از برنامه بدنه خوانده می‌شوند. تغییرات دستی این صفحه مستقل از قطعات بدنه است.</div></section>
+</div>
+<div class="utility-toolbar"><button class="btn secondary" onclick="importFromBody()">⟳ به‌روزرسانی از یونیت‌ها</button><button class="btn clear-action" type="button" onclick="clearFrontsPage()">پاکسازی صفحه</button></div>
+<div class="action-groups">
+<div class="action-group"><div class="action-group-title">ذخیره‌سازی</div><div class="toolbar">
+<button class="btn primary-action" id="saveLocal">ذخیره پروژه</button><button class="btn light" id="loadLocal">بازیابی پروژه</button>
+</div></div>
+<div class="action-group"><div class="action-group-title">انتقال فایل پروژه</div><div class="toolbar">
+<button class="btn light" id="exportProject">دریافت فایل پروژه</button><button class="btn light" id="importProject">ورود فایل پروژه</button><input id="projectFile" type="file" accept=".json,application/json" style="display:none">
+</div></div>
+<div class="action-group output-group"><div class="action-group-title">چاپ و خروجی برش</div><div class="toolbar">
+<button class="btn dark" onclick="printFronts()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportCSV()">SmartCUT · 16 MDF</button>
+</div></div>
+</div>
+<span id="autoSaveStatus" class="muted action-status">ذخیره خودکار با اولین تغییر فعال است</span><div class="hint">یونیت‌ها و نوع انتخاب‌شده در منوی «درب بصورت» از برنامه بدنه خوانده می‌شوند. تغییرات دستی این صفحه مستقل از قطعات بدنه است.</div></section>
 
 <section class="card"><div class="foot"><div><h2 class="section-title" style="margin-bottom:4px">۱. درب‌ها و نماها</h2><div class="muted">قطعات هر یونیت زیر نام همان یونیت قرار می‌گیرند. برای افزودن قطعه، مشخصات قطعه قبلی همان یونیت کپی می‌شود.</div></div><div class="toolbar"><button class="btn dark" onclick="addUnit()">＋ افزودن یونیت جدید</button></div></div>
 <div class="table-wrap"><table><thead><tr><th>اسم یونیت</th><th>طول (cm)</th><th>عرض (cm)</th><th>تعداد</th><th style="min-width:180px">نوار / شیار / فارسی</th><th>رنگ / کد رنگ</th><th>نوع قطعه</th><th>توضیح تکمیلی</th><th>عملیات</th></tr></thead><tbody id="doorRows"></tbody></table></div>
