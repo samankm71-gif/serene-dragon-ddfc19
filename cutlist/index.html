@@ -472,7 +472,7 @@ $('printAll').onclick=()=>{if(!units.length){alert('اول حداقل یک یو�
 $('printHardware').onclick=printHardware;
 $('unitSearch').addEventListener('input',render);refreshUnitNameOptions(false);refreshDoorOptions();renderPartsPreview();setProjectDate(isoDate(new Date()));resetUnitHistory();
 try{const draft=localStorage.getItem(AUTO_DRAFT_KEY);if(draft){const parsed=JSON.parse(draft);if(parsed&&Array.isArray(parsed.units)&&confirm('یک نسخه ذخیره‌شده خودکار از پروژه پیدا شد. بازیابی شود؟'))apply(parsed);else setAutoSaveStatus('ذخیره خودکار فعال است')}}catch(e){setAutoSaveStatus('ذخیره خودکار فعال است')}
-</script><script src="drive-sync.js?v=20261201-4"></script>
+</script><script src="drive-sync.js?v=20261202-1"></script>
 <script>
 (function(){
  const digitMap={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
