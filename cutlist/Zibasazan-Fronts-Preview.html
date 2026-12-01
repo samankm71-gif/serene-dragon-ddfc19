@@ -27,7 +27,7 @@ td .qty{font-weight:800;color:#24583b}
 @media(max-width:700px){thead th{padding:10px 7px}tbody td{padding:8px 6px}}
 
 @media(max-width:700px){.app{padding:8px}.top{padding:14px}.brand{font-size:20px}.meta{grid-template-columns:1fr 1fr}.card{padding:11px}}
-@page{size:A4 portrait;margin:8mm}
+@page{size:A4 portrait;margin:8mm 8mm 18mm}
 @media print{
  html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important}
  body{font-size:8px!important}
@@ -82,14 +82,14 @@ td .qty{font-weight:800;color:#24583b}
 }
 
 #printArea{display:none}
-@page{size:A4 portrait;margin:8mm}
+@page{size:A4 portrait;margin:8mm 8mm 18mm}
 @media print{html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important}body{font-family:Tahoma,Arial,sans-serif;color:#111!important;font-size:9px!important}.app{display:none!important}#printArea{display:block!important;width:100%!important;margin:0!important;padding:0!important}.print-project{border-bottom:1px solid #777;padding:0 0 5px;margin:0 0 9px}.print-project h2{font-size:14px;margin:0 0 4px;font-weight:800}.print-project-meta{font-size:9px;line-height:1.7}.print-section{margin:0 0 10px;break-inside:auto;page-break-inside:auto}.print-section h3{font-size:11px;margin:0 0 4px;padding:4px 6px;background:#eee;border:1px solid #aaa}.print-section table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}.print-section th,.print-section td{border:1px solid #aaa;padding:3px 4px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;line-height:1.45;font-size:10px}.print-section th{background:#f1f1f1;font-weight:700}.print-section .print-unit-row td{text-align:right;background:#f7f7f7;font-weight:700}.print-section .print-note{text-align:right}.print-sign{display:flex;justify-content:space-between;margin-top:12px;padding-top:7px;border-top:1px solid #aaa;font-size:9px;break-inside:avoid}}
 
 .action-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.action-group{border:1px solid var(--line);background:#fbfdfb;border-radius:12px;padding:10px;min-width:0}.action-group-title{font-size:11px;font-weight:800;color:#718077;margin:0 0 8px}.action-group .toolbar{display:grid;grid-template-columns:1fr;gap:7px}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group .btn{width:100%;min-height:50px;padding:12px 10px;font-size:16px;font-weight:700;line-height:1.6}.action-group .btn.primary-action{background:var(--green);color:#fff}.utility-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.utility-toolbar .btn{min-height:40px}.utility-toolbar .btn.clear-action{background:#fff5f4;color:#a33b3b;border:1px solid #f2d9d6}.action-status{display:block;margin-top:8px}
 @media(max-width:700px){.action-groups{grid-template-columns:1fr;gap:8px}.action-group .toolbar{grid-template-columns:1fr 1fr}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group{padding:9px}.action-group .btn{font-size:15px;min-height:48px;padding:10px 8px}.utility-toolbar .btn{flex:1}}
 
 /* چیدمان نهایی برگه چاپ و PDF */
-@page{size:A4 portrait;margin:8mm}
+@page{size:A4 portrait;margin:8mm 8mm 18mm}
 @media print{
  #printArea{color:#17231b;font-family:Tahoma,Arial,sans-serif}
  .print-project{border-bottom:2px solid #47795a;padding:0 0 8px;margin:0 0 12px}
@@ -240,7 +240,7 @@ td .qty{font-weight:800;color:#24583b}
 }
 
 
-@media print{.print-quote{display:flex;align-items:center;justify-content:center;gap:8px;margin:7mm 0 0;padding:3mm 2mm 0;border-top:1px solid #8eaa96;color:#315b40;text-align:center;font-size:9px;line-height:1.8;break-inside:avoid;page-break-inside:avoid}.print-quote-mark{color:#399363;font-size:12px}.print-quote-brand{font-size:8px;color:#71877a;white-space:nowrap}}
+@media print{.print-quote{position:fixed;left:0;right:0;bottom:0;z-index:999;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:2mm 0 0;background:#fff;border-top:1px solid #8eaa96;color:#315b40;text-align:center;font-size:9px;line-height:1.8;break-inside:avoid;page-break-inside:avoid}.print-quote-mark{color:#399363;font-size:12px}.print-quote-brand{font-size:8px;color:#71877a;white-space:nowrap}}
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
