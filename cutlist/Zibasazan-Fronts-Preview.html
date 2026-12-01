@@ -76,18 +76,7 @@
 <div class="field"><label>وضعیت اتصال</label><input id="sourceStatus" value="در انتظار دریافت اطلاعات از بدنه" disabled></div>
 </div>
 <div class="utility-toolbar"><button class="btn secondary" onclick="importFromBody()">⟳ به‌روزرسانی از یونیت‌ها</button><button class="btn clear-action" type="button" onclick="clearFrontsPage()">پاکسازی صفحه</button></div>
-<div class="action-groups">
-<div class="action-group"><div class="action-group-title">ذخیره‌سازی</div><div class="toolbar">
-<button class="btn primary-action" id="saveLocal">ذخیره پروژه</button><button class="btn light" id="loadLocal">بازیابی پروژه</button>
-</div></div>
-<div class="action-group"><div class="action-group-title">انتقال فایل پروژه</div><div class="toolbar">
-<button class="btn light" id="exportProject">دریافت فایل پروژه</button><button class="btn light" id="importProject">ورود فایل پروژه</button><input id="projectFile" type="file" accept=".json,application/json" style="display:none">
-</div></div>
-<div class="action-group output-group"><div class="action-group-title">چاپ و خروجی برش</div><div class="toolbar">
-<button class="btn dark" onclick="printFronts()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportCSV()">SmartCUT · 16 MDF</button>
-</div></div>
-</div>
-<span id="autoSaveStatus" class="muted action-status">ذخیره خودکار با اولین تغییر فعال است</span><div class="hint">یونیت‌ها و نوع انتخاب‌شده در منوی «درب بصورت» از برنامه بدنه خوانده می‌شوند. تغییرات دستی این صفحه مستقل از قطعات بدنه است.</div></section>
+
 
 <section class="card"><div class="foot"><div><h2 class="section-title" style="margin-bottom:4px">۱. درب‌ها و نماها</h2><div class="muted">قطعات هر یونیت زیر نام همان یونیت قرار می‌گیرند. برای افزودن قطعه، مشخصات قطعه قبلی همان یونیت کپی می‌شود.</div></div><div class="toolbar"><button class="btn dark" onclick="addUnit()">＋ افزودن یونیت جدید</button></div></div>
 <div class="table-wrap"><table><thead><tr><th>اسم یونیت</th><th>طول (cm)</th><th>عرض (cm)</th><th>تعداد</th><th style="min-width:180px">نوار / شیار / فارسی</th><th>رنگ / کد رنگ</th><th>نوع قطعه</th><th>توضیح تکمیلی</th><th>عملیات</th></tr></thead><tbody id="doorRows"></tbody></table></div>
@@ -99,6 +88,18 @@
 
 <section class="card"><h2 class="section-title">۳. پاخور</h2><div class="muted">جدول مستقل؛ عنوان بخش جایگزین منوی نوع قطعه است. ردیف‌ها قابل افزودن، کپی، حذف و ویرایش هستند.</div><div class="table-wrap"><table><thead><tr><th>طول (cm)</th><th>عرض (cm)</th><th>تعداد</th><th>نوار / شیار / فارسی</th><th>رنگ / کد رنگ</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody id="plinthRows"></tbody></table></div><div class="toolbar" style="margin-top:10px"><button class="btn secondary" onclick="addSpecial('plinth')">＋ افزودن پاخور</button></div></section>
 <section class="card"><h2 class="section-title">۴. قطعات مستقل و نماکاری</h2><div class="muted">قطعاتی که به یونیت مشخصی وابسته نیستند؛ مانند قاب دور یخچال، تاج و نماکاری دیوار.</div><div class="table-wrap"><table><thead><tr><th>نوع قطعه</th><th>طول (cm)</th><th>عرض (cm)</th><th>تعداد</th><th>نوار / شیار / فارسی</th><th>رنگ / کد رنگ</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody id="independentRows"></tbody></table></div><div class="toolbar" style="margin-top:10px"><button class="btn secondary" onclick="addSpecial('independent')">＋ افزودن قطعه مستقل</button></div></section>
+<section class="card"><h2 class="section-title">ذخیره‌سازی و خروجی پروژه</h2><div class="action-groups">
+<div class="action-group"><div class="action-group-title">ذخیره‌سازی</div><div class="toolbar">
+<button class="btn primary-action" id="saveLocal">ذخیره پروژه</button><button class="btn light" id="loadLocal">بازیابی پروژه</button>
+</div></div>
+<div class="action-group"><div class="action-group-title">انتقال فایل پروژه</div><div class="toolbar">
+<button class="btn light" id="exportProject">دریافت فایل پروژه</button><button class="btn light" id="importProject">ورود فایل پروژه</button><input id="projectFile" type="file" accept=".json,application/json" style="display:none">
+</div></div>
+<div class="action-group output-group"><div class="action-group-title">چاپ و خروجی برش</div><div class="toolbar">
+<button class="btn dark" onclick="printFronts()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportCSV()">SmartCUT · 16 MDF</button>
+</div></div>
+</div>
+<span id="autoSaveStatus" class="muted action-status">ذخیره خودکار با اولین تغییر فعال است</span><div class="hint">یونیت‌ها و نوع انتخاب‌شده در منوی «درب بصورت» از برنامه بدنه خوانده می‌شوند. تغییرات دستی این صفحه مستقل از قطعات بدنه است.</div></section></section>
 </main>
 <div id="printArea"></div>
 <script>
