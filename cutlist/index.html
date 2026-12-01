@@ -297,15 +297,17 @@ const doorOptions=['بازشو دو لنگه','بازشو تک لنگه','دو �
 const doorLabel=value=>String(value||'').replace(/^درب\\s*/,'');
 function unitDoorOptions(u){if(u.type==='زمینی')return u.customName==='گاز'?['کشویی']:groundDoorOptions;if(u.type==='هوایی')return ['هود','آبچکان'].includes(u.customName)?hoodDoorOptions:airDoorOptions;if(u.type==='ایستاده')return u.customName==='ایستاده فر دار'?['تک لنگه بازشو','کشو + تک لنگه بازشو']:(u.customName==='ایستاده معمولی'?standingOrdinaryDoorOptions:standingDoorOptions);return doorOptions;}
 function syncDrawerFrontBack(u){
- if(!u||!Number.isFinite(Number(u.w)))return;
- const front=+(Number(u.w)-9.1).toFixed(1);
+ if(!u)return;
+ const front=Number.isFinite(Number(u.w))?+(Number(u.w)-9.1).toFixed(1):null;
  (u.parts||[]).forEach(p=>{
   const n=String(p.name||'');
-  if(/^جلو و عقب کشوهای /.test(n))p.length=front;
+  if(/^جلو و عقب کشوهای /.test(n)&&front!==null)p.length=front;
   else if(/^3MM کشوهای /.test(n)){
    const ids=n.replace('3MM کشوهای ','');
    const frontPart=(u.parts||[]).find(x=>x.name==='جلو و عقب کشوهای '+ids);
+   const sidePart=(u.parts||[]).find(x=>x.name==='بغل کشوهای '+ids);
    if(frontPart)p.length=+(Number(frontPart.length)+1.5).toFixed(1);
+   if(sidePart)p.width=+(Number(sidePart.length)-1.7).toFixed(1);
   }
  });
 }
