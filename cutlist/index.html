@@ -299,11 +299,9 @@ function unitDoorOptions(u){if(u.type==='زمینی')return u.customName==='گا
 function syncDrawerFrontBack(u){
  if(!u)return;
  const parts=u.parts||[];
- const front=Number.isFinite(Number(u.w))?+(Number(u.w)-9.1).toFixed(1):null;
  const suffix=(name,prefix)=>String(name||'').replace(prefix,'').trim();
  parts.forEach(p=>{
   const n=String(p.name||'');
-  if(/^جلو و عقب کشوهای /.test(n)&&front!==null)p.length=front;
   if(/^3MM(?: پشت)? کشوهای /.test(n)){
    const ids=suffix(n,/^3MM(?: پشت)? کشوهای /);
    const frontPart=parts.find(x=>x.name==='جلو و عقب کشوهای '+ids);
