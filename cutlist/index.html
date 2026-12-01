@@ -89,18 +89,18 @@ const formulas={
 function makeParts(type,w,h,d,s){
 let a=w-3.2,p=[];
 if(type==='زمینی'){p=[['کف',1,w,d],['بغل',2,h-1.6,d],['وادار سقف',2,a,6],['طبقه',s,a,d-3],['3MM',1,w,h-3.6]];}
-if(type==='هوایی')p=[['کف',1,w,d],['بغل',2,h-1.6,d],['سقف',1,a,d-2],['سقف میانی',1,a,d],['طبقه',s,a,d-3],['قید مهار به دیوار',1,a,8],['پشت ۳ میل',1,w-1.7,h-.8]];
-if(type==='ایستاده')p=[['کف',1,w,d],['بغل',2,h-3.2,d],['سقف',1,w,d],['سقف میانی',1,a,d],['طبقه',s,a,d-3],['پشت ۳ میل',1,h,w]];
+if(type==='هوایی')p=[['کف',1,w,d],['بغل',2,h-1.6,d],['سقف',1,a,d-2],['سقف میانی',1,a,d],['طبقه',s,a,d-3],['قید مهار به دیوار',1,a,8],['3MM',1,w-1.7,h-.8]];
+if(type==='ایستاده')p=[['کف',1,w,d],['بغل',2,h-3.2,d],['سقف',1,w,d],['سقف میانی',1,a,d],['طبقه',s,a,d-3],['3MM',1,h,w]];
 return p.filter(x=>x[1]>0).map(x=>({name:x[0],qty:x[1],length:+x[2].toFixed(1),width:+x[3].toFixed(1)}));
 }
 function partsForUnit(type,w,h,d,s,customName,doorType){
  if(type==='زمینی'&&['زمینی معمولی','روی ستون'].includes(customName)){const parts=[{name:'کف',qty:1,length:87,width:55,edges:{top:'نوار'}},{name:'بغل',qty:2,length:71,width:55,edges:{top:'نوار'}},{name:'طبقه',qty:1,length:83.8,width:52,edges:{top:'نوار'}},{name:'قید سقف',qty:2,length:83.8,width:6},{name:'3MM',qty:1,length:87,width:69}];return doorType==='کشویی'?parts.filter(p=>p.name!=='طبقه'):parts;}
- if(type==='زمینی'&&customName==='بایفولدی (کنج)')return [{name:'کف',qty:1,length:90,width:90,edges:{top:'نوار'}},{name:'بغل',qty:2,length:71,width:55,edges:{top:'نوار'}},{name:'طبقه',qty:1,length:88.3,width:88.3,edges:{top:'نوار'}},{name:'وادار کنج',qty:2,length:71,width:6,edges:{top:'نوار'}},{name:'قید سقف جلو ۱',qty:1,length:86.8,width:6},{name:'قید سقف جلو ۲',qty:1,length:40,width:6},{name:'قید سقف عقب ۱',qty:1,length:86,width:6},{name:'قید سقف عقب ۲',qty:1,length:85,width:6},{name:'پشت ۳ میل',qty:2,length:87,width:69}];
- if(type==='ایستاده'&&customName==='ایستاده فر دار')return [{name:'کف',qty:1,length:60,width:60,edges:{top:'نوار'}},{name:'بغل',qty:2,length:224.4,width:60,edges:{top:'نوار'}},{name:'سقف میانی ۱',qty:1,length:56.8,width:60,edges:{top:'نوار'}},{name:'سقف و سقف میانی ۲',qty:2,length:56.8,width:50,edges:{top:'نوار'}},{name:'طبقه پایینی',qty:1,length:56.8,width:57,edges:{top:'نوار'}},{name:'طبقه بالایی',qty:2,length:56.8,width:48,edges:{top:'نوار'}},{name:'3MM',qty:1,length:74.2,width:60},{name:'سه میل',qty:1,length:92,width:56.8}];
+ if(type==='زمینی'&&customName==='بایفولدی (کنج)')return [{name:'کف',qty:1,length:90,width:90,edges:{top:'نوار'}},{name:'بغل',qty:2,length:71,width:55,edges:{top:'نوار'}},{name:'طبقه',qty:1,length:88.3,width:88.3,edges:{top:'نوار'}},{name:'وادار کنج',qty:2,length:71,width:6,edges:{top:'نوار'}},{name:'قید سقف جلو ۱',qty:1,length:86.8,width:6},{name:'قید سقف جلو ۲',qty:1,length:40,width:6},{name:'قید سقف عقب ۱',qty:1,length:86,width:6},{name:'قید سقف عقب ۲',qty:1,length:85,width:6},{name:'3MM',qty:2,length:87,width:69}];
+ if(type==='ایستاده'&&customName==='ایستاده فر دار')return [{name:'کف',qty:1,length:60,width:60,edges:{top:'نوار'}},{name:'بغل',qty:2,length:224.4,width:60,edges:{top:'نوار'}},{name:'سقف میانی ۱',qty:1,length:56.8,width:60,edges:{top:'نوار'}},{name:'سقف و سقف میانی ۲',qty:2,length:56.8,width:50,edges:{top:'نوار'}},{name:'طبقه پایینی',qty:1,length:56.8,width:57,edges:{top:'نوار'}},{name:'طبقه بالایی',qty:2,length:56.8,width:48,edges:{top:'نوار'}},{name:'3MM',qty:1,length:74.2,width:60},{name:'3MM',qty:1,length:92,width:56.8}];
  if(type==='هوایی'&&customName==='هوایی معمولی'){const parts=[{name:'کف',qty:1,length:86,width:33,edges:{top:'نوار',bottom:'شیار'}},{name:'بغل',qty:2,length:88.4,width:33,edges:{top:'نوار',bottom:'شیار'}},{name:'سقف',qty:1,length:82.8,width:31,edges:{top:'نوار'}},{name:'طبقه',qty:2,length:82.8,width:30,edges:{top:'نوار'}},{name:'قید مهار پشت',qty:2,length:82.8,width:8},{name:'پشت ۳ میل',qty:1,length:84.3,width:89.2}];if(['جکی دو تکه','ترکیب جکی و بازشو'].includes(doorType))parts.push({name:'قید',qty:1,length:+(w-3.2).toFixed(1),width:7,edges:{top:'نوار'}});return parts;}
  if(type==='زمینی'&&customName==='گاز')s=0;
  if(type==='هوایی'&&['هود','آبچکان'].includes(customName)){const parts=[{name:'بغل',qty:2,length:90,width:33,edges:{top:'نوار',right:'نوار',bottom:'شیار'}},{name:'سقف میانی',qty:1,length:84.8,width:33,edges:{top:'نوار',bottom:'شیار'}},{name:'سقف',qty:1,length:84.8,width:31,edges:{top:'نوار'}},{name:'طبقه',qty:1,length:84.8,width:30,edges:{top:'نوار'}},{name:'وادار پشتی',qty:2,length:84.8,width:8},{name:'پشت ۳ میل',qty:1,length:86.3,width:52}];if(customName==='هود')parts.push({name:'کفی هود',qty:1,length:84.8,width:32.9,edges:{top:'نوار'}});if(['جکی دو تکه','ترکیب جکی و بازشو'].includes(doorType))parts.push({name:'قید',qty:1,length:+(w-3.2).toFixed(1),width:7,edges:{top:'نوار'}});return parts;}
- let parts=makeParts(type,w,h,d,s);if(type==='ایستاده')parts=parts.map(p=>/سه میل/.test(p.name)?p:{...p,edges:{...(p.edges||{}),top:'نوار'}});if(type==='زمینی'&&customName==='سینک'){parts=parts.filter(p=>['کف','بغل','وادار سقف'].includes(p.name)).map(p=>{let q={...p};if(p.name==='وادار سقف')q.name='قید';else q.edges={top:'نوار'};return q})}if(type==='زمینی'&&customName==='گاز'){parts=parts.map(p=>['کف','بغل'].includes(p.name)?{...p,edges:{top:'نوار'}}:p)}return parts;
+ let parts=makeParts(type,w,h,d,s);if(type==='ایستاده')parts=parts.map(p=>isThreeMMPart(p)?{...p,edges:{}}:{...p,edges:{...(p.edges||{}),top:'نوار'}});if(type==='زمینی'&&customName==='سینک'){parts=parts.filter(p=>['کف','بغل','وادار سقف'].includes(p.name)).map(p=>{let q={...p};if(p.name==='وادار سقف')q.name='قید';else q.edges={top:'نوار'};return q})}if(type==='زمینی'&&customName==='گاز'){parts=parts.map(p=>['کف','بغل'].includes(p.name)?{...p,edges:{top:'نوار'}}:p)}return parts;
 }
 const unitOptions={زمینی:['زمینی معمولی','سینک','گاز','بایفولدی (کنج)','روی ستون','غیره'],هوایی:['هوایی معمولی','هود','آبچکان','بالا یخچالی','روی ستون','غیره'],ایستاده:['ایستاده فر دار','ایستاده معمولی','بدنه پکیج'],سفارشی:['غیره']};
 const groundDoorOptions=['بازشو دو لنگه','بازشو تک لنگه','کشویی','داشبوردی','غیره'];
@@ -162,7 +162,7 @@ function isThreeMMPart(p){return /^(?:3MM|3\\s*mm|۳\\s*میل|3\\s*میل|سه\
  return out+'</svg>';
 }
 window.cycleEdgeGroup=(i,indices,side)=>{const order=['','نوار','شیار','فارسی'];const current=units[i]?.parts[indices[0]]?.edges?.[side]||'';const next=order[(order.indexOf(current)+1)%order.length];indices.forEach(j=>{const p=units[i]?.parts[j];if(p){p.edges=p.edges||{};p.edges[side]=next}});render();scheduleAutoSave()};
-function groupedParts(parts){const groups=[],map=new Map();parts.forEach((p,index)=>{const e=p.edges||{},edgeKey=['top','right','bottom','left'].map(k=>e[k]||'').join('|');const thickness=/۳\s*میل|3\s*میل|3mm|سه\s*میل/i.test(p.name)?3:16;const key=[Number(p.length),Number(p.width),thickness,edgeKey,p._copyGroup||''].join('|');if(!map.has(key)){const g={part:p,indices:[index],names:[p.name],qty:Number(p.qty)||0};map.set(key,g);groups.push(g)}else{const g=map.get(key);g.indices.push(index);g.qty+=Number(p.qty)||0;if(!g.names.includes(p.name))g.names.push(p.name)}});return groups.map(g=>{let displayName=g.names.join(' + ');const matches=g.names.map(n=>n.match(/^(بغل کشوهای |جلو و عقب کشوهای |کف ۳ میل کشوهای )(.+)$/));if(matches.length&&matches.every(Boolean)&&matches.every(m=>m[1]===matches[0][1])){const nums=[...new Set(matches.flatMap(m=>(m[2].match(/\d+/g)||[]).map(Number)))].sort((a,b)=>a-b);if(nums.length)displayName=matches[0][1]+nums.join(' و ')}return {...g,displayName,thickness:/۳\s*میل|3\s*میل|3mm|سه\s*میل/i.test(g.names.join(' '))?3:16}})}
+function groupedParts(parts){const groups=[],map=new Map();parts.forEach((p,index)=>{const e=p.edges||{},edgeKey=['top','right','bottom','left'].map(k=>e[k]||'').join('|');const thickness=/۳\s*میل|3\s*میل|3mm|سه\s*میل/i.test(p.name)?3:16;const key=[Number(p.length),Number(p.width),thickness,edgeKey,p._copyGroup||''].join('|');if(!map.has(key)){const g={part:p,indices:[index],names:[p.name],qty:Number(p.qty)||0};map.set(key,g);groups.push(g)}else{const g=map.get(key);g.indices.push(index);g.qty+=Number(p.qty)||0;if(!g.names.includes(p.name))g.names.push(p.name)}});return groups.map(g=>{let displayName=g.names.join(' + ');const matches=g.names.map(n=>n.match(/^(بغل کشوهای |جلو و عقب کشوهای |3MM کشوهای )(.+)$/));if(matches.length&&matches.every(Boolean)&&matches.every(m=>m[1]===matches[0][1])){const nums=[...new Set(matches.flatMap(m=>(m[2].match(/\d+/g)||[]).map(Number)))].sort((a,b)=>a-b);if(nums.length)displayName=matches[0][1]+nums.join(' و ')}return {...g,displayName,thickness:/۳\s*میل|3\s*میل|3mm|سه\s*میل/i.test(g.names.join(' '))?3:16}})}
 function smartCutCategory(unit,part){
  if(String(unit.customName||'').trim()==='سینک')return null;
  return /۳\s*میل|3\s*میل|3mm|سه\s*میل/i.test(String(part.name||''))?'3':'16';
@@ -217,7 +217,7 @@ function syncDrawerFrontBack(u){
  (u.parts||[]).forEach(p=>{
   const n=String(p.name||'');
   if(/^جلو و عقب کشوهای /.test(n))p.length=front;
-  else if(/^کف ۳ میل کشوهای /.test(n)){
+  else if(/^3MM کشوهای /.test(n)){
    const ids=n.replace('3MM کشوهای ','');
    const frontPart=(u.parts||[]).find(x=>x.name==='جلو و عقب کشوهای '+ids);
    if(frontPart)p.length=+(Number(frontPart.length)+1.5).toFixed(1);
@@ -236,7 +236,7 @@ function recalcFromBase(u,part,field,delta){
    u.w=+(Number(u.w||0)+delta).toFixed(1);
   }
   if(field==='width'){
-   if(type==='زمینی'){adjust(p=>/^بغل$/.test(p.name),'width');adjust(p=>/^طبقه$/.test(p.name),'width');adjust(p=>/بغل کشو/.test(p.name),'length');adjust(p=>/کف ۳ میل کشو/.test(p.name),'width');}
+   if(type==='زمینی'){adjust(p=>/^بغل$/.test(p.name),'width');adjust(p=>/^طبقه$/.test(p.name),'width');adjust(p=>/بغل کشو/.test(p.name),'length');adjust(p=>/3MM کشو/.test(p.name),'width');}
    if(type==='هوایی')adjust(p=>/^بغل$|^سقف$|سقف میانی|^طبقه$/.test(p.name),'width');
    if(type==='ایستاده')adjust(p=>/^بغل$|^سقف$|سقف میانی|^طبقه$/.test(p.name),'width');
    u.d=+(Number(u.d||0)+delta).toFixed(1);
@@ -254,7 +254,7 @@ function recalcFromBase(u,part,field,delta){
  }
  if(n==='بغل'&&field==='length'){
   if(type==='زمینی'||type==='هوایی')adjust(p=>/3MM/.test(p.name),'width',delta);
-  if(type==='ایستاده')adjust(p=>/پشت ۳ میل/.test(p.name),'length',delta);
+  if(type==='ایستاده')adjust(p=>/3MM/.test(p.name),'length',delta);
   u.h=+(Number(u.h||0)+delta).toFixed(1);
  }
 }
