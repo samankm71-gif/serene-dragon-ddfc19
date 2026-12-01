@@ -325,7 +325,7 @@ function recalcFromBase(u,part,field,delta){
    u.w=+(Number(u.w||0)+delta).toFixed(1);
   }
   if(field==='width'){
-   if(type==='زمینی'){adjust(p=>/^بغل$/.test(p.name),'width');adjust(p=>/^طبقه$/.test(p.name),'width');adjust(p=>/بغل کشو/.test(p.name),'length');adjust(p=>/3MM کشو/.test(p.name),'width');}
+   if(type==='زمینی'){adjust(p=>/^بغل$/.test(p.name),'width');adjust(p=>/^طبقه$/.test(p.name),'width');adjust(p=>/بغل کشو/.test(p.name),'length');}
    if(type==='هوایی')adjust(p=>/^بغل$|^سقف$|سقف میانی|^طبقه$/.test(p.name),'width');
    if(type==='ایستاده')adjust(p=>/^بغل$|^سقف$|سقف میانی|^طبقه$/.test(p.name),'width');
    u.d=+(Number(u.d||0)+delta).toFixed(1);
@@ -342,8 +342,6 @@ function recalcFromBase(u,part,field,delta){
   u.d=+(Number(u.d||0)+delta).toFixed(1);
  }
  if(n==='بغل'&&field==='length'){
-  if(type==='زمینی'||type==='هوایی')adjust(p=>/3MM/.test(p.name),'width',delta);
-  if(type==='ایستاده')adjust(p=>/3MM/.test(p.name),'length',delta);
   u.h=+(Number(u.h||0)+delta).toFixed(1);
  }
 }
