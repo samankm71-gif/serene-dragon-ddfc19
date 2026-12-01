@@ -182,27 +182,72 @@ function smartCutCategory(unit,part){
  if(String(unit.customName||'').trim()==='سینک')return null;
  return /۳\s*میل|3\s*میل|3mm|سه\s*میل/i.test(String(part.name||''))?'3':'16';
 }
+function expectedPartsForUnit(unit){
+ if(!unit||unit.type==='سفارشی'||!['زمینی','هوایی','ایستاده'].includes(unit.type))return null;
+ const expected=partsForUnit(unit.type,Number(unit.w)||0,Number(unit.h)||0,Number(unit.d)||0,Number(unit.s)||0,unit.customName||'',unit.door||'').map(p=>({...p}));
+ const specs=Array.isArray(unit.drawerSpecs)?unit.drawerSpecs:[];
+ const groups=new Map();
+ specs.forEach(ds=>{
+  const side=Number(ds.depth)||0,front=Number(ds.frontLength)||0,dh=Number(ds.height)||0;
+  const key=[side,dh,front,+(front+1.5).toFixed(1),+(side-1.7).toFixed(1)].join('|');
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(ds);
+ });
+ groups.forEach(group=>{
+  const ds=group[0],numbers=group.map(x=>x.number).join(' و '),count=group.length;
+  expected.push(
+   {name:'بغل کشوهای '+numbers,qty:2*count,length:Number(ds.depth),width:Number(ds.height)},
+   {name:'جلو و عقب کشوهای '+numbers,qty:2*count,length:Number(ds.frontLength),width:Number(ds.height)},
+   {name:'3MM کشوهای '+numbers,qty:count,length:+(Number(ds.frontLength)+1.5).toFixed(1),width:+(Number(ds.depth)-1.7).toFixed(1)}
+  );
+ });
+ return expected;
+}
 function checkPartDimensions(){
  const boards={16:{length:366,width:210,label:'MDF شانزده میل · ۳۶۶ × ۲۱۰ سانتی‌متر'},3:{length:244,width:183,label:'MDF سه میل · ۲۴۴ × ۱۸۳ سانتی‌متر'}};
  const problems=[];
- units.forEach((unit,unitIndex)=>(unit.parts||[]).forEach(part=>{
-  const category=smartCutCategory(unit,part);
-  if(!category)return;
-  const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
-  if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0){
-   problems.push({unit:unit.name||('U'+(unit.unitNo||unitIndex+1)),name:part.name||'قطعه بدون نام',length:part.length,width:part.width,qty:part.qty,category,reason:'ابعاد واردشده صفر، منفی یا نامعتبر است'});
-   return;
-  }
-  const board=boards[category];
-  const fits=(length<=board.length&&width<=board.width)||(width<=board.length&&length<=board.width);
-  if(!fits)problems.push({unit:unit.name||('U'+(unit.unitNo||unitIndex+1)),name:part.name||'قطعه بدون نام',length,width,qty,category,reason:'با چرخش ۹۰ درجه هم داخل ورق جا نمی‌شود'});
- }));
+ units.forEach((unit,unitIndex)=>{
+  const unitLabel=unit.name||('U'+(unit.unitNo||unitIndex+1));
+  const expected=expectedPartsForUnit(unit);
+  const expectedByName=new Map();
+  (expected||[]).forEach(p=>{
+   const key=String(p.name||'').trim();
+   if(!expectedByName.has(key))expectedByName.set(key,[]);
+   expectedByName.get(key).push(p);
+  });
+  const usedByName=new Map();
+  (unit.parts||[]).forEach(part=>{
+   const category=smartCutCategory(unit,part);
+   if(!category)return;
+   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
+   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0){
+    problems.push({unit:unitLabel,name:part.name||'قطعه بدون نام',length:part.length,width:part.width,qty,category,reason:'ابعاد واردشده صفر، منفی یا نامعتبر است'});
+    return;
+   }
+   const board=boards[category];
+   const fits=(length<=board.length&&width<=board.width)||(width<=board.length&&length<=board.width);
+   if(!fits)problems.push({unit:unitLabel,name:part.name||'قطعه بدون نام',length,width,qty,category,reason:'با چرخش ۹۰ درجه هم داخل ورق جا نمی‌شود'});
+   if(expected){
+    const key=String(part.name||'').trim(),candidates=expectedByName.get(key)||[];
+    if(candidates.length){
+     const occurrence=usedByName.get(key)||0;
+     usedByName.set(key,occurrence+1);
+     // Extra copies made with the copy button inherit the same dimensional standard.
+     const ref=candidates[Math.min(occurrence,candidates.length-1)];
+     const expL=Number(ref.length),expW=Number(ref.width);
+     if(Math.abs(length-expL)>0.05||Math.abs(width-expW)>0.05){
+      problems.push({unit:unitLabel,name:part.name||'قطعه بدون نام',length,width,qty,category,expectedLength:expL,expectedWidth:expW,reason:'ابعاد قطعه با فرمول این یونیت مطابقت ندارد'});
+     }
+    }
+   }
+  });
+ });
  const box=$('dimensionCheckResults');
  if(!units.length){box.innerHTML='ابتدا حداقل یک یونیت به پروژه اضافه کن.';box.classList.remove('hidden');return}
  if(!problems.length){
-  box.innerHTML='<div class="dimension-check-ok">✓ بررسی ابعاد تمام قطعات انجام شد؛ موردی خارج از ابعاد ورق پیدا نشد.</div><div class="small" style="margin-top:5px">MDF شانزده میل: ۳۶۶ × ۲۱۰ | MDF سه میل: ۲۴۴ × ۱۸۳ سانتی‌متر · امکان چرخش قطعه لحاظ شده است.</div>';
+  box.innerHTML='<div class="dimension-check-ok">✓ بررسی انجام شد؛ ابعاد قطعات با فرمول یونیت‌ها و اندازه ورق‌ها مغایرتی ندارد.</div><div class="small" style="margin-top:5px">قطعات داخلی و پشت ۳ میل با اندازه محاسبه‌شده برای همان یونیت مقایسه شدند. یونیت‌های سفارشی فقط از نظر ابعاد ورق بررسی می‌شوند.</div>';
  }else{
-  box.innerHTML='<b class="dimension-check-bad">⚠ '+problems.length+' مورد نیازمند بررسی پیدا شد</b><div class="small" style="margin-top:5px">ابعاد قطعات با ورق مربوطه و با درنظرگرفتن چرخش ۹۰ درجه بررسی شده‌اند. ابعاد ورق ۳۶۶ × ۱۸۳ در کنترل MDF شانزده میل مبنا نیست.</div><div class="table-wrap"><table class="dimension-check-table"><thead><tr><th>یونیت</th><th>قطعه</th><th>ضخامت</th><th>طول × عرض</th><th>تعداد</th><th>نتیجه</th></tr></thead><tbody>'+problems.map(p=>'<tr><td>'+esc(p.unit)+'</td><td>'+esc(p.name)+'</td><td>'+p.category+' میل</td><td>'+esc(String(p.length))+' × '+esc(String(p.width))+'</td><td>'+esc(String(p.qty??''))+'</td><td class="dimension-check-bad">'+esc(p.reason)+'</td></tr>').join('')+'</tbody></table></div>';
+  box.innerHTML='<b class="dimension-check-bad">⚠ '+problems.length+' مورد نیازمند بررسی پیدا شد</b><div class="small" style="margin-top:5px">ابعاد قطعات با فرمول یونیت و همچنین اندازه ورق مربوطه بررسی شده‌اند. یونیت‌های سفارشی فقط کنترل ابعاد ورق دارند.</div><div class="table-wrap"><table class="dimension-check-table"><thead><tr><th>یونیت</th><th>قطعه</th><th>ضخامت</th><th>ابعاد فعلی</th><th>ابعاد مورد انتظار</th><th>تعداد</th><th>نتیجه</th></tr></thead><tbody>'+problems.map(p=>'<tr><td>'+esc(p.unit)+'</td><td>'+esc(p.name)+'</td><td>'+p.category+' میل</td><td>'+esc(String(p.length))+' × '+esc(String(p.width))+'</td><td>'+(p.expectedLength!==undefined?esc(String(p.expectedLength))+' × '+esc(String(p.expectedWidth)):'—')+'</td><td>'+esc(String(p.qty??''))+'</td><td class="dimension-check-bad">'+esc(p.reason)+'</td></tr>').join('')+'</tbody></table></div>';
  }
  box.classList.remove('hidden');
 }
