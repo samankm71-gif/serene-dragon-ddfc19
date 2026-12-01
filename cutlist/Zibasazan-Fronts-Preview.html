@@ -87,6 +87,30 @@ td .qty{font-weight:800;color:#24583b}
 
 .action-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.action-group{border:1px solid var(--line);background:#fbfdfb;border-radius:12px;padding:10px;min-width:0}.action-group-title{font-size:11px;font-weight:800;color:#718077;margin:0 0 8px}.action-group .toolbar{display:grid;grid-template-columns:1fr;gap:7px}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group .btn{width:100%;min-height:40px;padding:9px 8px;font-size:11px}.action-group .btn.primary-action{background:var(--green);color:#fff}.utility-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.utility-toolbar .btn{min-height:40px}.utility-toolbar .btn.clear-action{background:#fff5f4;color:#a33b3b;border:1px solid #f2d9d6}.action-status{display:block;margin-top:8px}
 @media(max-width:700px){.action-groups{grid-template-columns:1fr;gap:8px}.action-group .toolbar{grid-template-columns:1fr 1fr}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group{padding:9px}.utility-toolbar .btn{flex:1}}
+
+/* چیدمان نهایی برگه چاپ و PDF */
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ #printArea{color:#17231b;font-family:Tahoma,Arial,sans-serif}
+ .print-project{border-bottom:2px solid #47795a;padding:0 0 8px;margin:0 0 12px}
+ .print-project h2{font-size:16px;letter-spacing:0;margin:0 0 7px;color:#1f4932}
+ .print-project-meta{font-size:10px;line-height:1.9;color:#3e4b42}
+ .print-section{margin:0 0 13px;break-inside:auto;page-break-inside:auto}
+ .print-section h3{font-size:11px;margin:0 0 6px;padding:7px 9px;background:#edf3ee!important;color:#244b34;border:1px solid #cbd9ce;border-right:4px solid #39815a;border-radius:3px;break-after:avoid-page;page-break-after:avoid}
+ .print-section table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9px;direction:rtl}
+ .print-section thead{display:table-header-group}
+ .print-section tr{break-inside:avoid;page-break-inside:avoid}
+ .print-section th,.print-section td{border:1px solid #c5cec7;padding:6px 7px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;line-height:1.6;font-size:9px}
+ .print-section th{background:#e8eee9!important;color:#263e2e;font-weight:800;border-bottom:2px solid #9daf9f}
+ .print-section tbody tr:nth-child(even):not(.print-unit-row) td{background:#fafcfb}
+ .print-section .print-unit-row{break-after:avoid;page-break-after:avoid}
+ .print-section .print-unit-row td{text-align:right;background:#eaf2ec!important;color:#24563a;font-weight:800;border-top:1.5px solid #9bb6a2;border-bottom:1px solid #bdcfc1;padding:6px 9px}
+ .print-section .print-note{text-align:right}
+ .print-section td:nth-child(1),.print-section td:nth-child(2),.print-section td:nth-child(3){font-variant-numeric:tabular-nums}
+ .print-section td svg{width:58px;height:32px;vertical-align:middle}
+ .print-sign{display:flex;justify-content:space-between;gap:30px;margin-top:16px;padding:10px 4px 0;border-top:1px solid #9eaaa1;font-size:10px;break-inside:avoid}
+}
+
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
