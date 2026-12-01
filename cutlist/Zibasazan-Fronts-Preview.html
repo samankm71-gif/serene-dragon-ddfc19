@@ -241,6 +241,32 @@ td .qty{font-weight:800;color:#24583b}
 
 
 @media print{.print-quote{position:fixed;left:0;right:0;bottom:0;z-index:999;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:2mm 0 0;background:#fff;border-top:1px solid #8eaa96;color:#315b40;text-align:center;font-size:9px;line-height:1.8;break-inside:avoid;page-break-inside:avoid}.print-quote-mark{color:#399363;font-size:12px}.print-quote-brand{font-size:8px;color:#71877a;white-space:nowrap}}
+
+/* تنظیم نهایی اندازه نوشته‌ها: جدول‌ها کمی جمع‌وجورتر، جمله چاپی خواناتر */
+@media screen{
+ body,.app{font-size:14px!important}
+ .brand{font-size:24px!important}
+ .sub{font-size:13px!important}
+ .tag{font-size:12px!important}
+ .section-title{font-size:17px!important}
+ .muted,.small,.field label,.meta label{font-size:12px!important}
+ .field input,.meta input{font-size:13px!important}
+ table{font-size:12px!important}
+ thead th{font-size:12px!important;padding:11px 8px!important}
+ tbody td{font-size:12px!important;padding:9px 7px!important}
+ td input,td select{font-size:12px!important;min-height:38px!important;padding:7px 6px!important}
+ td .qty{font-size:13px!important}
+ .group-name{font-size:14px!important}
+ .group-count{font-size:12px!important}
+ .row-actions .iconbtn{font-size:12px!important;min-height:32px;padding:6px 9px}
+ .shape-cell{min-width:112px!important}
+ .edge-svg{width:96px!important;height:60px!important}
+}
+@media print{
+ .print-quote{font-size:13px!important;line-height:2!important;padding:3mm 0 0!important}
+ .print-quote-mark{font-size:17px!important}
+ .print-quote-brand{font-size:11px!important}
+}
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
