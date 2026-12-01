@@ -331,4 +331,4 @@ window.printOne=i=>printDoc([units[i]]);
 $('printAll').onclick=()=>{if(!units.length){alert('اول حداقل یک یونیت اضافه کن.');return}printDoc(units)};
 $('unitSearch').addEventListener('input',render);refreshUnitNameOptions(false);refreshDoorOptions();renderPartsPreview();setProjectDate(isoDate(new Date()));resetUnitHistory();
 try{const draft=localStorage.getItem(AUTO_DRAFT_KEY);if(draft){const parsed=JSON.parse(draft);if(parsed&&Array.isArray(parsed.units)&&confirm('یک نسخه ذخیره‌شده خودکار از پروژه پیدا شد. بازیابی شود؟'))apply(parsed);else setAutoSaveStatus('ذخیره خودکار فعال است')}}catch(e){setAutoSaveStatus('ذخیره خودکار فعال است')}
-</script><script src="drive-sync.js"></script></body></html>
+</script><script src="drive-sync.js?v=20261201-2"></script></body></html>
