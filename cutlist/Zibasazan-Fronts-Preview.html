@@ -313,6 +313,15 @@ td .qty{font-weight:800;color:#24583b}
   border-bottom:1.5pt solid #202020!important;
  }
 }
+
+/* کاهش مصرف جوهر در ردیف‌های جداکننده چاپ */
+@media print{
+ #printArea .print-section .print-unit-row td{
+  background:#fbfdfb!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+ }
+}
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
