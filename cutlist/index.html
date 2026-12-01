@@ -342,6 +342,8 @@ function recalcFromBase(u,part,field,delta){
   u.d=+(Number(u.d||0)+delta).toFixed(1);
  }
  if(n==='بغل'&&field==='length'){
+  if(type==='زمینی'||type==='هوایی')adjust(p=>/3MM/.test(p.name),'width',delta);
+  if(type==='ایستاده')adjust(p=>/3MM/.test(p.name),'length',delta);
   u.h=+(Number(u.h||0)+delta).toFixed(1);
  }
 }
