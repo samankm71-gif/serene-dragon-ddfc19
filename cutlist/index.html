@@ -357,6 +357,17 @@ function applyGroupedEdit(u,ids,field,value){
  ids.forEach(j=>{const p=u.parts[j];if(p){const delta=+(value-Number(p[field]||0)).toFixed(1);if(delta&&(['کف','بغل'].includes(p.name)||(p.name==='سقف میانی'&&u.type==='هوایی'&&['هود','آبچکان'].includes(u.customName))||(/^بغل کشوهای /.test(p.name)&&field==='length')||(/^جلو و عقب کشوهای /.test(p.name)&&field==='length'))){const key=p.name;if(!sources.has(key))sources.set(key,{part:p,delta});}}});
  sources.forEach(({part,delta})=>recalcFromBase(u,part,field,delta));
  ids.forEach(j=>{if(u.parts[j])u.parts[j][field]=value});
+ // فقط برای بالا یخچالی دوقلو: با تغییر طول کف و سقف، دو طبقه متناسب تنظیم شوند.
+ if(u.type==='هوایی'&&u.customName==='بالا یخچالی'&&u.fridgeVariant==='twin'&&field==='length'&&ids.some(j=>u.parts[j]?.name==='کف و سقف')){
+  u.w=value;
+  const inner=+(value-4.8).toFixed(1);
+  const large=Math.floor(inner*2/3);
+  const small=+(inner-large).toFixed(1);
+  const shelf1=u.parts.find(p=>p.name==='طبقه ۱');
+  const shelf2=u.parts.find(p=>p.name==='طبقه ۲');
+  if(shelf1)shelf1.length=large;
+  if(shelf2)shelf2.length=small;
+ }
  syncDrawerFrontBack(u);
 }
 function totalTapeMeters(list=units){let cm=0;(list||[]).forEach(u=>(u.parts||[]).forEach(p=>{const e=p.edges||{},q=Math.max(0,Number(p.qty)||0),l=Math.max(0,Number(p.length)||0),w=Math.max(0,Number(p.width)||0);if(e.top==='نوار')cm+=q*l;if(e.bottom==='نوار')cm+=q*l;if(e.left==='نوار')cm+=q*w;if(e.right==='نوار')cm+=q*w;}));return cm/100;}
