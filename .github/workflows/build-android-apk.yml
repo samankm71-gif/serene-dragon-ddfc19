@@ -1,0 +1,44 @@
+name: Build Zibasazan Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install Capacitor
+        working-directory: cutlist/android-wrapper
+        run: npm install
+      - name: Prepare web directory
+        working-directory: cutlist/android-wrapper
+        run: mkdir -p www
+      - name: Add Android platform
+        working-directory: cutlist/android-wrapper
+        run: npx cap add android
+      - name: Sync Android project
+        working-directory: cutlist/android-wrapper
+        run: npx cap sync android
+      - name: Build debug APK
+        working-directory: cutlist/android-wrapper
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zibasazan-Android-APK
+          path: cutlist/android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
