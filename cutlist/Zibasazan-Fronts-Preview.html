@@ -151,6 +151,29 @@ td .qty{font-weight:800;color:#24583b}
 }
 
 
+/* افزایش خوانایی محتوای جدول‌های قطعات در صفحه */
+@media screen{
+ table{font-size:14px!important}
+ thead th{font-size:14px!important;line-height:1.6;padding:14px 9px!important}
+ tbody td{font-size:14px!important;line-height:1.6;padding:11px 8px!important}
+ td input,td select{font-size:14px!important;min-height:42px!important;padding:9px 8px!important}
+ td .qty{font-size:15px!important;font-weight:800}
+ .group-name{font-size:15px!important}
+ .group-count{font-size:13px!important}
+ .row-actions .iconbtn{font-size:13px!important;min-height:36px;padding:8px 11px}
+ .shape-cell{min-width:125px!important}
+ .edge-svg{width:108px!important;height:68px!important}
+ .edge-svg .edge-base{stroke-width:1.5}
+ .edge-svg .edge-band{stroke-width:5.5}
+ .edge-svg .edge-groove{stroke-width:2.2}
+ .edge-svg .edge-f{font-size:13px!important;stroke-width:2.5px}
+}
+@media screen and (max-width:700px){
+ thead th{font-size:13px!important}
+ tbody td{font-size:13px!important}
+ td input,td select{font-size:13px!important;min-height:40px!important}
+ .edge-svg{width:96px!important;height:62px!important}
+}
 /* آمار رنگ‌ها با خوانایی متناسب با جدول */
 @media screen{
  .color-stats-card{padding:14px 16px!important;background:linear-gradient(115deg,#f1f8f3,#e7f2eb)!important;border-color:#cfe2d5!important}
