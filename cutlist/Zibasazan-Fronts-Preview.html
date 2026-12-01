@@ -295,6 +295,24 @@ td .qty{font-weight:800;color:#24583b}
   background:#eaf2ec!important;
  }
 }
+
+/* خطوط پرکنتراست و خوانای جدول چاپ */
+@media print{
+ #printArea .print-section table{
+  border:1.2pt solid #303030!important;
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+ }
+ #printArea .print-section th,
+ #printArea .print-section td,
+ #printArea .print-section .print-unit-row td{
+  border:1.2pt solid #303030!important;
+  border-color:#303030!important;
+ }
+ #printArea .print-section th{
+  border-bottom:1.5pt solid #202020!important;
+ }
+}
 </style></head>
 <body><main class="app">
 <header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
