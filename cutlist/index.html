@@ -148,7 +148,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input[type="number"
 document.addEventListener('wheel',e=>{if(e.target.matches('input[type="number"]'))e.target.blur()}, {capture:true,passive:true});
 $('addUnit').onclick=addUnit;$('drawerCount').addEventListener('input',renderDrawerSettings);$('drawerWidth').addEventListener('change',renderDrawerSettings);$('depth').addEventListener('input',renderDrawerSettings);renderDrawerSettings();
 function isThreeMMPart(p){return /^(?:3MM|3\\s*mm|۳\\s*میل|3\\s*میل|سه\\s*میل)/i.test(String(p?.name||''))||/پشت\\s*۳\\s*میل/i.test(String(p?.name||''));}
- function normalizeThreeMMParts(list=units){(list||[]).forEach(u=>(u.parts||[]).forEach(p=>{if(isThreeMMPart(p)){const suffix=String(p.name||'').match(/کشوهای\\s+.+$/i)?.[0]||'';p.name='3MM'+(suffix?' کف '+suffix:'');p.edges={};}}));}
+ function normalizeThreeMMParts(list=units){(list||[]).forEach(u=>(u.parts||[]).forEach(p=>{if(isThreeMMPart(p)){const suffix=String(p.name||'').match(/کشوهای\s+.+$/i)?.[0]||'';p.name='3MM'+(suffix?' کف '+suffix:'');p.edges={};}}));}
  function edgeDiagram(p,unitIndex,partIndex,print=false,partIndices=null){
   if(isThreeMMPart(p))return '<span class="muted">—</span>';
  const e=p.edges||{},L=Math.max(1,Number(p.length)||1),W=Math.max(1,Number(p.width)||1);
