@@ -322,7 +322,8 @@ function importFromBody(){
  if(!transferRaw&&!draftRaw){alert('اطلاعاتی از برنامه بدنه پیدا نشد. ابتدا پروژه را در برنامه یونیت‌ها ذخیره کن.');return}
  try{
   const transferData=transferRaw?JSON.parse(transferRaw):null,draftData=draftRaw?JSON.parse(draftRaw):null;
-  const p=(draftData&&Number(draftData.updatedAt||0)>Number(transferData?.updatedAt||0))?draftData:(transferData||draftData);
+  const fromBody=location.search.includes('from=body');
+  const p=fromBody?(transferData||draftData):((draftData&&Number(draftData.updatedAt||0)>Number(transferData?.updatedAt||0))?draftData:(transferData||draftData));
   const incoming=Array.isArray(p.units)?p.units:[],oldUnits=sourceUnits||[];
   const oldById=new Map(oldUnits.map((u,i)=>[unitSourceKey(u,i),u]));
   const newById=new Map(incoming.map((u,i)=>[unitSourceKey(u,i),u]));
