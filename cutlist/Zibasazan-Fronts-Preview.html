@@ -322,7 +322,12 @@ td .qty{font-weight:800;color:#24583b}
   print-color-adjust:exact!important;
  }
 }
-</style></head>
+</style><link rel="manifest" href="./manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
 <body><main class="app">
 <header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
 <section class="card"><h2 class="section-title">اطلاعات پروژه</h2><div class="meta">
@@ -603,5 +608,9 @@ document.addEventListener('input',e=>{if(e.target.closest('.app'))saveDraft()});
   }
  },true);
 })();
+</script>
+
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('ثبت حالت آفلاین انجام نشد:',err));});}
 </script>
 </body></html>
