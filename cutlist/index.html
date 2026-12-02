@@ -414,8 +414,8 @@ function calculateHardware(list=units){
   else if(d==='سه لنگه بازشو'){add('soft',3,w/3,h)}
   else if(d==='ترکیب جکی و بازشو'||d==='ترکیبی جکی و بازشو کتابی'){result.ordinary+=2;result.soft+=4;result.jacks+=jackCount(w)}
   else if(d==='کشو + دو لنگه بازشو'){add('soft',2,w/2,h)}
-  else if(d==='کشو + یک لنگه بازشو'&&u.type==='ایستاده'&&u.customName==='ایستاده فر دار'){result.soft+=2}
-   else if(d==='کشو + یک لنگه بازشو'){add('soft',1,w,h)}
+  else if(['کشو + تک لنگه بازشو','کشو + یک لنگه بازشو'].includes(d)&&u.type==='ایستاده'&&u.customName==='ایستاده فر دار'){result.soft+=2}
+   else if(['کشو + تک لنگه بازشو','کشو + یک لنگه بازشو'].includes(d)){add('soft',1,w,h)}
    if(u.type==='زمینی'&&d==='داشبوردی'){const sections=Math.ceil(w/80);result.ordinary+=sections*2;result.reverseJacks+=sections}
   const drawers=Array.isArray(u.drawerSpecs)?u.drawerSpecs:[];
   if(drawers.length){drawers.forEach(ds=>{const depth=Number(ds.depth);if(depth>0){const size=Math.max(0,Math.round((depth-5)*10)/10),key=String(size);result.rails[key]=(result.rails[key]||0)+1}})}
