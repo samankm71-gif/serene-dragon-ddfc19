@@ -411,7 +411,7 @@ function calculateHardware(list=units){
   else if(d==='درب یک لنگه بصورت بالا و پایین'){add('soft',2,w,h/2)}
   else if(d==='درب دو لنگه بصورت بالا و پایین'){add('soft',4,w/2,h/2)}
   else if(d==='سه لنگه بازشو'){add('soft',3,w/3,h)}
-  else if(d==='ترکیب جکی و بازشو'||d==='ترکیبی جکی و بازشو کتابی'){add('ordinary',1,w/2,h);add('soft',1,w/2,h)}
+  else if(d==='ترکیب جکی و بازشو'||d==='ترکیبی جکی و بازشو کتابی'){result.ordinary+=2;result.soft+=4}
   else if(d==='کشو + دو لنگه بازشو'){add('soft',2,w/2,h)}
   else if(d==='کشو + یک لنگه بازشو'){add('soft',1,w,h)}
   const drawers=Array.isArray(u.drawerSpecs)?u.drawerSpecs:[];
