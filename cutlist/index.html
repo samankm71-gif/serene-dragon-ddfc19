@@ -398,8 +398,10 @@ function hingeCountForLeaf(height,width){height=Number(height)||0;width=Number(w
 function calculateHardware(list=units){
  const result={bases:0,soft:0,ordinary:0,bifold180:0,rails:{}};
  (list||[]).forEach(u=>{
-  if(u.type==='زمینی'){const w=Number(u.w)||0;if(w>0)result.bases+=w<85?4:5}
-  const d=String(u.door||'').trim(),w=Number(u.w)||0,h=Number(u.h)||0;
+  const w=Number(u.w)||0;
+  if(u.type==='زمینی'&&u.customName==='بایفولدی (کنج)'){result.bases+=7;}
+  else if(u.type==='زمینی'||(u.type==='ایستاده'&&u.customName!=='بدنه پکیج')){if(w>0)result.bases+=w<85?4:5}
+  const d=String(u.door||'').trim(),h=Number(u.h)||0;
   const add=(kind,leaves,leafW,leafH)=>{result[kind]+=hingeCountForLeaf(leafH,leafW)*leaves};
   if(u.type==='زمینی'&&u.customName==='بایفولدی (کنج)'){result.bifold180+=4;}
   else if(['بازشو تک لنگه','تک لنگه بازشو','یک لنگه بازشو','درب قدی تک لنگه'].includes(d)){add('soft',1,w,h)}
