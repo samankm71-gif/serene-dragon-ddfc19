@@ -17,6 +17,28 @@
 @media(max-width:650px){.action-groups{grid-template-columns:1fr;gap:8px}.action-group{padding:10px}.action-group .actions{grid-template-columns:1fr 1fr}.action-group.output-group .actions{grid-template-columns:1fr 1fr}.action-group .actions button{min-height:44px}}
 .search-hit{background:#ffe36a!important;color:#302600!important;outline:2px solid #e0ad18!important;border-radius:3px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}mark.search-hit{font-weight:900}.unit-list-heading{margin-bottom:12px}.unit-toolbar{display:flex;align-items:flex-end;gap:9px;margin:0 0 10px}.unit-search-field{flex:1;min-width:0}.unit-search-field label{margin-bottom:5px}.unit-search-field input{padding:10px 12px}.unit-history-actions{display:flex;gap:6px;flex-shrink:0}.unit-history-actions button{padding:10px 13px;flex:none}.unit-main-actions{margin:0 0 10px}.unit-main-actions button{padding:10px 12px}.unit-list-heading .section-title{margin:0}.@media(max-width:480px){.unit-toolbar{gap:6px}.unit-history-actions{gap:4px}.unit-history-actions button{padding:10px 9px;font-size:12px}.unit-main-actions button{font-size:12px;padding:10px 8px}}.project-part-stats{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}.project-part-stats .pill{white-space:nowrap;font-size:11px}@media(max-width:600px){.unit-list-heading{align-items:flex-start;flex-direction:column}.project-part-stats{justify-content:flex-start}}
 @media print{.print-quote{position:fixed;left:0;right:0;bottom:0;z-index:999;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:2mm 0 0;background:#fff;border-top:1px solid #8eaa96;color:#315b40;text-align:center;font-size:9px;line-height:1.8;break-inside:avoid;page-break-inside:avoid}.print-quote-mark{color:#399363;font-size:12px}.print-quote-brand{font-size:8px;color:#71877a;white-space:nowrap}}
+
+/* Compact, consistent hardware summary */
+#hardwareSection{padding:13px;margin-bottom:10px}
+#hardwareSection .section-title{margin-bottom:8px}
+.hardware-section-note{margin:0 0 9px;line-height:1.6}
+.hardware-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hardware-item{min-width:0;padding:9px 11px;border:1px solid #e1e9e3;border-radius:11px;background:#f8fbf9;display:flex;align-items:center;justify-content:space-between;gap:7px}
+.hardware-item-label{font-size:11px;line-height:1.5;color:#59675e;font-weight:700}
+.hardware-item-value{white-space:nowrap;font-size:19px;line-height:1.2;color:var(--deep);font-weight:900;font-variant-numeric:tabular-nums}
+.hardware-item-value small,.hardware-rail-row small{font-size:10px;font-weight:600;color:var(--muted)}
+.hardware-rails{margin-top:8px;padding:9px 11px;border:1px solid #cfe2d5;border-radius:11px;background:#f3f8f4}
+.hardware-rails-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.hardware-rails-head b{font-size:12px;color:var(--deep)}
+.hardware-rails-head span{font-size:10px;color:var(--muted)}
+.hardware-rail-list{display:flex;flex-wrap:wrap;gap:6px}
+.hardware-rail-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:145px;flex:1;padding:7px 10px;background:#fff;border:1px solid #dfe9e2;border-radius:9px}
+.hardware-rail-size{font-size:11px;color:#53645a;font-weight:700}
+.hardware-rail-row strong{font-size:16px;color:var(--deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hardware-rail-empty{font-size:11px;color:var(--muted);padding:2px 0}
+.hardware-print-action{margin-top:9px!important}
+.hardware-print-action button{padding:9px 13px}
+@media(max-width:600px){#hardwareSection{padding:11px}.hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.hardware-item{padding:8px 9px}.hardware-item-label{font-size:10px}.hardware-item-value{font-size:17px}.hardware-rails{padding:8px}.hardware-rail-row{min-width:calc(50% - 3px);padding:7px 8px;gap:6px}.hardware-rail-size{font-size:10px}.hardware-rail-row strong{font-size:15px}}
 </style></head>
 <body>
 <div class="app">
@@ -53,9 +75,9 @@
 </section>
 <section class="card" id="hardwareSection">
 <h3 class="section-title">محاسبه یراق‌آلات</h3>
-<p class="small" style="margin:-4px 0 12px">تعداد یراق‌ها به‌صورت خودکار از یونیت‌ها و کشوهای ثبت‌شده محاسبه می‌شود.</p>
+<p class="small hardware-section-note">تعداد یراق‌ها به‌صورت خودکار از یونیت‌ها و کشوهای ثبت‌شده محاسبه می‌شود.</p>
 <div id="hardwareSummary"><div class="empty">با ثبت یونیت‌ها، خلاصه یراق‌آلات اینجا نمایش داده می‌شود.</div></div>
-<div class="actions noprint" style="margin-top:12px"><button class="dark" type="button" id="printHardware">چاپ لیست یراق‌آلات</button></div>
+<div class="actions noprint hardware-print-action"><button class="dark" type="button" id="printHardware">چاپ لیست یراق‌آلات</button></div>
 </section>
 <section class="card noprint">
 <h3 class="section-title">مدیریت و خروجی پروژه</h3>
@@ -426,7 +448,8 @@ function calculateHardware(list=units){
 function hardwareSummaryHTML(list=units){
  const x=calculateHardware(list),railRows=Object.entries(x.rails).sort((a,b)=>Number(a[0])-Number(b[0]));
  const n=v=>Number(v||0).toLocaleString('en-US');
- return '<div class="grid three" style="margin:0"><div class="hint" style="margin:0"><b>پایه کابینت</b><div style="font-size:22px;font-weight:800;color:var(--ink)">'+n(x.bases)+' عدد</div></div><div class="hint" style="margin:0"><b>لولای آرام‌بند</b><div style="font-size:22px;font-weight:800;color:var(--ink)">'+n(x.soft)+' عدد</div></div><div class="hint" style="margin:0"><b>لولای معمولی</b><div style="font-size:22px;font-weight:800;color:var(--ink)">'+n(x.ordinary)+' عدد</div></div><div class="hint" style="margin:0"><b>لولای بای‌فولدی ۱۸۰ درجه</b><div style="font-size:22px;font-weight:800;color:var(--ink)">'+n(x.bifold180)+' عدد</div></div><div class="hint" style="margin:0"><b>جک ۱۰۰ نیوتون</b><div style="font-size:22px;font-weight:800;color:var(--ink)">'+n(x.jacks)+' عدد</div></div><div class="hint" style="margin:0"><b>جک معکوس</b><div style="font-size:22px;font-weight:800;color:var(--ink)">'+n(x.reverseJacks)+' عدد</div></div><div class="hint" style="margin:0;grid-column:span 2"><b>جفت ریل کشو</b>'+(railRows.length?'<div class="table-wrap"><table style="min-width:0;margin-top:6px"><thead><tr><th>سایز ریل</th><th>تعداد جفت</th></tr></thead><tbody>'+railRows.map(([size,count])=>'<tr><td>'+n(size)+' سانتی‌متر</td><td>'+n(count)+' جفت</td></tr>').join('')+'</tbody></table></div>':'<div style="margin-top:5px;color:var(--muted)">کشویی ثبت نشده است.</div>')+'</div></div>';
+ const items=[['پایه کابینت',x.bases],['لولای آرام‌بند',x.soft],['لولای معمولی',x.ordinary],['لولای بای‌فولدی ۱۸۰ درجه',x.bifold180],['جک ۱۰۰ نیوتون',x.jacks],['جک معکوس',x.reverseJacks]];
+ return '<div class="hardware-grid">'+items.map(([label,count])=>'<div class="hardware-item"><span class="hardware-item-label">'+label+'</span><strong class="hardware-item-value">'+n(count)+' <small>عدد</small></strong></div>').join('')+'</div><div class="hardware-rails"><div class="hardware-rails-head"><b>ریل کشو</b><span>تعداد بر اساس جفت</span></div>'+(railRows.length?'<div class="hardware-rail-list">'+railRows.map(([size,count])=>'<div class="hardware-rail-row"><span class="hardware-rail-size">سایز '+n(size)+' سانتی‌متر</span><strong>'+n(count)+' <small>جفت</small></strong></div>').join('')+'</div>':'<div class="hardware-rail-empty">کشویی ثبت نشده است.</div>')+'</div>';
 }
 function updateHardwareSummary(){const el=$('hardwareSummary');if(el)el.innerHTML=units.length?hardwareSummaryHTML(units):'<div class="empty">با ثبت یونیت‌ها، خلاصه یراق‌آلات اینجا نمایش داده می‌شود.</div>';}
 
