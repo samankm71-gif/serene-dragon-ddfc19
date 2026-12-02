@@ -39,7 +39,12 @@
 .hardware-print-action{margin-top:9px!important}
 .hardware-print-action button{padding:9px 13px}
 @media(max-width:600px){#hardwareSection{padding:11px}.hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.hardware-item{padding:8px 9px}.hardware-item-label{font-size:10px}.hardware-item-value{font-size:17px}.hardware-rails{padding:8px}.hardware-rail-row{min-width:calc(50% - 3px);padding:7px 8px;gap:6px}.hardware-rail-size{font-size:10px}.hardware-rail-row strong{font-size:15px}}
-</style></head>
+</style><link rel="manifest" href="./manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+</head>
 <body>
 <div class="app">
 <header class="top"><div><div class="brand"><span>Z</span>IBASAZAN</div><div class="sub">سیستم محاسبه و ریز قطعات کابینت</div></div><div class="tag">CUT LIST · نسخه نهایی</div><button type="button" class="primary" style="margin-right:8px" onclick="switchToFronts()">رفتن به درب و نما ←</button></header>
@@ -547,5 +552,9 @@ try{const draft=localStorage.getItem(AUTO_DRAFT_KEY);if(draft){const parsed=JSON
   }
  },true);
 })();
+</script>
+
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('ثبت حالت آفلاین انجام نشد:',err));});}
 </script>
 </body></html>
