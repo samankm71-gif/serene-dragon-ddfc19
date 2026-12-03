@@ -575,7 +575,7 @@ function editDoor(id,k,v){
  }
  const previousValue=r[k];r[k]=v;
  if(k==='length'&&r.desc==='ایستاده'&&['درب یک لنگه بصورت بالا و پایین','درب دو لنگه بصورت بالا و پایین'].includes(String(r.note||'').trim())){
-  const partIndex=Number(String(r.sourceKey||'').match(/\\|(\\d+)$/)?.[1]);
+  const partIndex=Number(String(r.sourceKey||'').match(/\|(\d+)$/)?.[1]);
   if(partIndex===0){
    const upper=doors.find(x=>x!==r&&x.sourceUnitId===r.sourceUnitId&&x.note===r.note&&String(x.sourceKey||'').endsWith('|1'));
    if(upper){
