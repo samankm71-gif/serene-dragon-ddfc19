@@ -390,8 +390,10 @@ if(unitType==='ایستاده'&&u.customName==='ایستاده فر دار'){
    mk(92,ovenFloorLength,1);
    return out;
   }
-  if(ovenFloorLength>0&&door==='کتابی یک لنگه'){mk(68.6,ovenFloorLength,1);mk(92,ovenFloorLength,1);}
-  return out;
+  if(ovenFloorLength>0&&door==='کتابی یک لنگه'){
+   mk(68.6,ovenFloorLength,1);mk(92,ovenFloorLength,1);
+   return out;
+  }
  }
  if(unitType==='ایستاده'&&u.customName==='بدنه پکیج'){
   if(door==='کتابی یک لنگه')mk(rawH,w,1);
