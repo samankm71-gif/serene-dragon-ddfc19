@@ -273,6 +273,21 @@ function checkPartDimensions(){
    if(expected){const key=String(part.name||'').trim(),candidates=expectedByName.get(key)||[];if(candidates.length){const occurrence=usedByName.get(key)||0;usedByName.set(key,occurrence+1);const ref=candidates[Math.min(occurrence,candidates.length-1)],expL=Number(ref.length),expW=Number(ref.width);row.expectedLength=expL;row.expectedWidth=expW;if(validLength&&validWidth&&(Math.abs(length-expL)>0.05||Math.abs(width-expW)>0.05))addProblem(row,'ابعاد قطعه با فرمول این یونیت مطابقت ندارد')}}
   });
  });
+ // بررسی کامل بودن اجزای اصلی هر یونیت؛ این هشدارها فقط یادآوری هستند.
+ const structureWarnings=[];
+ units.forEach((unit,unitIndex)=>{
+  const parts=Array.isArray(unit.parts)?unit.parts:[];
+  const unitLabel=unit.name||('U'+(unit.unitNo||unitIndex+1));
+  const sideCount=parts.reduce((sum,p)=>{
+   const name=String(p?.name||'').trim();
+   return /^بغل(?:\s|$)/.test(name)&&!/^بغل\s*کشو/.test(name)?sum+(Number(p?.qty)||0):sum;
+  },0);
+  const hasFloor=parts.some(p=>{const n=String(p?.name||'').trim();return (n==='کف'||n.startsWith('کف ' )||n.includes('کف و سقف'))&&(Number(p?.qty)||0)>0});
+  const hasCeiling=parts.some(p=>{const n=String(p?.name||'').trim();return (n==='سقف'||n.startsWith('سقف ')||n.includes('کف و سقف'))&&(Number(p?.qty)||0)>0});
+  if(sideCount<2)structureWarnings.push({unit:unitLabel,message:sideCount===1?'فقط یک بغل دارد؛ بغل دوم بررسی شود.':'بغل ندارد؛ دو بغل بررسی شود.'});
+  if(!hasCeiling)structureWarnings.push({unit:unitLabel,message:'سقف ندارد؛ در صورت نیاز نما در بخش درب و نما وارد شود.'});
+  if(!hasFloor)structureWarnings.push({unit:unitLabel,message:'کف ندارد؛ در صورت نیاز نما در بخش درب و نما وارد شود.'});
+ });
  // Check exact length/width pairs across the entire project, regardless of unit or thickness.
  const dimensionsMap=new Map();
  allRows.forEach(row=>{const length=Number(row.length),width=Number(row.width);if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0)return;const key=length.toFixed(4)+'|'+width.toFixed(4);if(!dimensionsMap.has(key))dimensionsMap.set(key,[]);dimensionsMap.get(key).push(row)});
@@ -282,6 +297,9 @@ function checkPartDimensions(){
  const flagged=allRows.filter(row=>row.reasons.length);
  if(!flagged.length){box.innerHTML='<div class="dimension-check-ok">✓ کنترل نهایی انجام شد؛ مورد مشکوک یا مغایرتی پیدا نشد.</div><div class="small" style="margin-top:5px">تمام قطعات پروژه از نظر خالی یا نامعتبر بودن اطلاعات، تعداد بیشتر از ۶، تکرار ابعاد، اندازه ورق و تطابق با فرمول یونیت بررسی شدند.</div>'}
  else{const issueCount=flagged.reduce((sum,row)=>sum+row.reasons.length,0);box.innerHTML='<b class="dimension-check-bad">⚠ '+flagged.length+' ردیف قطعه نیازمند بررسی ('+issueCount+' هشدار)</b><div class="small" style="margin-top:5px">کنترل شامل تمام یونیت‌ها و ضخامت‌هاست. هشدارها فقط جهت بررسی هستند و هیچ قطعه‌ای را تغییر نمی‌دهند.</div><div class="table-wrap"><table class="dimension-check-table"><thead><tr><th>یونیت</th><th>قطعه</th><th>ضخامت</th><th>ابعاد فعلی</th><th>ابعاد مورد انتظار</th><th>تعداد</th><th>نتیجه کنترل</th></tr></thead><tbody>'+flagged.map(p=>'<tr><td>'+esc(p.unit)+'</td><td>'+esc(p.name)+'</td><td>'+(p.category?p.category+' میل':'—')+'</td><td>'+esc(String(p.length??''))+' × '+esc(String(p.width??''))+'</td><td>'+(p.expectedLength!==undefined?esc(String(p.expectedLength))+' × '+esc(String(p.expectedWidth)):'—')+'</td><td>'+esc(String(p.qty??''))+'</td><td class="dimension-check-bad">'+p.reasons.map(esc).join('؛ ')+'</td></tr>').join('')+'</tbody></table></div>'}
+ if(structureWarnings.length){
+  box.innerHTML+='<div class="dimension-check-bad" style="margin-top:12px;font-weight:700">⚠ هشدار کمبود قطعات اصلی یونیت‌ها ('+structureWarnings.length+' مورد)</div><div class="table-wrap"><table class="dimension-check-table"><thead><tr><th>یونیت</th><th>هشدار</th></tr></thead><tbody>'+structureWarnings.map(w=>'<tr><td>'+esc(w.unit)+'</td><td class="dimension-check-bad">'+esc(w.message)+'</td></tr>').join('')+'</tbody></table></div>';
+ }
  box.classList.remove('hidden');
 }
 function smartCutEdgeCode(r){
