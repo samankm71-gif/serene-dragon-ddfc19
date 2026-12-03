@@ -397,7 +397,7 @@ if(unitType==='ایستاده'&&['یک لنگه بصورت بالا و پایی�
   const ovenFloorLength=Number((u.parts||[]).find(p=>String(p.name||'').trim()==='کف')?.length)||0;
   const ovenSideLength=Number((u.parts||[]).find(p=>String(p.name||'').trim()==='بغل')?.length)||0;
   const ordinaryDrawerCount=Math.max(0,Math.floor(Number(u.drawerCount)||0)),ordinaryDrawerHeight=ordinaryDrawerCount?Number((64.6/ordinaryDrawerCount).toFixed(2)):0;
-  const upperDoorHeight=u.customName==='ایستاده معمولی'?Math.max(0,rawH-4-ordinaryDrawerHeight*ordinaryDrawerCount):(ovenSideLength>0?ovenSideLength-(224.4-92):92);
+  const upperDoorHeight=u.customName==='ایستاده معمولی'?Math.max(0,rawH-8-ordinaryDrawerHeight*ordinaryDrawerCount):(ovenSideLength>0?ovenSideLength-(224.4-92):92);
   const selectedDoor=incomingDoor.replace(/\s+/g,' ').trim();
   const isOvenDrawerDoor=u.customName==='ایستاده فر دار'&&selectedDoor==='کشو + تک لنگه بازشو';
   const isOrdinaryDrawerDoor=u.customName==='ایستاده معمولی'&&['کشو + یک لنگه بازشو','کشو + دو لنگه بازشو'].includes(selectedDoor);
