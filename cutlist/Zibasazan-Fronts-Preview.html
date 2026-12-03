@@ -378,7 +378,7 @@ function freshPart(unit,overrides={}){return {id:Date.now()+Math.random(),unit,l
 function unitSourceKey(u,i){return String(u.id??u.unitNo??u.name??('row'+i))}
 function unitSignature(u){return JSON.stringify({type:u?.type,w:u?.w,h:u?.h,d:u?.d,door:u?.door,drawerCount:u?.drawerCount,drawerWidth:u?.drawerWidth,drawerSpecs:u?.drawerSpecs||[],parts:(u?.parts||[]).map(p=>({name:p.name,qty:p.qty,length:p.length,width:p.width}))})}
 function calcDoorParts(u,index=0){
- const w=Number(u.w)||0,rawH=Number(u.h)||0,unitType=String(u.type||''),incomingDoor=String(u.door||'').replace(/^درب\s*/,''),door=({'کشویی':'بصورت کشو','بازشو تک لنگه':'کتابی یک لنگه','یک لنگه بازشو':'کتابی یک لنگه','تک لنگه بازشو':'کتابی یک لنگه','درب قدی تک لنگه':'کتابی یک لنگه','بازشو دو لنگه':'کتابی دو لنگه','دو لنگه بازشو':'کتابی دو لنگه','درب قدی دو لنگه':'کتابی دو لنگه','ترکیب جکی و بازشو':'ترکیبی جکی و بازشو کتابی'})[incomingDoor]||incomingDoor;let out=[],sourceUnitId=unitSourceKey(u,index);
+ const w=Number(u.w)||0,rawH=Number(u.h)||0,unitType=String(u.type||''),incomingDoor=String(u.door||'').replace(/^درب\s*/,''),door=({'کشویی':'بصورت کشو','بازشو تک لنگه':'کتابی یک لنگه','یک لنگه بازشو':'کتابی یک لنگه','تک لنگه بازشو':'کتابی یک لنگه','درب قدی تک لنگه':'کتابی یک لنگه','قدی تک لنگه':'کتابی یک لنگه','قدی دو لنگه':'کتابی دو لنگه','بازشو دو لنگه':'کتابی دو لنگه','دو لنگه بازشو':'کتابی دو لنگه','درب قدی دو لنگه':'کتابی دو لنگه','ترکیب جکی و بازشو':'ترکیبی جکی و بازشو کتابی'})[incomingDoor]||incomingDoor;let out=[],sourceUnitId=unitSourceKey(u,index);
  const h=door==='بصورت کشو'?rawH:(unitType==='زمینی'?Math.max(0,rawH-4):rawH);
  const mk=(l,ww,qty=1,partNote='')=>{let partIndex=out.length;out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:+l.toFixed(2),width:+ww.toFixed(2),qty:String(qty),desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|'+partIndex}))};
  if(!w||!h||unitType==='سفارشی')return out;
@@ -424,16 +424,9 @@ if(unitType==='ایستاده'&&u.customName==='ایستاده معمولی'&&['
   else if(door==='کتابی دو لنگه')mk(rawH,w/2,2);
   return out;
  }
-  if(unitType==='هوایی'&&u.customName==='بالا یخچالی'&&u.fridgeVariant==='side'){
-  if(door==='تک لنگه جکی')mk(w,h,1);
-  else if(door==='کتابی دو لنگه')mk(w/2,h,2);
-  return out;
- }
- if(unitType==='هوایی'&&u.customName==='بالا یخچالی'&&u.fridgeVariant==='twin'){
-  if(door==='سه لنگه بازشو')mk(h,w/3,3);
-  else if(door==='غیره'){
-   for(let i=0;i<2;i++)out.push(freshPart(u.name,{unit:u.name,sourceUnitId,desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|غیره|'+i}));
-  }
+  if(unitType==='هوایی'&&u.customName==='بالا یخچالی'){
+  if(door==='کتابی یک لنگه')mk(h,w,1);
+  else if(door==='کتابی دو لنگه')mk(h,w/2,2);
   return out;
  }
  if(door==='جکی دو تکه')mk(w,h/2,2);else if(door==='کتابی یک لنگه')mk(h,w,1);else if(door==='کتابی دو لنگه')mk(h,w/2,2);else if(door==='ترکیبی جکی و بازشو کتابی'){mk(w,h*40/90,1,'جکی');mk(w/2,h*50/90,2,'بازشو کتابی')}
