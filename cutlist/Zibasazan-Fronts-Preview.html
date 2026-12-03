@@ -382,6 +382,15 @@ function calcDoorParts(u,index=0){
  const h=door==='بصورت کشو'?rawH:(unitType==='زمینی'?Math.max(0,rawH-4):rawH);
  const mk=(l,ww,qty=1,partNote='')=>{let partIndex=out.length;out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:+l.toFixed(2),width:+ww.toFixed(2),qty:String(qty),desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|'+partIndex}))};
  if(!w||!h||unitType==='سفارشی')return out;
+ if(unitType==='زمینی'&&u.customName==='بایفولدی (کنج)'){
+  const floor=(u.parts||[]).find(p=>String(p.name||'').trim()==='کف');
+  const floorLength=Number(floor?.length)||w;
+  const floorWidth=Number(floor?.width)||Number(u.d)||w;
+  const doorHeight=68.6;
+  mk(doorHeight,Math.max(0,floorLength-56.8),1);
+  mk(doorHeight,Math.max(0,floorWidth-56.8),1);
+  return out;
+ }
 if(unitType==='ایستاده'&&u.customName==='ایستاده معمولی'&&['قدی تک لنگه','قدی دو لنگه','درب قدی تک لنگه','درب قدی دو لنگه'].includes(incomingDoor.replace(/\s+/g,' ').trim())){
   const floorLength=Number((u.parts||[]).find(p=>String(p.name||'').trim()==='کف')?.length)||w;
   const leafCount=incomingDoor.replace(/\s+/g,' ').trim().includes('دو لنگه')?2:1;
