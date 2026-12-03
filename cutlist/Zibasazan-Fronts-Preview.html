@@ -382,10 +382,10 @@ function calcDoorParts(u,index=0){
  const h=door==='بصورت کشو'?rawH:(unitType==='زمینی'?Math.max(0,rawH-4):rawH);
  const mk=(l,ww,qty=1,partNote='')=>{let partIndex=out.length;out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:+l.toFixed(2),width:+ww.toFixed(2),qty:String(qty),desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|'+partIndex}))};
  if(!w||!h||unitType==='سفارشی')return out;
-if(unitType==='ایستاده'&&['درب یک لنگه بصورت بالا و پایین','درب دو لنگه بصورت بالا و پایین'].includes(incomingDoor.replace(/\s+/g,' ').trim())){
+if(unitType==='ایستاده'&&['یک لنگه بصورت بالا و پایین','دو لنگه بصورت بالا و پایین'].includes(incomingDoor.replace(/\s+/g,' ').trim())){
   const floorLength=Number((u.parts||[]).find(p=>String(p.name||'').trim()==='کف')?.length)||w;
   const lowerHeight=68.6,upperHeight=Math.max(0,rawH-lowerHeight-4);
-  if(incomingDoor.replace(/\s+/g,' ').trim()==='درب یک لنگه بصورت بالا و پایین'){
+  if(incomingDoor.replace(/\s+/g,' ').trim()==='یک لنگه بصورت بالا و پایین'){
    mk(lowerHeight,w,1);mk(upperHeight,w,1);
   }else{
    const leafWidth=floorLength/2;
@@ -574,7 +574,7 @@ function editDoor(id,k,v){
   doors.filter(x=>x.unit===old).forEach(x=>x.unit=next);saveDraft();render();return;
  }
  const previousValue=r[k];r[k]=v;
- if(k==='length'&&r.desc==='ایستاده'&&['درب یک لنگه بصورت بالا و پایین','درب دو لنگه بصورت بالا و پایین'].includes(String(r.note||'').trim())){
+ if(k==='length'&&r.desc==='ایستاده'&&['یک لنگه بصورت بالا و پایین','دو لنگه بصورت بالا و پایین'].includes(String(r.note||'').trim())){
   const partIndex=Number(String(r.sourceKey||'').match(/\|(\d+)$/)?.[1]);
   if(partIndex===0){
    const upper=doors.find(x=>x!==r&&x.sourceUnitId===r.sourceUnitId&&x.note===r.note&&String(x.sourceKey||'').endsWith('|1'));
