@@ -381,7 +381,7 @@ $('csv16').onclick=()=>downloadSmartCutCSV('16');
 $('csv3').onclick=()=>downloadSmartCutCSV('3');
 const doorOptions=['بازشو دو لنگه','بازشو تک لنگه','دو لنگه بازشو','تک لنگه بازشو','یک لنگه بازشو','کشویی','جکی دو تکه','کتابی یک لنگه','کتابی دو لنگه','بصورت کشو','داشبوردی','ترکیب جکی و بازشو','ترکیبی جکی و بازشو کتابی'];
 const doorLabel=value=>String(value||'').replace(/^درب\\s*/,'');
-function unitDoorOptions(u){if(u.type==='زمینی')return u.customName==='گاز'?['کشویی']:groundDoorOptions;if(u.type==='هوایی')return u.customName==='بالا یخچالی'?['درب قدی تک لنگه','درب قدی دو لنگه']:(['هود','آبچکان'].includes(u.customName)?hoodDoorOptions:airDoorOptions);if(u.type==='ایستاده')return u.customName==='بدنه پکیج'?['دو لنگه بازشو','تک لنگه بازشو']:(u.customName==='ایستاده فر دار'?['تک لنگه بازشو','کشو + تک لنگه بازشو']:(u.customName==='ایستاده معمولی'?standingOrdinaryDoorOptions:standingDoorOptions));return doorOptions;}
+function unitDoorOptions(u){if(u.type==='زمینی')return u.customName==='گاز'?['کشویی']:groundDoorOptions;if(u.type==='هوایی')return u.customName==='بالا یخچالی'?(u.fridgeVariant==='twin'?['سه لنگه بازشو','غیره']:['تک لنگه جکی','دو لنگه بازشو']):(['هود','آبچکان'].includes(u.customName)?hoodDoorOptions:airDoorOptions);if(u.type==='ایستاده')return u.customName==='بدنه پکیج'?['دو لنگه بازشو','تک لنگه بازشو']:(u.customName==='ایستاده فر دار'?['تک لنگه بازشو','کشو + تک لنگه بازشو']:(u.customName==='ایستاده معمولی'?standingOrdinaryDoorOptions:standingDoorOptions));return doorOptions;}
 function syncDrawerFrontBack(u){
  if(!u)return;
  const parts=u.parts||[];
