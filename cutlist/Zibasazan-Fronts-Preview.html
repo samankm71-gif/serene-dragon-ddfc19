@@ -318,9 +318,15 @@ td .qty{font-weight:800;color:#24583b}
 <section class="card source-project-header" id="sourceProjectHeader">
 <div class="source-project-title"><h2 class="section-title">مشخصات پروژه</h2><span id="sourceStatus" class="source-status">در انتظار دریافت سربرگ از بخش یونیت‌ها</span></div>
 <div class="source-project-grid">
-<div><span>نام پروژه / مشتری</span><strong id="projectHeaderName">—</strong></div>
-<div><span>تاریخ پروژه</span><strong id="projectHeaderDate">—</strong></div>
+<div><span>نام پروژه</span><strong id="projectHeaderName">—</strong></div>
+<div><span>تاریخ</span><strong id="projectHeaderDate">—</strong></div>
+<div><span>نام کارفرما</span><strong id="projectHeaderCustomer">—</strong></div>
 <div class="source-project-address"><span>آدرس پروژه</span><strong id="projectHeaderAddress">—</strong></div>
+<div><span>نوع پروژه</span><strong id="projectHeaderType">—</strong></div>
+<div><span>نوع MDF بدنه</span><strong id="projectHeaderBodyType">—</strong></div>
+<div><span>رنگ MDF بدنه</span><strong id="projectHeaderBodyColor">—</strong></div>
+<div><span>درب و نما</span><strong id="projectHeaderFrontMaterials">—</strong></div>
+<div><span>نصاب / گروه اجرا</span><strong id="projectHeaderInstaller">—</strong></div>
 </div>
 <input type="hidden" id="project"><input type="hidden" id="customer">
 <div class="utility-toolbar"><button class="btn secondary" onclick="importFromBody()">⟳ به‌روزرسانی سربرگ و یونیت‌ها</button><button class="btn clear-action" type="button" onclick="clearFrontsPage()">پاکسازی صفحه</button></div></section>
@@ -362,7 +368,7 @@ const types=['هوایی','زمینی','کشو','پکیج','ثابتی زمین�
 const independentTypes=[...types,'نماکاری دیوار'];
 let doors=[],handles=[],plinths=[],independent=[],unitCounter=0,sourceUnits=[];
 let sourceProjectMeta={};
-function updateSourceProjectHeader(meta={}){sourceProjectMeta={name:String(meta.name||''),date:String(meta.date||''),address:String(meta.address||'')};$('project').value=sourceProjectMeta.name;$('customer').value=sourceProjectMeta.name;$('projectHeaderName').textContent=sourceProjectMeta.name||'—';$('projectHeaderDate').textContent=sourceProjectMeta.date||'—';$('projectHeaderAddress').textContent=sourceProjectMeta.address||'—';}
+function updateSourceProjectHeader(meta={}){sourceProjectMeta={name:String(meta.name||''),date:String(meta.date||''),customer:String(meta.customer||''),phone:String(meta.phone||''),address:String(meta.address||''),projectType:String(meta.projectType||''),bodyMdfType:String(meta.bodyMdfType||''),bodyMdfColor:String(meta.bodyMdfColor||''),frontMaterials:Array.isArray(meta.frontMaterials)?meta.frontMaterials:[],installer:String(meta.installer||'')};$('project').value=sourceProjectMeta.name;$('customer').value=sourceProjectMeta.customer;$('projectHeaderName').textContent=sourceProjectMeta.name||'—';$('projectHeaderDate').textContent=sourceProjectMeta.date||'—';$('projectHeaderCustomer').textContent=sourceProjectMeta.customer||'—';$('projectHeaderAddress').textContent=sourceProjectMeta.address||'—';$('projectHeaderType').textContent=sourceProjectMeta.projectType||'—';$('projectHeaderBodyType').textContent=sourceProjectMeta.bodyMdfType||'—';$('projectHeaderBodyColor').textContent=sourceProjectMeta.bodyMdfColor||'—';$('projectHeaderFrontMaterials').textContent=sourceProjectMeta.frontMaterials.filter(x=>x.type||x.color).map(x=>[x.type,x.color].filter(Boolean).join(' — ')).join('، ')||'—';$('projectHeaderInstaller').textContent=sourceProjectMeta.installer||'—';}
 const transferKey='zibasazan_fronts_transfer_v1',draftKey='zibasazan_fronts_draft_v2';
 
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -485,14 +491,14 @@ function printMotivationHTML(quote){return '<div class="print-quote"><span class
 async function printFronts(){
  try{
   const quote=await getPrintMotivation();
-  const project=printCell(sourceProjectMeta.name||$('project').value),projectDate=printCell(sourceProjectMeta.date),projectAddress=printCell(sourceProjectMeta.address);
+  const project=printCell(sourceProjectMeta.name||$('project').value);
   const section=(title,headers,rows)=>rows.length?'<section class="print-section"><h3>'+title+'</h3><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></section>':'';
   const doorGroups=[...new Set(doors.map(r=>r.unit||'بدون نام'))];
   const doorRows=doorGroups.flatMap(unit=>{const parts=doors.filter(r=>r.unit===unit);return ['<tr class="print-unit-row"><td colspan="8">'+printCell(unit)+' — '+fa(parts.length)+' قطعه</td></tr>',...parts.map(r=>'<tr><td>'+printCell(r.length)+'</td><td>'+printCell(r.width)+'</td><td>'+printCell(r.qty)+'</td><td>'+printEdgeGraphic(r)+'</td><td>'+printCell(r.color)+'</td><td>'+printCell(r.desc)+'</td><td class="print-note">'+printCell(r.note)+'</td><td>'+''+'</td></tr>')];});
   const specialRows=(arr,kind)=>arr.map(r=>'<tr>'+(kind==='independent'?'<td>'+printCell(r.desc)+'</td>':'')+'<td>'+printCell(r.length)+'</td><td>'+printCell(r.width)+'</td><td>'+printCell(r.qty)+'</td><td>'+printCell(edgeText(r))+'</td><td>'+printCell(r.color)+'</td><td class="print-note">'+printCell(r.note)+'</td></tr>');
   const doorHead=['طول (cm)','عرض (cm)','تعداد','وضعیت لبه‌ها','رنگ / کد رنگ','نوع قطعه','توضیحات','توضیحات'];
   const commonHead=['طول (cm)','عرض (cm)','تعداد','وضعیت لبه‌ها','رنگ / کد رنگ','توضیحات'];
-  $('printArea').innerHTML='<header class="print-project"><h2>زیباسازان | برگه درب و نمای کابینت</h2><div class="print-project-meta">نام پروژه / مشتری: '+project+'　 |　 تاریخ پروژه: '+projectDate+'　 |　 آدرس پروژه: '+projectAddress+'</div><div class="print-project-meta">تاریخ چاپ: '+new Intl.DateTimeFormat('fa-IR-u-nu-latn').format(new Date())+'</div></header>'+section('۱. درب‌ها و نماها',doorHead,doorRows)+section('۲. دستگیره مخفی',commonHead,specialRows(handles,'handle'))+section('۳. پاخور',commonHead,specialRows(plinths,'plinth'))+section('۴. قطعات مستقل',['نوع قطعه',...commonHead],specialRows(independent,'independent'))+'<div class="print-sign"><span>تهیه‌کننده: ........................</span><span>تأیید / امضا: ........................</span></div><section class="front-final-report"><h3 class="front-final-report-title">گزارش نهایی درب و نماها</h3><section class="print-color-stats"><h3>تعداد قطعات و ابعاد به تفکیک رنگ</h3><div class="print-color-stats-grid">'+frontColorStatsHTML(true)+'</div></section><section class="print-section front-tape-report"><h3>متراژ نوار به تفکیک رنگ</h3><div class="print-tape-summary">'+frontTapeSummaryHTML()+'</div></section></section>'+printMotivationHTML(quote);
+  $('printArea').innerHTML='<header class="print-project"><h2>زیباسازان | برگه درب و نمای کابینت</h2><div class="print-project-meta">نام پروژه: '+project+' | تاریخ: '+printCell(sourceProjectMeta.date)+' | کارفرما: '+printCell(sourceProjectMeta.customer)+'</div><div class="print-project-meta">آدرس: '+printCell(sourceProjectMeta.address)+' | نوع پروژه: '+printCell(sourceProjectMeta.projectType)+'</div><div class="print-project-meta">بدنه: '+printCell([sourceProjectMeta.bodyMdfType,sourceProjectMeta.bodyMdfColor].filter(Boolean).join(' — '))+' | درب و نما: '+printCell(sourceProjectMeta.frontMaterials.filter(x=>x.type||x.color).map(x=>[x.type,x.color].filter(Boolean).join(' — ')).join('، '))+'</div><div class="print-project-meta">نصاب / گروه اجرا: '+printCell(sourceProjectMeta.installer)+'</div></header>'+section('۱. درب‌ها و نماها',doorHead,doorRows)+section('۲. دستگیره مخفی',commonHead,specialRows(handles,'handle'))+section('۳. پاخور',commonHead,specialRows(plinths,'plinth'))+section('۴. قطعات مستقل',['نوع قطعه',...commonHead],specialRows(independent,'independent'))+'<div class="print-sign"><span>تهیه‌کننده: ........................</span><span>تأیید / امضا: ........................</span></div><section class="front-final-report"><h3 class="front-final-report-title">گزارش نهایی درب و نماها</h3><section class="print-color-stats"><h3>تعداد قطعات و ابعاد به تفکیک رنگ</h3><div class="print-color-stats-grid">'+frontColorStatsHTML(true)+'</div></section><section class="print-section front-tape-report"><h3>متراژ نوار به تفکیک رنگ</h3><div class="print-tape-summary">'+frontTapeSummaryHTML()+'</div></section></section>'+printMotivationHTML(quote);
   await waitForPrintLayout();
   window.print();
  }catch(error){console.error('خطای چاپ درب و نما:',error);alert('چاپ اجرا نشد. خطا: '+(error?.message||error));}
