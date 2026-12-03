@@ -384,7 +384,13 @@ function calcDoorParts(u,index=0){
  if(!w||!h||unitType==='سفارشی')return out;
 if(unitType==='ایستاده'&&u.customName==='ایستاده فر دار'){
   const ovenFloorLength=Number((u.parts||[]).find(p=>String(p.name||'').trim()==='کف')?.length)||0;
-  if(ovenFloorLength>0){mk(68.6,ovenFloorLength,1);mk(92,ovenFloorLength,1);}
+  if(ovenFloorLength>0&&incomingDoor.replace(/\s+/g,' ').trim()==='کشو + تک لنگه بازشو'){
+   const drawerCount=Math.max(0,Math.floor(Number(u.drawerCount)||0));
+   if(drawerCount>0)mk((68.6-4)/drawerCount,ovenFloorLength,drawerCount);
+   mk(92,ovenFloorLength,1);
+   return out;
+  }
+  if(ovenFloorLength>0&&door==='کتابی یک لنگه'){mk(68.6,ovenFloorLength,1);mk(92,ovenFloorLength,1);}
   return out;
  }
  if(unitType==='ایستاده'&&u.customName==='بدنه پکیج'){
