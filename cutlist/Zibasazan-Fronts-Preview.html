@@ -301,6 +301,9 @@ td .qty{font-weight:800;color:#24583b}
   print-color-adjust:exact!important;
  }
 }
+
+@media screen{.front-summary-report{border-color:#d6e4da!important;background:#f9fcfa!important}.front-summary-report>.color-stats-head{margin-bottom:10px}.front-report-block{padding:10px 11px;border:1px solid #dce8df;border-radius:11px;background:#fff;margin-top:9px}.front-report-block>h3{font-size:12px;color:#365342;margin:0 0 8px}.front-report-block .front-tape-summary{margin:0;line-height:1.9}.front-report-block .color-stats-list{margin:0}}
+@media(max-width:600px){.front-report-block{padding:9px}}
 </style><link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -318,7 +321,7 @@ td .qty{font-weight:800;color:#24583b}
 
 
 <section class="card"><div class="foot"><div><h2 class="section-title" style="margin-bottom:4px">۱. درب‌ها و نماها</h2><div class="muted">قطعات هر یونیت زیر نام همان یونیت قرار می‌گیرند. برای افزودن قطعه، مشخصات قطعه قبلی همان یونیت کپی می‌شود.</div></div><div class="toolbar"><button class="btn dark" onclick="addUnit()">＋ افزودن یونیت جدید</button></div></div>
-<div id="frontTapeSummary" class="hint" style="margin:0 0 12px"><b>متراژ کل نوار:</b> ۰٫۰۰ متر</div>
+
 <div class="table-wrap"><table><thead><tr><th>اسم یونیت</th><th>طول (cm)</th><th>عرض (cm)</th><th>تعداد</th><th style="min-width:180px">نوار / شیار / فارسی</th><th>رنگ / کد رنگ</th><th>نوع قطعه</th><th>توضیح تکمیلی</th><th>عملیات</th></tr></thead><tbody id="doorRows"></tbody></table></div>
 <div class="foot" style="margin-top:10px"><span class="muted">تعداد قطعات: <b class="count" id="doorTotal">۰</b></span><button class="btn secondary" onclick="addPartToUnit()">＋ افزودن قطعه</button></div>
 <div id="manualNote" class="warning" style="display:none">برای نوع «داشبوردی» هنوز فرمول خودکار ابعاد در اطلاعات بازیابی‌شده مشخص نیست؛ این قطعه به‌صورت دستی قابل تعریف و ویرایش است.</div>
@@ -328,7 +331,11 @@ td .qty{font-weight:800;color:#24583b}
 
 <section class="card"><h2 class="section-title">۳. پاخور</h2><div class="muted">جدول مستقل؛ عنوان بخش جایگزین منوی نوع قطعه است. ردیف‌ها قابل افزودن، کپی، حذف و ویرایش هستند.</div><div class="table-wrap"><table><thead><tr><th>طول (cm)</th><th>عرض (cm)</th><th>تعداد</th><th>نوار / شیار / فارسی</th><th>رنگ / کد رنگ</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody id="plinthRows"></tbody></table></div><div class="toolbar" style="margin-top:10px"><button class="btn secondary" onclick="addSpecial('plinth')">＋ افزودن پاخور</button></div></section>
 <section class="card"><h2 class="section-title">۴. قطعات مستقل و نماکاری</h2><div class="muted">قطعاتی که به یونیت مشخصی وابسته نیستند؛ مانند قاب دور یخچال، تاج و نماکاری دیوار.</div><div class="table-wrap"><table><thead><tr><th>نوع قطعه</th><th>طول (cm)</th><th>عرض (cm)</th><th>تعداد</th><th>نوار / شیار / فارسی</th><th>رنگ / کد رنگ</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody id="independentRows"></tbody></table></div><div class="toolbar" style="margin-top:10px"><button class="btn secondary" onclick="addSpecial('independent')">＋ افزودن قطعه مستقل</button></div></section>
-<section class="card color-stats-card"><div class="color-stats-head"><h2 class="section-title">آمار قطعات بر اساس رنگ</h2><span class="muted">تجمیع بر اساس رنگ و ابعاد؛ بدون تفکیک نوع قطعه</span></div><div id="frontColorStats" class="color-stats-list"></div></section>
+<section class="card color-stats-card front-summary-report">
+<div class="color-stats-head"><h2 class="section-title">گزارش خلاصه درب و نما</h2><span class="muted">آمار قطعات و متراژ نوار پروژه</span></div>
+<div class="front-report-block"><h3>تعداد قطعات بر اساس رنگ و ابعاد</h3><div id="frontColorStats" class="color-stats-list"></div></div>
+<div class="front-report-block"><h3>متراژ نوار به تفکیک رنگ</h3><div id="frontTapeSummary" class="hint front-tape-summary"><b>متراژ کل نوار:</b> ۰٫۰۰ متر</div></div>
+</section>
 <section class="card"><h2 class="section-title">ذخیره‌سازی و خروجی پروژه</h2><div class="action-groups">
 <div class="action-group"><div class="action-group-title">ذخیره‌سازی</div><div class="toolbar">
 <button class="btn primary-action" id="saveLocal">ذخیره پروژه</button><button class="btn light" id="loadLocal">بازیابی پروژه</button>
