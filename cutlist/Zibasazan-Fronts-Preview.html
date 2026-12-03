@@ -382,7 +382,18 @@ function calcDoorParts(u,index=0){
  const h=door==='بصورت کشو'?rawH:(unitType==='زمینی'?Math.max(0,rawH-4):rawH);
  const mk=(l,ww,qty=1,partNote='')=>{let partIndex=out.length;out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:+l.toFixed(2),width:+ww.toFixed(2),qty:String(qty),desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|'+partIndex}))};
  if(!w||!h||unitType==='سفارشی')return out;
-if(unitType==='ایستاده'&&u.customName==='ایستاده فر دار'){
+if(unitType==='ایستاده'&&['درب یک لنگه بصورت بالا و پایین','درب دو لنگه بصورت بالا و پایین'].includes(incomingDoor.replace(/\s+/g,' ').trim())){
+  const floorLength=Number((u.parts||[]).find(p=>String(p.name||'').trim()==='کف')?.length)||w;
+  const lowerHeight=68.6,upperHeight=Math.max(0,rawH-lowerHeight-4);
+  if(incomingDoor.replace(/\s+/g,' ').trim()==='درب یک لنگه بصورت بالا و پایین'){
+   mk(lowerHeight,w,1);mk(upperHeight,w,1);
+  }else{
+   const leafWidth=floorLength/2;
+   mk(lowerHeight,leafWidth,2);mk(upperHeight,leafWidth,2);
+  }
+  return out;
+ }
+ if(unitType==='ایستاده'&&u.customName==='ایستاده فر دار'){
   const ovenFloorLength=Number((u.parts||[]).find(p=>String(p.name||'').trim()==='کف')?.length)||0;
   const ovenSideLength=Number((u.parts||[]).find(p=>String(p.name||'').trim()==='بغل')?.length)||0;
   const upperDoorHeight=ovenSideLength>0?ovenSideLength-(224.4-92):92;
@@ -554,7 +565,33 @@ function frontColorStatsHTML(printMode=false){
 }
 function updateFrontColorStats(){const el=$('frontColorStats');if(el)el.innerHTML=frontColorStatsHTML(false)}
 function render(){renderDoor();renderSpecial('handle');renderSpecial('plinth');renderSpecial('independent');updateFrontColorStats();updateFrontTapeSummary()}
-function editDoor(id,k,v){const r=doors.find(x=>x.id===id);if(!r)return;if(k==='unit'){const old=r.unit,next=String(v||'').trim();if(!next||next===old)return render();if(doors.some(x=>x!==r&&x.unit===next)){alert('این نام یونیت قبلاً وجود دارد.');render();return}doors.filter(x=>x.unit===old).forEach(x=>x.unit=next);saveDraft();render();return}r[k]=v;if(k==='color'||k==='qty'||k==='length'||k==='width'){updateFrontColorStats();updateFrontTapeSummary();}if(k==='length'||k==='width'){r.manualFields=r.manualFields||{};r.manualFields[k]=true;const row=document.querySelector('#doorRows tr[data-row-id="'+id+'"] .shape-cell');if(row)row.innerHTML=edgeUI(r,'door')}saveDraft()}
+function editDoor(id,k,v){
+ const r=doors.find(x=>x.id===id);if(!r)return;
+ if(k==='unit'){
+  const old=r.unit,next=String(v||'').trim();
+  if(!next||next===old)return render();
+  if(doors.some(x=>x!==r&&x.unit===next)){alert('این نام یونیت قبلاً وجود دارد.');render();return}
+  doors.filter(x=>x.unit===old).forEach(x=>x.unit=next);saveDraft();render();return;
+ }
+ const previousValue=r[k];r[k]=v;
+ if(k==='length'&&r.desc==='ایستاده'&&['درب یک لنگه بصورت بالا و پایین','درب دو لنگه بصورت بالا و پایین'].includes(String(r.note||'').trim())){
+  const partIndex=Number(String(r.sourceKey||'').match(/\\|(\\d+)$/)?.[1]);
+  if(partIndex===0){
+   const upper=doors.find(x=>x!==r&&x.sourceUnitId===r.sourceUnitId&&x.note===r.note&&String(x.sourceKey||'').endsWith('|1'));
+   if(upper){
+    const delta=Number(v||0)-Number(previousValue||0);
+    upper.length=Math.max(0,+(Number(upper.length||0)-delta).toFixed(2));
+    upper.manualFields=upper.manualFields||{};upper.manualFields.length=true;
+   }
+  }
+ }
+ if(k==='color'||k==='qty'||k==='length'||k==='width'){updateFrontColorStats();updateFrontTapeSummary();}
+ if(k==='length'||k==='width'){
+  r.manualFields=r.manualFields||{};r.manualFields[k]=true;
+  const row=document.querySelector('#doorRows tr[data-row-id="'+id+'"] .shape-cell');if(row)row.innerHTML=edgeUI(r,'door');
+ }
+ saveDraft();
+}
 function editSpecial(kind,id,k,v){const arr=kind==='handle'?handles:kind==='plinth'?plinths:independent,r=arr.find(x=>x.id===id);if(r){r[k]=v;if(k==='color'||k==='qty'||k==='length'||k==='width'){updateFrontColorStats();updateFrontTapeSummary();}if(k==='length'||k==='width'){const bodyId=kind==='handle'?'handleRows':kind==='plinth'?'plinthRows':'independentRows',row=document.querySelector('#'+bodyId+' tr[data-row-id="'+id+'"] .shape-cell');if(row)row.innerHTML=edgeUI(r,kind)}saveDraft()}}
 function clearReview(kind,id,k){const arr=kind==='door'?doors:kind==='handle'?handles:kind==='plinth'?plinths:independent,r=arr.find(x=>x.id===id);if(r){r.reviewFields=r.reviewFields||{};delete r.reviewFields[k];saveDraft();render()}}
 function cycleEdge(kind,id,side){const arr=kind==='door'?doors:kind==='handle'?handles:kind==='plinth'?plinths:independent,r=arr.find(x=>x.id===id);if(!r)return;const order=['','نوار','شیار','فارسی'];const n=order[(order.indexOf(r.edges?.[side]||'')+1)%order.length];r.edges=r.edges||{};if(n)r.edges[side]=n;else delete r.edges[side];render();saveDraft()}
