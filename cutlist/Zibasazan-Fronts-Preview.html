@@ -582,6 +582,8 @@ function editDoor(id,k,v){
     const delta=Number(v||0)-Number(previousValue||0);
     upper.length=Math.max(0,+(Number(upper.length||0)-delta).toFixed(2));
     upper.manualFields=upper.manualFields||{};upper.manualFields.length=true;
+    const upperInput=document.querySelector('#doorRows tr[data-row-id="'+upper.id+'"] td:nth-child(2) input');
+    if(upperInput)upperInput.value=upper.length;
    }
   }
  }
