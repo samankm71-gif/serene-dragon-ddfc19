@@ -429,8 +429,8 @@ if(unitType==='ایستاده'&&u.customName==='ایستاده معمولی'&&['
    if(incomingDoor==='سه لنگه بازشو')mk(h,w/3,3);
    else if(incomingDoor==='غیره')for(let i=0;i<2;i++)out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:'',width:'',qty:'1',desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|غیره|'+i}));
   }else{
-   if(incomingDoor==='تک لنگه جکی')mk(h,w,1);
-   else if(incomingDoor==='دو لنگه بازشو')mk(h,w/2,2);
+   if(incomingDoor==='تک لنگه جکی')mk(w,h,1);
+   else if(incomingDoor==='دو لنگه بازشو')mk(w/2,h,2);
   }
   return out;
  }
