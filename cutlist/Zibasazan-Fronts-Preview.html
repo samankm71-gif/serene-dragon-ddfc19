@@ -382,7 +382,12 @@ function calcDoorParts(u,index=0){
  const h=door==='بصورت کشو'?rawH:(unitType==='زمینی'?Math.max(0,rawH-4):rawH);
  const mk=(l,ww,qty=1,partNote='')=>{let partIndex=out.length;out.push(freshPart(u.name,{unit:u.name,sourceUnitId,length:+l.toFixed(2),width:+ww.toFixed(2),qty:String(qty),desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|'+partIndex}))};
  if(!w||!h||unitType==='سفارشی')return out;
-if(unitType==='ایستاده'&&u.customName==='بدنه پکیج'){
+if(unitType==='ایستاده'&&u.customName==='ایستاده فر دار'){
+  const ovenFloorLength=Number((u.parts||[]).find(p=>String(p.name||'').trim()==='کف')?.length)||0;
+  if(ovenFloorLength>0){mk(68.6,ovenFloorLength,1);mk(92,ovenFloorLength,1);}
+  return out;
+ }
+ if(unitType==='ایستاده'&&u.customName==='بدنه پکیج'){
   if(door==='کتابی یک لنگه')mk(rawH,w,1);
   else if(door==='کتابی دو لنگه')mk(rawH,w/2,2);
   return out;
