@@ -21,6 +21,8 @@
 /* Compact, consistent hardware summary */
 #hardwareSection{padding:13px;margin-bottom:10px}
 #hardwareSection .section-title{margin-bottom:8px}
+#hardwareSection .hardware-section-head{margin-bottom:8px}
+#hardwareSection .hardware-section-head .section-title{margin:0}
 .hardware-section-note{margin:0 0 9px;line-height:1.6}
 .hardware-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .hardware-item{min-width:0;padding:9px 11px;border:1px solid #e1e9e3;border-radius:11px;background:#f8fbf9;display:flex;align-items:center;justify-content:space-between;gap:7px}
@@ -83,10 +85,9 @@
 <div class="unit-head unit-list-heading"><h3 class="section-title" style="margin:0">یونیت‌های پروژه</h3><div class="project-part-stats"><span class="pill" id="unitCount">۰ یونیت</span><span class="pill" id="count3Rows">ردیف سه میل: ۰</span><span class="pill" id="count16Rows">ردیف ام دی اف: ۰</span><span class="pill" id="count16Total">قطعات ام دی اف: ۰</span><span class="pill" id="count3Total">قطعات سه میل: ۰</span></div></div><div class="unit-toolbar"><div class="field unit-search-field"><label>جست‌وجوی یونیت‌ها</label><input id="unitSearch" type="search" placeholder="شماره، نام یا نوع یونیت را بنویس…"></div><div class="unit-history-actions"><button class="light" type="button" id="undoBtn" onclick="undoUnits()" disabled title="واگرد">↶ واگرد</button><button class="light" type="button" id="redoBtn" onclick="redoUnits()" disabled title="ازنو">↷ ازنو</button></div></div><div class="actions unit-main-actions"><button class="light" type="button" onclick="clearBodyPage()" style="color:#a33b3b">پاکسازی صفحه</button><button class="primary" type="button" onclick="openFrontsModule()">انتقال یونیت‌ها به درب و نما ←</button></div><span id="unitNavStatus" class="hidden"></span><div id="tapeSummary" class="hint" style="margin:0 0 12px"><b>متراژ کل نوار:</b> ۰٫۰۰ متر</div><div class="actions noprint" style="margin:0 0 10px"><button class="dark" type="button" id="checkDimensions">کنترل نهایی قطعات</button></div><div id="dimensionCheckResults" class="hint hidden noprint" style="margin:0 0 12px"></div><div id="units"><div class="empty">هنوز یونیتی به پروژه اضافه نشده است.</div></div><div id="projectPartSummary" class="project-part-summary hidden"></div>
 </section>
 <section class="card" id="hardwareSection">
-<h3 class="section-title">محاسبه یراق‌آلات</h3>
+<div class="project-part-summary-head hardware-section-head"><h3 class="section-title project-part-summary-title">محاسبه یراق‌آلات</h3><button class="summary-print-btn noprint" type="button" id="printHardware">چاپ</button></div>
 <p class="small hardware-section-note">تعدادها خودکار محاسبه می‌شوند؛ در صورت نیاز می‌توانی هرکدام را دستی اصلاح کنی.</p>
 <div id="hardwareSummary"><div class="empty">با ثبت یونیت‌ها، خلاصه یراق‌آلات اینجا نمایش داده می‌شود.</div></div>
-<div class="actions noprint hardware-print-action"><button class="light compact-report-print" type="button" id="printHardware">چاپ یراق‌آلات</button></div>
 </section>
 <section class="card noprint">
 <h3 class="section-title">مدیریت و خروجی پروژه</h3>
