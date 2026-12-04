@@ -97,7 +97,7 @@
 <script>
 const $=id=>document.getElementById(id);
 const KEY='zibasazan_wardrobe_draft_v2',OLD_KEY='zibasazan_wardrobe_draft_v1';
-let state={mode:'body',door:1,items:[],materials:['']};
+let state={mode:'body',door:1,items:[],itemsByMode:{body:[],frame:[]},materials:['']};
 const doorNames={1:'درب تمام‌قد، کشو پشت درب',2:'درب قدی و انباری جدا، کشو پشت درب',3:'کشو بیرون، درب کمد و انباری جدا',4:'کشو بیرون، درب بالایی کمد قدی'};
 const num=v=>v===''?'':Number(v);
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -114,15 +114,15 @@ function renderItems(){
  updateSummary();
 }
 function updateSummary(){$('summaryMode').textContent=state.mode==='body'?'کمد بدنه‌دار':'کمد چهارچوبی';$('summaryDoor').textContent='حالت '+state.door;$('summaryCount').textContent=String(state.items.length).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
-function setMode(mode){state.mode=mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('bodySettings').classList.toggle('hidden',mode!=='body');$('frameSettings').classList.toggle('hidden',mode!=='frame');renderItems();save()}
+function setMode(mode){state.itemsByMode=state.itemsByMode||{body:[],frame:[]};state.itemsByMode[state.mode]=state.items;state.mode=mode;state.items=state.itemsByMode[mode]||[];document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('bodySettings').classList.toggle('hidden',mode!=='body');$('frameSettings').classList.toggle('hidden',mode!=='frame');renderItems();save()}
 function setDoor(n){state.door=n;document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===n));$('doorHelp').textContent='حالت '+n+': '+doorNames[n]+'. قواعد قطعات متناسب با همین حالت اعمال خواهد شد.';updateSummary();save()}
 function projectData(){return {projectName:$('projectName').value,projectDate:$('projectDate').value,projectCustomer:$('projectCustomer').value,projectPhone:$('projectPhone').value,projectAddress:$('projectAddress').value,projectType:$('projectType').value,projectInstaller:$('projectInstaller').value,bodyMdfType:$('bodyMdfType').value,projectDescription:$('projectDescription').value,materials:materialRows()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({state,project:projectData(),bodyKick:$('bodyKick').value,bodyFixed:$('bodyFixed').value,frameWidth:$('frameWidth').value,frameKick:$('frameKick').value,frameFixed:$('frameFixed').value}))}catch(e){}}
+function save(){try{state.itemsByMode=state.itemsByMode||{body:[],frame:[]};state.itemsByMode[state.mode]=state.items;localStorage.setItem(KEY,JSON.stringify({state,project:projectData(),bodyKick:$('bodyKick').value,bodyFixed:$('bodyFixed').value,frameWidth:$('frameWidth').value,frameKick:$('frameKick').value,frameFixed:$('frameFixed').value}))}catch(e){}}
 function restore(){
  let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d){const old=JSON.parse(localStorage.getItem(OLD_KEY)||'null');if(old)d={project:old,state:{mode:old.closetMode||'body',door:old.doorMode||1,items:[],materials:old.frontMaterials||['']}}}}catch(e){}
  if(!d)return;
  const p=d.project||{};Object.keys(p).forEach(k=>{const ids={materials:null};if(k==='materials'){state.materials=Array.isArray(p[k])?p[k]:[''];return}if($(k))$(k).value=p[k]??''});
- const s=d.state||{};state.mode=s.mode==='frame'?'frame':'body';state.door=[1,2,3,4].includes(Number(s.door))?Number(s.door):1;state.items=Array.isArray(s.items)?s.items:[];state.materials=Array.isArray(s.materials)?s.materials:[''];
+ const s=d.state||{};state.mode=s.mode==='frame'?'frame':'body';state.door=[1,2,3,4].includes(Number(s.door))?Number(s.door):1;state.itemsByMode=s.itemsByMode&&typeof s.itemsByMode==='object'?s.itemsByMode:{body:Array.isArray(s.items)?s.items:[],frame:[]};state.items=Array.isArray(state.itemsByMode[state.mode])?state.itemsByMode[state.mode]:[];state.materials=Array.isArray(s.materials)?s.materials:[''];
  ['bodyKick','bodyFixed','frameWidth','frameKick','frameFixed'].forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});
  renderMaterials();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));$('bodySettings').classList.toggle('hidden',state.mode!=='body');$('frameSettings').classList.toggle('hidden',state.mode!=='frame');setDoor(state.door);renderItems();
 }
