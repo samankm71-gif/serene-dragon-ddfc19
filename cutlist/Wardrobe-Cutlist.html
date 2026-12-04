@@ -125,21 +125,23 @@ function syncWardrobeThreeMM(item,changedParts,field,previousValues){
  const isDrawerFloor=p=>isWardrobeThreeMM(p)&&/کف کشو/.test(String(p.note||''));
  const addDelta=(test,key,delta)=>{if(!delta)return;parts.filter(test).forEach(p=>p[key]=Number((Number(p[key]||0)+delta).toFixed(1)))};
  const baseNames=['کف یونیت','سقف یونیت'];
- const processed=new Set();
- changed.forEach(p=>{
-  const before=previousValues.get(p),delta=Number((Number(p[field]||0)-Number(before??p[field]??0)).toFixed(1));
-  if(!delta)return;
-  const sourceKey=[p.name,field,delta].join('|');if(processed.has(sourceKey))return;processed.add(sourceKey);
-  if(baseNames.includes(p.name)){
+ const baseChanges=changed.filter(p=>baseNames.includes(p.name));
+ if(baseChanges.length){
+  const source=baseChanges[0],before=previousValues?.get(source);
+  const delta=Number((Number(source[field]||0)-Number(before??source[field]??0)).toFixed(1));
+  if(delta){
    if(field==='length'){
     addDelta(isBack,'width',delta);
     addDelta(p=>['کف انباری','طبقه عادی','سقف کشو'].includes(p.name),'length',delta);
-   }
-   if(field==='width'){
-    addDelta(p=>['بغل کامل کمد'].includes(p.name),'width',delta);
+   }else if(field==='width'){
+    addDelta(p=>p.name==='بغل کامل کمد','width',delta);
     addDelta(p=>['کف انباری','طبقه عادی','سقف کشو'].includes(p.name),'width',delta);
    }
   }
+ }
+ changed.filter(p=>!baseNames.includes(p.name)).forEach(p=>{
+  const before=previousValues?.get(p),delta=Number((Number(p[field]||0)-Number(before??p[field]??0)).toFixed(1));
+  if(!delta)return;
   if(p.name==='بغل کامل کمد'&&field==='length')addDelta(isBack,'length',delta);
   if(p.name==='جلو و عقب کشو'&&field==='length')addDelta(isDrawerFloor,'length',delta);
   if(p.name==='بغل کشو'&&field==='length')addDelta(isDrawerFloor,'width',delta);
@@ -153,15 +155,7 @@ $('output').addEventListener('change',e=>{
  ids.forEach(j=>{if(item.parts[j]){previousValues.set(item.parts[j],Number(item.parts[j][field])||0);item.parts[j][field]=value}});
  syncWardrobeThreeMM(item,ids.map(j=>item.parts[j]),field,previousValues);
  renderWardrobeOutput();save()
-});$('output').addEventListener('change',e=>{
- const el=e.target.closest('[data-wpart-field]');if(!el)return;
- const item=state.items[Number(el.dataset.unit)],ids=el.dataset.indices.split(',').map(Number),field=el.dataset.wpartField,value=Number(el.value)||0;
- if(!item)return;
- ids.forEach(j=>{if(item.parts[j])item.parts[j][field]=value});
- syncWardrobeThreeMM(item,ids.map(j=>item.parts[j]),field);
- renderWardrobeOutput();save()
 });
-
 function calculateWardrobe(){
  const H=val('totalHeight'),D=val('totalDepth'),W=val('totalWidth'),isFrame=state.mode==='frame';
  if(!W||!H||!D||!state.items.length){alert('ابتدا ابعاد کلی و یونیت‌ها یا فریم‌ها را کامل کن.');return}
