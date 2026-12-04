@@ -84,7 +84,7 @@
 .toolbar-drive-menu #driveArchivePanel .drive-archive-btn{min-height:42px!important}
 .toolbar-drive-menu #driveArchivePanel .drive-status{display:block!important;grid-column:1/-1!important;margin-top:6px!important}
 .toolbar-drive-menu #driveProjectList{position:static!important;max-width:100%;max-height:42vh;margin-top:6px}
-@media(max-width:650px){.fixed-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.toolbar-dropdown>summary{min-height:48px;font-size:9px!important;padding:5px 2px}.toolbar-dropdown-options{min-width:135px}.toolbar-drive-menu #toolbarDriveActions{width:min(310px,88vw)}.toolbar-dropdown-options .tool-action{font-size:10px!important}}
+@media(max-width:650px){.fixed-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.toolbar-dropdown>summary{min-height:48px;font-size:9px!important;padding:5px 2px}.toolbar-dropdown-options{min-width:135px}.toolbar-drive-menu #toolbarDriveActions{width:min(310px,calc(100vw - 24px));max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.toolbar-dropdown-options .tool-action{font-size:10px!important}}
 </style><link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
