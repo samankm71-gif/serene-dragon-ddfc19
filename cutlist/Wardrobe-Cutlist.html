@@ -125,9 +125,11 @@ function syncWardrobeThreeMM(item,changedParts,field,previousValues){
  const isDrawerFloor=p=>isWardrobeThreeMM(p)&&/کف کشو/.test(String(p.note||''));
  const addDelta=(test,key,delta)=>{if(!delta)return;parts.filter(test).forEach(p=>p[key]=Number((Number(p[key]||0)+delta).toFixed(1)))};
  const baseNames=['کف یونیت','سقف یونیت'];
+ const processed=new Set();
  changed.forEach(p=>{
   const before=previousValues.get(p),delta=Number((Number(p[field]||0)-Number(before??p[field]??0)).toFixed(1));
   if(!delta)return;
+  const sourceKey=[p.name,field,delta].join('|');if(processed.has(sourceKey))return;processed.add(sourceKey);
   if(baseNames.includes(p.name)){
    if(field==='length'){
     addDelta(isBack,'width',delta);
