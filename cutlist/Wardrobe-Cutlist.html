@@ -18,6 +18,10 @@
 .hidden{display:none!important}
 @media(max-width:600px){.app{padding:9px}.top{padding:13px}.brand{font-size:18px}.section{padding:12px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.dim-grid{gap:6px}.dim-grid input{font-size:14px;padding:9px 5px}.unit-grid{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr 1fr}.intro{padding:13px}.intro h1{font-size:19px}}
 
+.action-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 12px}.action-group{border:1px solid var(--line);background:#fbfdfb;border-radius:13px;padding:11px;min-width:0}.action-group-title{font-size:11px;font-weight:800;color:#718077;margin:0 0 9px}.action-group .actions{display:grid;grid-template-columns:1fr;gap:7px}.action-group .actions button{width:100%;min-height:42px;padding:10px 9px;flex:none;font-size:12px}.action-group.output-group .actions{grid-template-columns:1fr 1fr}.action-group.output-group .actions button{font-size:11px}.action-group .primary{box-shadow:0 2px 6px #16865320}.action-note{line-height:1.9;margin:0}.wardrobe-management-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}.clear-action{background:#fff5f4!important;color:#a33b3b!important;border:1px solid #f2d9d6!important}
+#wardrobePrintArea{display:none}
+@media(max-width:650px){.action-groups{grid-template-columns:1fr;gap:8px}.action-group{padding:10px}.action-group .actions{grid-template-columns:1fr 1fr}.action-group.output-group .actions{grid-template-columns:1fr 1fr}.action-group .actions button{min-height:44px}}
+@media print{body>*:not(#wardrobePrintArea){display:none!important}#wardrobePrintArea{display:block!important;position:static!important;color:#111;background:#fff;font:10px Tahoma,Arial,sans-serif}.wardrobe-print-header{border-bottom:2px solid #333;padding-bottom:9px;margin-bottom:12px;line-height:2}.wardrobe-print-header h2{font-size:16px;margin:0 0 5px}.wardrobe-print-unit{page-break-inside:avoid;margin:12px 0 18px}.wardrobe-print-unit h3{font-size:13px;margin:0 0 5px}.wardrobe-print-meta{font-size:9px;margin-bottom:7px}.wardrobe-print-table{width:100%;border-collapse:collapse;min-width:0}.wardrobe-print-table th,.wardrobe-print-table td{border:1px solid #999;padding:6px;text-align:right;font-size:9px}.wardrobe-print-table th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wardrobe-print-sign{display:flex;justify-content:space-between;margin-top:18px}}
 /* Cabinet-style wardrobe part tables */
 .wardrobe-output-unit{border:1px solid var(--line);border-radius:12px;background:#fff;margin:12px 0;padding:12px}
 .wardrobe-output-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -32,7 +36,7 @@
 <body><div class="app">
 <header class="top"><div><div class="brand"><span>ز</span> زیباسازان</div><div class="sub">سامانه تخصصی برآورد و برش قطعات</div></div><button class="back" onclick="location.href='index.html'">بازگشت به یونیت‌ها</button></header>
 <section class="intro"><div class="eyebrow">ماژول مستقل کمد</div><h1>محاسبه و ریز قطعات کمد</h1><p>ابعاد کلی کمد را وارد کن؛ سپس تعداد یونیت‌ها یا فریم‌ها و جزئیات هرکدام را مشخص کن.</p></section>
-<section class="section" id="wardrobeProjectTools"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:12px">مدیریت پروژه کمد</b><div id="wardrobeSaveStatus" class="small" style="margin-top:5px">ذخیره خودکار فعال است</div></div><button type="button" class="btn red" id="clearWardrobe">پاکسازی صفحه</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn green" id="saveWardrobeProject">ذخیره پروژه</button><button type="button" class="btn soft" id="loadWardrobeProject">بازیابی پروژه</button></div></section>
+
 
 <section class="section"><div class="section-head"><h2>مشخصات پروژه و متریال</h2><p>اطلاعات سفارش</p></div><div class="grid">
 <div class="field"><label>نام پروژه</label><input id="projectName" placeholder="نام پروژه"></div><div class="field"><label>تاریخ</label><input id="projectDate" placeholder="تاریخ پروژه"></div>
@@ -67,8 +71,25 @@
 
 <section class="section"><div class="section-head"><h2>مرور پروژه</h2><p>پیش از محاسبه قطعات</p></div><div class="summary"><div><b id="sumMode">کمد بدنه‌دار</b><span>نوع ساختار</span></div><div><b id="sumCount">۰</b><span>تعداد یونیت / فریم</span></div><div><b id="sumDrawers">۰</b><span>مجموع کشوها</span></div><div><b id="sumShelves">۰</b><span>مجموع طبقات</span></div><div><b id="sumSize">—</b><span>ابعاد کلی</span></div><div><b id="sumDoor">حالت ۱</b><span>حالت درب و کشو</span></div></div></section>
 <section class="section"><div class="section-head"><h2>محاسبات و خروجی ریز قطعات</h2><p>ساخت فهرست کامل قطعات</p></div><button type="button" class="btn green" id="buildWardrobe" style="width:100%;margin-bottom:12px;padding:13px">ساخت کمد و محاسبه تمام قطعات</button><div id="output" class="empty">پس از تعیین مشخصات هر یونیت، دکمه «ساخت کمد» را بزن تا فهرست قطعات نمایش داده شود.</div></section>
+<section class="section noprint" id="wardrobeProjectTools">
+<div class="section-head"><h2>مدیریت و خروجی پروژه</h2><p>ذخیره، انتقال و خروجی برش</p></div>
+<div class="action-groups">
+ <div class="action-group"><div class="action-group-title">ذخیره‌سازی</div><div class="actions">
+  <button class="primary" id="saveWardrobeProject">ذخیره پروژه</button><button class="light" id="loadWardrobeProject">بازیابی پروژه</button>
+ </div></div>
+ <div class="action-group"><div class="action-group-title">انتقال فایل پروژه</div><div class="actions">
+  <button class="light" id="exportWardrobeProject">دریافت فایل پروژه</button><button class="light" id="importWardrobeBtn">ورود فایل پروژه</button><input id="importWardrobeFile" type="file" accept=".json,application/json" class="hidden">
+ </div></div>
+ <div class="action-group output-group"><div class="action-group-title">چاپ و خروجی برش</div><div class="actions">
+  <button class="dark" id="printWardrobeAll">چاپ / ذخیره PDF</button><button class="primary" id="wardrobeCsv16">SmartCUT · 16 MDF</button><button class="light" id="wardrobeCsv3">SmartCUT · 3MM</button>
+ </div></div>
+</div>
+<p class="small action-note">ذخیره خودکار و دستی روی همین دستگاه و مرورگر انجام می‌شود و بین گوشی و کامپیوتر همگام نیست. برای انتقال پروژه بین دستگاه‌ها از دریافت و ورود فایل پروژه استفاده کن. برای PDF، گزینه «ذخیره به‌صورت PDF» را در پنجره چاپ انتخاب کن.</p>
+<div class="wardrobe-management-bottom"><span id="wardrobeSaveStatus" class="small">ذخیره خودکار فعال است</span><button type="button" class="btn clear-action" id="clearWardrobe">پاکسازی صفحه</button></div>
+</section>
 <div class="foot">زیباسازان — جزئیات، همون‌جایی که تفاوت شروع میشه</div>
 </div>
+<div id="wardrobePrintArea" class="hidden"></div>
 <nav class="bottom"><div class="bottom-inner"><button type="button" class="active" data-mode="body">کمد بدنه‌دار</button><button type="button" data-mode="frame">کمد چهارچوبی</button></div></nav>
 
 <script>
@@ -266,7 +287,7 @@ const WARDROBE_AUTO_KEY='zibasazan_wardrobe_autodraft_v1';
 let wardrobeSaveTimer=null,wardrobeHistoryTimer=null,wardrobeUndoStack=[],wardrobeRedoStack=[],wardrobeHistoryBase='';
 function wardrobeProjectSnapshot(){
  state.itemsByMode=state.itemsByMode||{body:[],frame:[]};state.itemsByMode[state.mode]=state.items;
- return JSON.stringify({state,project:{projectName:$('projectName').value,projectDate:$('projectDate').value,projectCustomer:$('projectCustomer').value,projectPhone:$('projectPhone').value,projectAddress:$('projectAddress').value,projectType:$('projectType').value,projectInstaller:$('projectInstaller').value,bodyMdfType:$('bodyMdfType').value,projectDescription:$('projectDescription').value,materials:materials()},dimensions:{totalWidth:$('totalWidth').value,totalHeight:$('totalHeight').value,totalDepth:$('totalDepth').value,itemCount:$('itemCount').value,bodyKick:$('bodyKick').value,frameWidth:$('frameWidth').value,frameKick:$('frameKick').value}});
+ return JSON.stringify({app:'Zibasazan Wardrobe',module:'wardrobe',state,project:{projectName:$('projectName').value,projectDate:$('projectDate').value,projectCustomer:$('projectCustomer').value,projectPhone:$('projectPhone').value,projectAddress:$('projectAddress').value,projectType:$('projectType').value,projectInstaller:$('projectInstaller').value,bodyMdfType:$('bodyMdfType').value,projectDescription:$('projectDescription').value,materials:materials()},dimensions:{totalWidth:$('totalWidth').value,totalHeight:$('totalHeight').value,totalDepth:$('totalDepth').value,itemCount:$('itemCount').value,bodyKick:$('bodyKick').value,frameWidth:$('frameWidth').value,frameKick:$('frameKick').value}});
 }
 function wardrobeHistoryButtons(){ $('wardrobeUndo').disabled=!wardrobeUndoStack.length;$('wardrobeRedo').disabled=!wardrobeRedoStack.length; }
 const WARDROBE_MANUAL_KEY='zibasazan_wardrobe_saved_project_v1';
@@ -310,6 +331,63 @@ function wardrobeRestoreSnapshot(raw){
 }
 $('wardrobeUndo').addEventListener('click',()=>{if(!wardrobeUndoStack.length)return;wardrobeRedoStack.push(wardrobeProjectSnapshot());wardrobeRestoreSnapshot(wardrobeUndoStack.pop())});
 $('wardrobeRedo').addEventListener('click',()=>{if(!wardrobeRedoStack.length)return;wardrobeUndoStack.push(wardrobeProjectSnapshot());wardrobeRestoreSnapshot(wardrobeRedoStack.pop())});
+
+// مدیریت و خروجی پروژه کمد؛ هم‌ساختار با نوار مدیریت یونیت‌ها
+function wardrobeSmartCutEdgeCode(part){
+ const counts={T:{band:0,groove:0,face:0},A:{band:0,groove:0,face:0}};
+ [['top','T'],['bottom','T'],['right','A'],['left','A']].forEach(([side,axis])=>{
+  const v=part.edges?.[side]||'';
+  if(v==='نوار')counts[axis].band++;else if(v==='شیار')counts[axis].groove++;else if(v==='فارسی')counts[axis].face++;
+ });
+ const out=[];if(counts.T.band)out.push(counts.T.band+'T');if(counts.A.band)out.push(counts.A.band+'A');
+ if(counts.T.groove)out.push(counts.T.groove+'TSH');if(counts.A.groove)out.push(counts.A.groove+'ASH');
+ if(counts.T.face)out.push(counts.T.face+'TF');if(counts.A.face)out.push(counts.A.face+'AF');
+ return out.join('+');
+}
+function wardrobeSmartCutRows(category){
+ const rows=[];
+ state.items.forEach(item=>(item.parts||[]).forEach(part=>{
+  const three=/^3MM$/i.test(String(part.name||'').trim())||/3\s*MM|3MM|سه\s*میل|۳\s*میل/i.test(String(part.name||''));
+  if((three?'3':'16')!==category)return;
+  const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
+  if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
+  rows.push({length,width,qty,edgeCode:wardrobeSmartCutEdgeCode(part)});
+ }));
+ return rows;
+}
+function downloadWardrobeSmartCutCSV(category){
+ const rows=wardrobeSmartCutRows(category);
+ if(!rows.length){alert('برای این دسته قطعه‌ای جهت خروجی وجود ندارد.');return}
+ const num=n=>String(Number(n.toFixed(3)));
+ const csv=rows.map((r,i)=>[i+1,r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.edgeCode].join(',')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=category==='16'?'zibasazan-wardrobe-MDF-16mm.csv':'zibasazan-wardrobe-MDF-3mm.csv';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function wardrobePrintEdgeText(part){
+ const names=[['top','بالا'],['right','راست'],['bottom','پایین'],['left','چپ']].filter(([side])=>part.edges?.[side]).map(([side,label])=>label+': '+part.edges[side]);
+ return names.length?names.join('، '):'—';
+}
+function printWardrobeProject(){
+ if(!state.items.some(x=>Array.isArray(x.parts)&&x.parts.length)){alert('ابتدا کمد را بساز تا قطعات برای چاپ آماده شوند.');return}
+ const project=$('projectName').value||'—',customer=$('projectCustomer').value||'—',date=$('projectDate').value||'—',mode=state.mode==='frame'?'چهارچوبی':'بدنه‌دار';
+ const header='<header class="wardrobe-print-header"><h2>زیباسازان | برگه ریز قطعات کمد</h2><div>نام پروژه: '+esc(project)+' | کارفرما: '+esc(customer)+' | تاریخ: '+esc(date)+'</div><div>نوع کمد: '+mode+' | حالت درب: '+fa(state.door)+'</div><div>ابعاد کلی: '+fa(val('totalWidth'))+' × '+fa(val('totalHeight'))+' × '+fa(val('totalDepth'))+' سانتی‌متر</div></header>';
+ const body=state.items.map((item,i)=>{
+  const groups=wardrobeGroupedParts(item.parts||[]),label=(state.mode==='frame'?'فریم ':'یونیت ')+(i+1);
+  return '<section class="wardrobe-print-unit"><h3>'+label+'</h3><div class="wardrobe-print-meta">عرض: '+fa(item.width)+' سانتی‌متر | تعداد ردیف قطعات: '+fa(groups.length)+'</div><table class="wardrobe-print-table"><thead><tr><th>ردیف</th><th>نام قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>نوار / شیار / فارسی</th></tr></thead><tbody>'+groups.map((g,j)=>'<tr><td>'+fa(j+1)+'</td><td>'+esc(g.displayName)+'</td><td>'+fa(g.part.length)+'</td><td>'+fa(g.part.width)+'</td><td>'+fa(g.qty)+'</td><td>'+esc(wardrobePrintEdgeText(g.part))+'</td></tr>').join('')+'</tbody></table></section>';
+ }).join('');
+ $('wardrobePrintArea').innerHTML=header+body+'<div class="wardrobe-print-sign"><span>تحویل‌دهنده: ........................</span><span>نصاب / امضا: ........................</span></div>';
+ $('wardrobePrintArea').classList.remove('hidden');window.addEventListener('afterprint',()=>$('wardrobePrintArea').classList.add('hidden'),{once:true});window.print();
+}
+$('saveWardrobeProject').addEventListener('click',()=>{try{const raw=wardrobeProjectSnapshot();localStorage.setItem(WARDROBE_MANUAL_KEY,raw);localStorage.setItem(KEY,raw);wardrobeSaveNow();alert('پروژه کمد در همین مرورگر ذخیره شد.')}catch(e){alert('ذخیره پروژه انجام نشد.')}});
+$('loadWardrobeProject').addEventListener('click',()=>{const raw=localStorage.getItem(WARDROBE_MANUAL_KEY);if(!raw){alert('پروژه ذخیره‌شده‌ای پیدا نشد.');return}if(!confirm('اطلاعات فعلی با آخرین پروژه ذخیره‌شده جایگزین شود؟'))return;wardrobeRestoreSnapshot(raw);wardrobeUndoStack=[];wardrobeRedoStack=[];wardrobeHistoryBase=raw;wardrobeHistoryButtons();wardrobeScheduleSave();alert('پروژه بازیابی شد.')});
+$('exportWardrobeProject').addEventListener('click',()=>{try{const data=wardrobeProjectSnapshot(),blob=new Blob([JSON.stringify(JSON.parse(data),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='zibasazan-wardrobe-project.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){alert('دریافت فایل پروژه انجام نشد.')}});
+$('importWardrobeBtn').addEventListener('click',()=>$('importWardrobeFile').click());
+$('importWardrobeFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data?.app!=='Zibasazan Wardrobe'||data?.module!=='wardrobe'||!data.state||typeof data.state!=='object')throw new Error('invalid wardrobe project');if(!confirm('اطلاعات فعلی با پروژه واردشده جایگزین شود؟'))return;const raw=JSON.stringify(data);wardrobeRestoreSnapshot(raw);localStorage.setItem(WARDROBE_MANUAL_KEY,raw);wardrobeUndoStack=[];wardrobeRedoStack=[];wardrobeHistoryBase=raw;wardrobeHistoryButtons();wardrobeScheduleSave();alert('فایل پروژه کمد با موفقیت وارد شد.')}catch(err){alert('فایل انتخاب‌شده معتبر نیست یا مربوط به پروژه کمد نیست.')}finally{e.target.value=''}});
+$('printWardrobeAll').addEventListener('click',printWardrobeProject);
+$('wardrobeCsv16').addEventListener('click',()=>downloadWardrobeSmartCutCSV('16'));
+$('wardrobeCsv3').addEventListener('click',()=>downloadWardrobeSmartCutCSV('3'));
+
 $('clearWardrobe').addEventListener('click',()=>{
  if(!confirm('تمام اطلاعات پروژه، یونیت‌ها/فریم‌ها و قطعات این بخش پاک شوند؟ این عملیات از طریق واگرد قابل برگشت است.'))return;
  if(wardrobeHistoryBase){wardrobeUndoStack.push(wardrobeHistoryBase);if(wardrobeUndoStack.length>30)wardrobeUndoStack.shift();wardrobeRedoStack=[];}
