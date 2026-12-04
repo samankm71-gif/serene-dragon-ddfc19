@@ -1,44 +1,143 @@
-<!doctype html><html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142820"><title>زیباسازان | ریز قطعات کمد</title><link rel="icon" type="image/png" sizes="192x192" href="./zibasazan-icon-192.png">
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202720"><title>زیباسازان | ریز قطعات کمد</title>
 <style>
-:root{--forest:#292c28;--jade:#65745d;--gold:#b58a57;--paper:#f1eee7;--ink:#292b27;--muted:#77776f;--line:#dfdbd1}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px Tahoma,Arial,sans-serif;padding-bottom:94px}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:700}
-.app{max-width:980px;margin:auto;padding:14px}.top{background:#292c28;color:#fff;border-radius:8px;padding:17px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}.brand{font-size:23px;font-weight:900;letter-spacing:1px}.brand span{color:#52c78b}.sub{color:#b6c8bd;font-size:12px;margin-top:6px}.tag{border:1px solid #47745b;color:#b9e8cc;border-radius:30px;padding:7px 10px;font-size:11px;white-space:nowrap}.back{background:#e8e2d6;color:#292c28;font-size:11px;border-radius:7px}
-.hero{position:relative;overflow:hidden;border-radius:8px;padding:25px 28px;margin-bottom:16px;background:#dcd5c7;color:#292c28;display:flex;align-items:center;justify-content:space-between;gap:20px;border-right:7px solid var(--gold)}.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff70;border-radius:50%;left:55px;top:-125px;box-shadow:0 0 0 25px #ffffff25,0 0 0 50px #ffffff18}.kicker{font-size:11px;color:#8a6840;font-weight:900}.hero h1{font-size:27px;margin:10px 0 7px}.hero p{font-size:12px;line-height:2;color:#55564f;margin:0;max-width:570px}.hero-stamp{z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:94px;height:94px;border:1px solid #9c8058;border-radius:50%;color:#79613f}.hero-stamp b{font-size:31px}.hero-stamp span{font-size:10px}
-.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px #292b2708}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.title{font-size:15px;font-weight:900;margin:0}.note{font-size:11px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;color:#69756d;font-size:12px;margin:0 0 6px}.field input{width:100%;border:1px solid #dce5df;background:#fbfdfb;border-radius:11px;padding:12px;outline:none}.field input:focus{border-color:var(--jade);box-shadow:0 0 0 3px #287b5815}.wide{grid-column:1/-1}
-.structure{border:1px solid #ded8cb;background:#f7f4ed;border-radius:8px;padding:15px}.material-rows{display:grid;gap:7px}.material-row{display:flex;gap:7px}.material-row input{flex:1;min-width:0;border:1px solid #dce5df;background:#fbfdfb;border-radius:9px;padding:11px}.material-row button{background:#f7e9e5;color:#a33b32;padding:8px 12px;border-radius:8px}.add-material{margin-top:8px;background:#eee8dc;color:#5d4b32;border:1px solid #ded2bd;border-radius:8px;padding:9px 12px;font-size:12px}.structure b{display:block;color:var(--forest);font-size:16px;margin:5px 0}.structure span{font-size:11px;color:var(--muted);line-height:1.8}
-.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.door{background:#f0f3ef;border:1px solid #e0e7e1;color:#4b5a50;padding:12px 7px;min-height:75px;text-align:center;line-height:1.7;font-size:11px}.door strong{display:block;font-size:16px;color:var(--jade)}.door.active{background:var(--forest);border-color:var(--forest);color:#fff}.door.active strong{color:#d8bd83}
-.dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.dims input{text-align:center;font-weight:800}.hint{background:#f6f8f5;border:1px solid #e4eae4;border-radius:12px;padding:11px;color:#59675e;font-size:11px;line-height:1.9;margin-top:12px}
-.bottom{position:fixed;z-index:1000;bottom:0;left:0;right:0;background:#292c28;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #0002;border-top:2px solid var(--gold)}.bottom-inner{width:100%;max-width:650px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;direction:rtl}.tab{background:#454a43;color:#f4f0e8;border:1px solid #77796d;border-radius:8px;padding:14px 8px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;min-width:0;width:100%;white-space:nowrap}.tab small{font-size:11px;color:#e1bd8b;direction:rtl}.tab.active{background:#e5dccb;color:#292c28;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.tab.active small{color:#87633a}.foot{text-align:center;color:#8a948d;font-size:10px;padding:12px}
-@media(max-width:600px){.app{padding:10px}.top{padding:15px}.hero{padding:19px}.hero h1{font-size:22px}.hero-stamp{min-width:70px;height:70px}.hero-stamp b{font-size:24px}.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.dims{grid-template-columns:1fr 1fr}.dims .field:last-child{grid-column:1/-1}.card{padding:14px}.tab{font-size:13px;padding:13px 5px}}
-</style></head><body><div class="app">
-<header class="top"><div><div class="brand"><span>Z</span>IBASAZAN</div><div class="sub">سامانه تخصصی برآورد و برش قطعات</div></div><button class="back" onclick="location.href='index.html'">بازگشت به صفحه یونیت‌ها ←</button></header>
-<section class="hero"><div><div class="kicker">بخش تخصصی کمد</div><h1>ریز قطعات کمد</h1><p>تعریف ساختار، مشخصات متریال و آماده‌سازی جزئیات برش کمدهای بدنه‌دار و چهارچوبی.</p></div><div class="hero-stamp"><b>۰۲</b><span>زیباسازان</span></div></section>
-<section class="card"><div class="head"><h2 class="title">مشخصات پروژه</h2><span class="note">اطلاعات سفارش و متریال</span></div><div class="grid">
-<div class="field"><label>نام پروژه</label><input id="projectName" placeholder="مثلاً کمد اتاق خواب"></div><div class="field"><label>تاریخ</label><input id="projectDate" placeholder="تاریخ پروژه"></div>
-<div class="field"><label>نام کارفرما</label><input id="projectCustomer" placeholder="نام و نام خانوادگی"></div><div class="field"><label>شماره تماس کارفرما</label><input id="projectPhone" type="tel" placeholder="شماره تماس"></div>
-<div class="field wide"><label>آدرس پروژه</label><input id="projectAddress" placeholder="آدرس محل اجرا"></div><div class="field"><label>نوع پروژه</label><input id="projectType" placeholder="مثلاً کمد اتاق خواب"></div><div class="field"><label>نام نصاب / گروه اجرا</label><input id="projectInstaller" placeholder="نام نصاب یا گروه اجرا"></div><div class="field wide"><label>نوع و رنگ MDF بدنه</label><input id="bodyMdfType" placeholder="مثلاً MDF سفید صابونی، پاک‌چوب کد ..."></div><div class="field wide"><label>نوع و رنگ MDF درب و نما</label><div id="frontMaterialRows" class="material-rows"></div><button type="button" class="add-material" id="addFrontMaterial">＋ افزودن رنگ / طرح</button></div><div class="field wide"><label>توضیحات پروژه</label><input id="projectDescription" placeholder="توضیحات تکمیلی"></div>
-</div></section>
-<section class="card"><div class="head"><div><div class="kicker">انتخاب ساختار</div><h2 class="title" style="margin-top:5px">نوع ساختار کمد</h2></div><span class="note">انتخاب مدل</span></div>
-<div class="structure"><div class="kicker">ساختار انتخاب‌شده</div><b id="modeTitle">کمد بدنه‌دار</b><span id="modeDescription">دارای سقف، کف، بغل‌ها و پشت MDF سه‌میل</span></div>
-<div class="head" style="margin:16px 0 8px"><h3 class="title">حالت درب و کشو</h3><span class="note">۴ حالت بازشو</span></div>
-<div class="doors"><button class="door active" data-door="1"><strong>۰۱</strong>درب تمام‌قد<br>کشو پشت درب</button><button class="door" data-door="2"><strong>۰۲</strong>درب قدی + انباری<br>کشو پشت درب</button><button class="door" data-door="3"><strong>۰۳</strong>کشو بیرون<br>درب کمد و انباری جدا</button><button class="door" data-door="4"><strong>۰۴</strong>کشو بیرون<br>درب بالایی کمد قدی</button></div><div class="hint" id="doorHint">حالت ۱: درب تمام‌قد و کشوها پشت درب قرار می‌گیرند.</div>
+:root{--ink:#252b25;--dark:#202720;--green:#52765d;--green2:#e8eee8;--gold:#b79a69;--paper:#f3f1eb;--white:#fff;--line:#deded5;--muted:#777b72;--red:#a64c43}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px Tahoma,Arial,sans-serif;padding-bottom:92px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;font-weight:700}
+.app{max-width:1060px;margin:auto;padding:16px}.top{background:var(--dark);color:#fff;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-right:5px solid var(--gold);margin-bottom:18px}.brand{font-size:22px;font-weight:900;letter-spacing:1px}.brand span{color:#91b39a}.sub{font-size:11px;color:#c3c9c0;margin-top:6px}.back{background:#e8e5dc;color:var(--ink);padding:10px 13px;font-size:12px}
+.intro{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:20px 24px;background:#e4e1d7;border-bottom:1px solid #d2cbbb;margin-bottom:16px}.eyebrow{font-size:11px;color:var(--green);font-weight:900}.intro h1{font-size:25px;margin:8px 0}.intro p{font-size:12px;color:#656a61;line-height:2;margin:0}.intro-mark{width:74px;height:74px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--green);font-size:26px;font-weight:900;transform:rotate(45deg)}.intro-mark span{transform:rotate(-45deg)}
+.section{background:var(--white);border:1px solid var(--line);margin-bottom:14px;padding:18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid #ecebe5}.section-head h2{font-size:15px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field label{display:block;font-size:11px;color:#646b61;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #d9ddd5;background:#fcfcfa;padding:11px 12px;border-radius:4px;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px #52765d18}.field textarea{min-height:72px;resize:vertical}.wide{grid-column:1/-1}.materials{display:grid;gap:7px}.material-row{display:grid;grid-template-columns:1fr auto;gap:7px}.material-row button{background:#f5e9e6;color:var(--red);padding:0 13px}.btn{padding:10px 13px;border-radius:3px;font-size:12px}.btn-green{background:var(--green);color:white}.btn-soft{background:var(--green2);color:#35513d}.btn-dark{background:var(--dark);color:white}.btn-plain{background:#ecebe5;color:#42483f}.btn-red{background:#f7e9e6;color:var(--red)}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--dark);margin-bottom:14px}.mode-btn{padding:15px 10px;background:#ecebe5;color:#454a42;text-align:center}.mode-btn.active{background:var(--dark);color:white}.mode-btn strong{display:block;font-size:15px;margin-bottom:5px}.mode-btn small{font-size:10px;color:inherit;opacity:.8}
+.choice-row{display:flex;flex-wrap:wrap;gap:7px}.choice{background:#f0f0eb;border:1px solid #deded5;color:#555c52;padding:10px 13px;border-radius:3px;font-size:12px}.choice.active{background:var(--green);border-color:var(--green);color:white}.help{font-size:11px;line-height:1.9;color:#62695f;background:#f4f5f0;padding:10px 12px;border-right:3px solid var(--gold);margin-top:11px}
+.unit{border:1px solid #d9ddd5;margin-top:12px}.unit-top{background:#f0f1eb;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px}.unit-title{font-size:13px;font-weight:900}.unit-tools{display:flex;gap:5px}.unit-tools button{font-size:11px;padding:7px 9px;border-radius:2px}.unit-body{padding:14px}.subsection{border-top:1px solid #ecebe5;padding-top:13px;margin-top:13px}.subsection h3{font-size:12px;margin:0 0 10px;color:#405b47}.inline-checks{display:flex;flex-wrap:wrap;gap:12px}.check{display:flex;align-items:center;gap:6px;font-size:11px;color:#50574e}.check input{accent-color:var(--green)}
+.unit-list{display:grid;gap:10px}.empty-state{text-align:center;padding:25px 12px;color:#777d73;background:#f7f7f3;border:1px dashed #cfd3ca;font-size:12px;line-height:2}.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.summary-box{background:#f2f3ed;padding:11px}.summary-box b{display:block;font-size:12px;margin-bottom:4px}.summary-box span{font-size:10px;color:var(--muted)}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:right;padding:10px;border-bottom:1px solid #e8e9e2;font-size:11px}th{background:#f0f1eb;color:#596257}.status{display:inline-block;background:#f2eee2;color:#78623b;padding:5px 8px;font-size:10px}
+.bottom{position:fixed;z-index:20;bottom:0;left:0;right:0;background:var(--dark);padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-top:2px solid var(--gold)}.bottom-inner{max-width:700px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:9px}.bottom button{padding:12px 8px;background:#3a433b;color:#dfe4dc;border:1px solid #657064;border-radius:2px}.bottom button.active{background:#e4e1d7;color:var(--dark);border-color:var(--gold)}.bottom small{display:block;font-size:10px;margin-top:3px}.foot{text-align:center;color:#8b8d84;font-size:10px;padding:10px}
+@media(max-width:620px){.app{padding:10px}.top{padding:14px}.brand{font-size:19px}.intro{padding:17px;gap:10px}.intro h1{font-size:21px}.intro-mark{width:55px;height:55px;font-size:20px}.section{padding:13px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.summary-strip{grid-template-columns:1fr 1fr}.unit-top{align-items:flex-start}.unit-tools{flex-wrap:wrap;justify-content:flex-end}}
+@media print{body{padding:0;background:#fff}.top,.bottom,.back,.btn,.unit-tools{display:none!important}.app{max-width:none;padding:0}.section{break-inside:avoid}.intro{margin:0 0 10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand"><span>ز</span> زیباسازان</div><div class="sub">سامانه تخصصی برآورد و برش قطعات</div></div><button class="back" onclick="location.href='index.html'">بازگشت به صفحه یونیت‌ها</button></header>
+<section class="intro"><div><div class="eyebrow">ماژول مستقل کمد</div><h1>طراحی ساختار و ریز قطعات کمد</h1><p>ابتدا نوع ساختار را انتخاب کن، سپس هر یونیت یا کلاف را جداگانه تعریف کن. تنظیمات هر مدل فقط در همان بخش نمایش داده می‌شود.</p></div><div class="intro-mark"><span>ک</span></div></section>
+
+<section class="section">
+<div class="section-head"><h2>مشخصات پروژه</h2><p>اطلاعات سفارش و متریال مصرفی</p></div>
+<div class="grid">
+<div class="field"><label>نام پروژه</label><input id="projectName" placeholder="نام پروژه"></div>
+<div class="field"><label>تاریخ پروژه</label><input id="projectDate" type="text" placeholder="مثلاً ۱۴۰۵/۰۹/۱۳"></div>
+<div class="field"><label>نام کارفرما</label><input id="projectCustomer" placeholder="نام و نام خانوادگی"></div>
+<div class="field"><label>شماره تماس کارفرما</label><input id="projectPhone" type="tel" placeholder="شماره تماس"></div>
+<div class="field wide"><label>آدرس پروژه</label><input id="projectAddress" placeholder="آدرس محل اجرا"></div>
+<div class="field"><label>نوع پروژه</label><input id="projectType" placeholder="مثلاً کمد اتاق خواب"></div>
+<div class="field"><label>نصاب / گروه اجرا</label><input id="projectInstaller" placeholder="نام نصاب یا گروه اجرا"></div>
+<div class="field wide"><label>نوع و رنگ MDF بدنه</label><input id="bodyMdfType" placeholder="مثلاً MDF سفید صابونی، پاک‌چوب کد ..."></div>
+<div class="field wide"><label>نوع و رنگ MDF درب و نما</label><div id="frontMaterials" class="materials"></div><button class="btn btn-soft" id="addMaterial" type="button" style="margin-top:8px">＋ افزودن متریال / رنگ</button></div>
+<div class="field wide"><label>توضیحات پروژه</label><textarea id="projectDescription" placeholder="توضیحات تکمیلی"></textarea></div>
+</div>
 </section>
-<section class="card"><div class="head"><div><div class="kicker">اندازه‌گذاری</div><h2 class="title" style="margin-top:5px">ابعاد کمد / کلاف</h2></div><span class="note">واحد: سانتی‌متر</span></div><div class="dims">
-<div class="field"><label>عرض</label><input id="width" type="number" step=".1" placeholder="100"></div><div class="field"><label>ارتفاع</label><input id="height" type="number" step=".1" placeholder="250"></div><div class="field"><label>عمق</label><input id="depth" type="number" step=".1" placeholder="60"></div></div><div class="hint">قالب اولیه آماده است؛ منطق تولید ریزقطعات در گام بعد به همین فرم متصل می‌شود.</div></section>
-<div class="foot">زیباسازان — جزئیات، همون‌جایی که تفاوت شروع میشه</div></div>
-<nav class="bottom" aria-label="انتخاب نوع کمد"><div class="bottom-inner"><button type="button" class="tab active" data-mode="body"><small>۱</small>کمد بدنه‌دار</button><button type="button" class="tab" data-mode="frame"><small>۲</small>کمد چهارچوبی</button></div></nav>
+
+<section class="section">
+<div class="section-head"><h2>نوع ساختار کمد</h2><p>یکی از دو روش ساخت را انتخاب کن</p></div>
+<div class="mode-switch"><button type="button" class="mode-btn active" data-mode="body"><strong>کمد بدنه‌دار</strong><small>سقف، کف، بغل و پشت سه‌میل</small></button><button type="button" class="mode-btn" data-mode="frame"><strong>کمد چهارچوبی</strong><small>کلاف‌بندی و فضای داخلی باز</small></button></div>
+<div class="field"><label>حالت درب و کشو</label><div id="doorChoices" class="choice-row">
+<button type="button" class="choice active" data-door="1">۱ ـ درب تمام‌قد، کشو پشت درب</button>
+<button type="button" class="choice" data-door="2">۲ ـ درب قدی و انباری جدا</button>
+<button type="button" class="choice" data-door="3">۳ ـ کشو بیرون، درب‌ها جدا</button>
+<button type="button" class="choice" data-door="4">۴ ـ کشو بیرون، درب بالایی</button>
+</div></div>
+<div class="help" id="doorHelp">حالت ۱ و ۲: کشوها پشت درب قرار می‌گیرند. حالت ۳ و ۴: کشوها بیرون از محدوده درب هستند.</div>
+</section>
+
+<section class="section" id="bodySettings">
+<div class="section-head"><h2>تنظیمات کمد بدنه‌دار</h2><p>تنظیمات مشترک یونیت‌های بدنه‌دار</p></div>
+<div class="grid">
+<div class="field"><label>ارتفاع پاخور (سانتی‌متر)</label><input id="bodyKick" type="number" step=".1" value="10"></div>
+<div class="field"><label>عرض ثابتی کنار بدنه کشو (سانتی‌متر)</label><input id="bodyFixed" type="number" step=".1" placeholder="خودکار: ۳ یا ۵"></div>
+</div>
+<div class="help">اگر عرض ثابتی را دستی وارد کنی، در محاسبات وابسته به مجموعه کشو اعمال می‌شود؛ سقف کشو از این مقدار مستقل است.</div>
+</section>
+
+<section class="section hidden" id="frameSettings">
+<div class="section-head"><h2>تنظیمات کمد چهارچوبی</h2><p>تنظیمات کلاف‌ها و جداکننده‌ها</p></div>
+<div class="grid">
+<div class="field"><label>عرض پیش‌فرض کلاف (سانتی‌متر)</label><input id="frameWidth" type="number" step=".1" value="9"></div>
+<div class="field"><label>ارتفاع پاخور (سانتی‌متر)</label><input id="frameKick" type="number" step=".1" value="10"></div>
+<div class="field"><label>عرض ثابتی کنار بدنه کشو (سانتی‌متر)</label><input id="frameFixed" type="number" step=".1" placeholder="خودکار: ۳ یا ۵"></div>
+</div>
+<div class="help">برای هر کلاف، موقعیت چپ / وسط / راست جداگانه مشخص می‌شود. در کلاف‌های مجاور، جداکننده‌ها طبق قواعد اجرایی تعریف‌شده محاسبه خواهند شد.</div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2 id="itemsTitle">یونیت‌های کمد</h2><p id="itemsSubtitle">هر یونیت را با ابعاد و جزئیات خودش ثبت کن</p></div>
+<div id="items" class="unit-list"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px">
+<button type="button" class="btn btn-green" id="addItem">＋ افزودن یونیت بدنه‌دار</button>
+<button type="button" class="btn btn-plain" id="clearItems">پاک‌کردن یونیت‌ها / کلاف‌ها</button>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2>خلاصه تنظیمات ثبت‌شده</h2><p>مرور اطلاعات پیش از تولید لیست برش</p></div>
+<div class="summary-strip"><div class="summary-box"><b id="summaryMode">کمد بدنه‌دار</b><span>نوع ساختار</span></div><div class="summary-box"><b id="summaryDoor">حالت ۱</b><span>حالت درب و کشو</span></div><div class="summary-box"><b id="summaryCount">۰</b><span>تعداد یونیت / کلاف</span></div></div>
+</section>
+
+<section class="section">
+<div class="section-head"><h2>خروجی ریز قطعات</h2><p>جدول نهایی پس از تکمیل قواعد محاسباتی</p></div>
+<div class="empty-state" id="outputState">ساختار ورودی‌ها آماده ثبت است. موتور محاسبات و جدول نهایی MDF شانزده‌میل و سه‌میل در مرحله بعد به این فرم متصل می‌شود؛ تا قبل از تکمیل قواعد، ابعاد حدسی تولید نمی‌شود.</div>
+<div class="table-wrap hidden" id="outputTable"></div>
+</section>
+<div class="foot">زیباسازان — جزئیات، همون‌جایی که تفاوت شروع میشه</div>
+</div>
+<nav class="bottom"><div class="bottom-inner"><button type="button" class="active" data-mode="body">کمد بدنه‌دار<small>ساختار با بدنه MDF</small></button><button type="button" data-mode="frame">کمد چهارچوبی<small>ساختار کلاف‌بندی</small></button></div></nav>
+
 <script>
-const $=id=>document.getElementById(id);let closetMode='body',doorMode=1;
-function readFrontMaterials(){return [...$('frontMaterialRows').querySelectorAll('input')].map(x=>x.value.trim()).filter(Boolean)}
-function renderFrontMaterials(rows=[]){const list=rows.length?rows:[''];$('frontMaterialRows').innerHTML=list.map((v,i)=>'<div class="material-row"><input value="'+String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')+'" placeholder="مثلاً هایگلاس AGT کد 3028">'+(i?'<button type="button" data-remove-material="'+i+'">×</button>':'')+'</div>').join('')}
-$('addFrontMaterial').addEventListener('click',()=>{const rows=readFrontMaterials();rows.push('');renderFrontMaterials(rows);saveDraft()});$('frontMaterialRows').addEventListener('click',e=>{const b=e.target.closest('[data-remove-material]');if(!b)return;const rows=readFrontMaterials();rows.splice(Number(b.dataset.removeMaterial),1);renderFrontMaterials(rows);saveDraft()});
-const doorText={1:'حالت ۱: درب تمام‌قد و کشوها پشت درب قرار می‌گیرند.',2:'حالت ۲: درب قدی و درب انباری جدا هستند؛ کشوها پشت درب قرار می‌گیرند.',3:'حالت ۳: کشوها بیرون از درب قرار می‌گیرند و درب کمد و انباری جداست.',4:'حالت ۴: کشوها بیرون هستند و درب بالایی برای کمد قدی در نظر گرفته می‌شود.'};
-function saveDraft(){const d={projectName:$('projectName').value,projectDate:$('projectDate').value,projectCustomer:$('projectCustomer').value,projectPhone:$('projectPhone').value,projectAddress:$('projectAddress').value,projectInstaller:$('projectInstaller').value,projectDescription:$('projectDescription').value,projectType:$('projectType').value,bodyMdfType:$('bodyMdfType').value,frontMaterials:readFrontMaterials(),width:$('width').value,height:$('height').value,depth:$('depth').value,closetMode,doorMode};try{localStorage.setItem('zibasazan_wardrobe_draft_v1',JSON.stringify(d))}catch(e){}}
-function setMode(m){closetMode=m;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x.dataset.mode===m));$('modeTitle').textContent=m==='body'?'کمد بدنه‌دار':'کمد چهارچوبی';$('modeDescription').textContent=m==='body'?'دارای سقف، کف، بغل‌ها و پشت MDF سه‌میل':'دارای کلاف‌های مستقل و طبقه‌بندی داخل فضای کمد';saveDraft()}
-document.querySelectorAll('[data-mode]').forEach(x=>x.addEventListener('click',()=>setMode(x.dataset.mode)));
-document.querySelectorAll('[data-door]').forEach(x=>x.addEventListener('click',()=>{doorMode=Number(x.dataset.door);document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===doorMode));$('doorHint').textContent=doorText[doorMode];saveDraft()}));
-function restoreDraft(){try{const d=JSON.parse(localStorage.getItem('zibasazan_wardrobe_draft_v1')||'null');if(!d)return;['projectName','projectDate','projectCustomer','projectPhone','projectAddress','projectInstaller','projectDescription','projectType','bodyMdfType','width','height','depth'].forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});renderFrontMaterials(Array.isArray(d.frontMaterials)?d.frontMaterials:[]);setMode(d.closetMode==='frame'?'frame':'body');doorMode=[1,2,3,4].includes(Number(d.doorMode))?Number(d.doorMode):1;document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===doorMode));$('doorHint').textContent=doorText[doorMode]}catch(e){}}
-document.addEventListener('input',e=>{if(e.target.closest('.app'))saveDraft()});document.addEventListener('change',e=>{if(e.target.closest('.app'))saveDraft()});restoreDraft();
-</script></body></html>
+const $=id=>document.getElementById(id);
+const KEY='zibasazan_wardrobe_draft_v2',OLD_KEY='zibasazan_wardrobe_draft_v1';
+let state={mode:'body',door:1,items:[],materials:['']};
+const doorNames={1:'درب تمام‌قد، کشو پشت درب',2:'درب قدی و انباری جدا، کشو پشت درب',3:'کشو بیرون، درب کمد و انباری جدا',4:'کشو بیرون، درب بالایی کمد قدی'};
+const num=v=>v===''?'':Number(v);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function materialRows(){return [...$('frontMaterials').querySelectorAll('input')].map(x=>x.value)}
+function renderMaterials(){const rows=state.materials.length?state.materials:[''];$('frontMaterials').innerHTML=rows.map((v,i)=>'<div class="material-row"><input data-material="'+i+'" value="'+esc(v)+'" placeholder="مثلاً هایگلاس AGT کد 3028">'+(i?'<button type="button" data-remove-material="'+i+'">حذف</button>':'')+'</div>').join('')}
+function newItem(){return {id:Date.now()+Math.random(),width:'',height:'',depth:'',position:'middle',shelves:0,drawers:0,hasStorage:false,stripSides:false,manualFixed:'',frameTopHeight:50,notes:''}}
+function renderItems(){
+ const isFrame=state.mode==='frame';
+ $('itemsTitle').textContent=isFrame?'کلاف‌های کمد چهارچوبی':'یونیت‌های کمد بدنه‌دار';
+ $('itemsSubtitle').textContent=isFrame?'هر کلاف یک واحد مستقل است؛ موقعیت آن را هم تعیین کن':'هر یونیت بدنه‌دار را جداگانه با عرض، ارتفاع و عمق ثبت کن';
+ $('addItem').textContent=isFrame?'＋ افزودن کلاف':'＋ افزودن یونیت بدنه‌دار';
+ if(!state.items.length){$('items').innerHTML='<div class="empty-state">هنوز موردی ثبت نشده است.<br>برای شروع، دکمه افزودن را بزن.</div>';updateSummary();return}
+ $('items').innerHTML=state.items.map((it,i)=>'<article class="unit" data-item="'+i+'"><div class="unit-top"><div class="unit-title">'+(isFrame?'کلاف '+(i+1):'یونیت '+(i+1))+'</div><div class="unit-tools"><button class="btn-plain" type="button" data-duplicate="'+i+'">تکثیر</button><button class="btn-red" type="button" data-remove="'+i+'">حذف</button></div></div><div class="unit-body"><div class="grid"><div class="field"><label>عرض '+(isFrame?'کلاف':'یونیت')+' (سانتی‌متر)</label><input type="number" step=".1" data-key="width" value="'+esc(it.width)+'" placeholder="مثلاً ۱۰۰"></div><div class="field"><label>ارتفاع پشت‌تاپشت (سانتی‌متر)</label><input type="number" step=".1" data-key="height" value="'+esc(it.height)+'" placeholder="مثلاً ۲۰۰"></div><div class="field"><label>عمق کمد (سانتی‌متر)</label><input type="number" step=".1" data-key="depth" value="'+esc(it.depth)+'" placeholder="مثلاً ۶۰"></div>'+(isFrame?'<div class="field"><label>موقعیت کلاف</label><select data-key="position"><option value="left" '+(it.position==='left'?'selected':'')+'>کناری چپ</option><option value="middle" '+(it.position==='middle'?'selected':'')+'>وسط</option><option value="right" '+(it.position==='right'?'selected':'')+'>کناری راست</option></select></div><div class="field"><label>ارتفاع کلاف انباری بالا (سانتی‌متر)</label><input type="number" step=".1" data-key="frameTopHeight" value="'+esc(it.frameTopHeight)+'" placeholder="مثلاً ۵۰"></div>':'')+'</div><div class="subsection"><h3>طبقه‌بندی و کشو</h3><div class="grid"><div class="field"><label>تعداد طبقات عادی</label><input type="number" min="0" step="1" data-key="shelves" value="'+esc(it.shelves)+'"></div><div class="field"><label>تعداد کشو</label><input type="number" min="0" step="1" data-key="drawers" value="'+esc(it.drawers)+'"></div></div></div><div class="subsection"><h3>حالت‌های اجرایی</h3><div class="inline-checks">'+(isFrame?'':'<label class="check"><input type="checkbox" data-key="hasStorage" '+(it.hasStorage?'checked':'')+'> دارای کف انباری</label><label class="check"><input type="checkbox" data-key="stripSides" '+(it.stripSides?'checked':'')+'> استفاده از بغل نواری ۹ سانتی</label>')+'<label class="check"><input type="checkbox" data-key="manualFixedEnabled" '+(it.manualFixed!==''?'checked':'')+'> تعیین دستی عرض ثابتی این یونیت</label></div><div class="grid" style="margin-top:10px"><div class="field"><label>عرض ثابتی دستی (سانتی‌متر)</label><input type="number" step=".1" data-key="manualFixed" value="'+esc(it.manualFixed)+'" placeholder="خالی = محاسبه خودکار"></div><div class="field"><label>توضیحات اختصاصی</label><input data-key="notes" value="'+esc(it.notes)+'" placeholder="یادداشت این یونیت / کلاف"></div></div></div></div></article>').join('');
+ updateSummary();
+}
+function updateSummary(){$('summaryMode').textContent=state.mode==='body'?'کمد بدنه‌دار':'کمد چهارچوبی';$('summaryDoor').textContent='حالت '+state.door;$('summaryCount').textContent=String(state.items.length).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
+function setMode(mode){state.mode=mode;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('bodySettings').classList.toggle('hidden',mode!=='body');$('frameSettings').classList.toggle('hidden',mode!=='frame');renderItems();save()}
+function setDoor(n){state.door=n;document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===n));$('doorHelp').textContent='حالت '+n+': '+doorNames[n]+'. قواعد قطعات متناسب با همین حالت اعمال خواهد شد.';updateSummary();save()}
+function projectData(){return {projectName:$('projectName').value,projectDate:$('projectDate').value,projectCustomer:$('projectCustomer').value,projectPhone:$('projectPhone').value,projectAddress:$('projectAddress').value,projectType:$('projectType').value,projectInstaller:$('projectInstaller').value,bodyMdfType:$('bodyMdfType').value,projectDescription:$('projectDescription').value,materials:materialRows()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({state,project:projectData(),bodyKick:$('bodyKick').value,bodyFixed:$('bodyFixed').value,frameWidth:$('frameWidth').value,frameKick:$('frameKick').value,frameFixed:$('frameFixed').value}))}catch(e){}}
+function restore(){
+ let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d){const old=JSON.parse(localStorage.getItem(OLD_KEY)||'null');if(old)d={project:old,state:{mode:old.closetMode||'body',door:old.doorMode||1,items:[],materials:old.frontMaterials||['']}}}}catch(e){}
+ if(!d)return;
+ const p=d.project||{};Object.keys(p).forEach(k=>{const ids={materials:null};if(k==='materials'){state.materials=Array.isArray(p[k])?p[k]:[''];return}if($(k))$(k).value=p[k]??''});
+ const s=d.state||{};state.mode=s.mode==='frame'?'frame':'body';state.door=[1,2,3,4].includes(Number(s.door))?Number(s.door):1;state.items=Array.isArray(s.items)?s.items:[];state.materials=Array.isArray(s.materials)?s.materials:[''];
+ ['bodyKick','bodyFixed','frameWidth','frameKick','frameFixed'].forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});
+ renderMaterials();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));$('bodySettings').classList.toggle('hidden',state.mode!=='body');$('frameSettings').classList.toggle('hidden',state.mode!=='frame');setDoor(state.door);renderItems();
+}
+$('addMaterial').addEventListener('click',()=>{state.materials=materialRows();state.materials.push('');renderMaterials();save()});
+$('frontMaterials').addEventListener('input',()=>{state.materials=materialRows();save()});
+$('frontMaterials').addEventListener('click',e=>{const b=e.target.closest('[data-remove-material]');if(!b)return;state.materials=materialRows();state.materials.splice(Number(b.dataset.removeMaterial),1);renderMaterials();save()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+document.querySelectorAll('[data-door]').forEach(b=>b.addEventListener('click',()=>setDoor(Number(b.dataset.door))));
+$('addItem').addEventListener('click',()=>{state.items.push(newItem());renderItems();save()});
+$('clearItems').addEventListener('click',()=>{if(confirm('همه یونیت‌ها / کلاف‌های این پروژه پاک شوند؟')){state.items=[];renderItems();save()}});
+$('items').addEventListener('input',e=>{const card=e.target.closest('[data-item]');if(!card)return;const it=state.items[Number(card.dataset.item)],key=e.target.dataset.key;if(!it||!key)return;it[key]=e.target.type==='checkbox'?e.target.checked:e.target.value;save()});
+$('items').addEventListener('change',e=>{const card=e.target.closest('[data-item]');if(!card)return;const it=state.items[Number(card.dataset.item)],key=e.target.dataset.key;if(!it||!key)return;it[key]=e.target.type==='checkbox'?e.target.checked:e.target.value;save()});
+$('items').addEventListener('click',e=>{const del=e.target.closest('[data-remove]'),dup=e.target.closest('[data-duplicate]');if(del){state.items.splice(Number(del.dataset.remove),1);renderItems();save()}if(dup){const copy=JSON.parse(JSON.stringify(state.items[Number(dup.dataset.duplicate)]));copy.id=Date.now()+Math.random();state.items.splice(Number(dup.dataset.duplicate)+1,0,copy);renderItems();save()}});
+document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items'))return;save()});
+document.querySelector('.app').addEventListener('change',save);
+renderMaterials();restore();renderItems();
+</script>
+</body></html>
