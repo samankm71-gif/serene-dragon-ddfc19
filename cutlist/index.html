@@ -53,9 +53,9 @@
 /* Toolbar grouped menus: keep every control inside the fixed toolbar */
 .fixed-tools{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 .toolbar-dropdown{position:relative;display:block;min-width:0}
-.toolbar-dropdown>summary{list-style:none;display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;gap:3px;min-height:52px;padding:5px 3px;cursor:pointer;text-align:center;white-space:normal!important}
+.toolbar-dropdown>summary{position:relative;list-style:none;display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;gap:3px;min-height:52px;padding:5px 3px;cursor:pointer;text-align:center;white-space:normal!important}
 .toolbar-dropdown>summary::-webkit-details-marker{display:none}
-.toolbar-dropdown>summary:after{content:"⌄";font-size:10px;line-height:1;color:#c9ead4}
+.toolbar-dropdown>summary:after{content:"⌄";position:absolute;left:5px;bottom:3px;font-size:10px;line-height:1;color:#c9ead4}
 .toolbar-dropdown-options{position:absolute;top:calc(100% + 6px);right:0;z-index:150;display:grid;grid-template-columns:1fr;gap:6px;min-width:145px;padding:8px;border:1px solid #34764d;border-radius:10px;background:#123522;box-shadow:0 8px 24px #071b10aa}
 .toolbar-dropdown-options .tool-action{min-height:40px;width:100%;font-size:11px;white-space:normal}
 .toolbar-drive-menu #toolbarDriveActions{display:block!important;position:absolute;top:calc(100% + 6px);right:0;z-index:150;width:min(330px,88vw);padding:8px;border:1px solid #34764d;border-radius:10px;background:#123522;box-shadow:0 8px 24px #071b10aa}
