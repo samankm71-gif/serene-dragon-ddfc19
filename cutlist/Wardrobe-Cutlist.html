@@ -296,5 +296,6 @@ document.querySelector('.app').addEventListener('change',()=>{wardrobeRecordHist
 const originalWardrobeSave=save;
 save=function(){originalWardrobeSave();wardrobeRecordHistory();wardrobeScheduleSave()};
 window.addEventListener('beforeunload',()=>{clearTimeout(wardrobeSaveTimer);wardrobeSaveNow()});
+wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
 
-</script></body></html>
+</script><script src="Wardrobe-Drive-Sync.js?v=20261204-1"></script></body></html>
