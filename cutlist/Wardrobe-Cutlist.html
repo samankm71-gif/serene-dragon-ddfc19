@@ -114,7 +114,7 @@ function calculateWardrobe(){
    const topH=Number(x.topHeight)||50,lowerH=H-topH;
    add(unit+' / F1','کف کلاف پایین',width,9,1);
    add(unit+' / F1','سقف کلاف پایین',width,11,1);
-   add(unit+' / F1','بغل کلاف پایین',lowerH-3.2+(position==='middle'?2:0),9,2);
+   add(unit+' / F1','بغل کلاف پایین',lowerH-3.2,position==='middle'?11:9,2);
    add(unit+' / F2','کف کلاف انباری',width+(position==='middle'?0:2),9,1);
    add(unit+' / F2','سقف کلاف انباری',width,7,1);
    add(unit+' / F2','بغل کلاف انباری',topH-3.2,7,2);
@@ -131,7 +131,8 @@ function calculateWardrobe(){
      add(unit,'جلو و عقب کشو',frontLen,17,drawers*2,'جلو و عقب در یک ردیف مشترک');
      add(unit,'بغل جعبه کشو',drawerDepth,17,drawers*2);
      add(unit,'کف سه‌میل کشو',frontLen+1.5,drawerDepth-1.7,drawers,'MDF سه‌میل');
-     add(unit,'قید اتصال بغل بدنه کشو',width-16.4,6,4,'دو قید جلو نوار‌دار و دو قید عقب بدون نوار');
+     add(unit,'قید جلو بدنه کشو ـ نوار‌دار',width-16.4,6,2);
+     add(unit,'قید عقب بدنه کشو ـ بدون نوار',width-16.4,6,2);
      add(unit,'سقف کشو',opening,state.door>=3?drawerDepth:53,1);
     }
    }
