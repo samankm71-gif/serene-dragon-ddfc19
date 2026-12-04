@@ -290,7 +290,7 @@ $('clearWardrobe').addEventListener('click',()=>{
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode==='body'));
  $('bodyOptions').classList.remove('hidden');$('frameOptions').classList.add('hidden');
  document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===1));
- renderMaterials();renderItems();updateSummary();renderWardrobeOutput();wardrobeScheduleSave();
+ renderMaterials();renderItems();updateSummary();renderWardrobeOutput();wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();wardrobeScheduleSave();
 });
 document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items')||e.target.closest('#frontMaterials'))return;wardrobeRecordHistory();wardrobeScheduleSave()});
 document.querySelector('.app').addEventListener('change',()=>{wardrobeRecordHistory();wardrobeScheduleSave()});
