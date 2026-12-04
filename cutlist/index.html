@@ -439,7 +439,7 @@ function recalcFromBase(u,part,field,delta){
    u.w=+(Number(u.w||0)+delta).toFixed(1);
   }
   if(field==='width'){
-   if(type==='زمینی'){if(u.customName!=='بایفولدی (کنج)')adjust(p=>/^بغل$/.test(p.name),'width');adjust(p=>/^طبقه$/.test(p.name),'width');if(u.customName==='بایفولدی (کنج)')adjust(p=>p.name==='3MM عرض کف','width');adjust(p=>/بغل کشو/.test(p.name),'length');}
+   if(type==='زمینی'){if(u.customName!=='بایفولدی (کنج)')adjust(p=>/^بغل$/.test(p.name),'width');adjust(p=>/^طبقه$/.test(p.name),'width');if(u.customName==='بایفولدی (کنج)')adjust(p=>p.name==='3MM عرض کف','length');adjust(p=>/بغل کشو/.test(p.name),'length');}
    if(type==='هوایی')adjust(p=>/^بغل$|^سقف$|سقف میانی|^طبقه$/.test(p.name),'width');
    if(type==='ایستاده')adjust(p=>/^بغل$|^سقف$|سقف میانی|^طبقه$/.test(p.name),'width');
    u.d=+(Number(u.d||0)+delta).toFixed(1);
