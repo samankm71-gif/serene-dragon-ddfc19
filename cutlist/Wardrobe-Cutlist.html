@@ -260,6 +260,7 @@ function wardrobeSaveNow(){
  catch(e){const el=$('wardrobeSaveStatus');if(el)el.textContent='ذخیره خودکار انجام نشد'}
 }
 function wardrobeScheduleSave(){const el=$('wardrobeSaveStatus');if(el)el.textContent='در حال ذخیره…';clearTimeout(wardrobeSaveTimer);wardrobeSaveTimer=setTimeout(wardrobeSaveNow,450)}
+window.saveWardrobeDraft=()=>{clearTimeout(wardrobeSaveTimer);wardrobeSaveNow()};
 function wardrobeRecordHistory(){
  const current=wardrobeProjectSnapshot();
  if(!wardrobeHistoryBase){wardrobeHistoryBase=current;return}
