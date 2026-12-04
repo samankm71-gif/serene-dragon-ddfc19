@@ -432,7 +432,7 @@ function recalcFromBase(u,part,field,delta){
  const adjust=(test,key,amount=delta)=>{u.parts.forEach(p=>{if(test(p))p[key]=+(Number(p[key]||0)+amount).toFixed(1)})};
  if(n==='کف'||(n==='کف و سقف'&&type==='هوایی'&&u.customName==='بالا یخچالی')){
   if(field==='length'){
-   if(type==='زمینی'&&u.customName==='بایفولدی (کنج)')adjust(p=>p.name==='3MM طول کف','length');
+   if(type==='زمینی'&&u.customName==='بایفولدی (کنج)'){adjust(p=>/قید|طبقه/.test(p.name),'length');adjust(p=>p.name==='3MM طول کف','length');}
    else if(type==='زمینی')adjust(p=>/وادار سقف|قید|طبقه|3MM|جلو و عقب کشو/.test(p.name),'length');
    if(type==='هوایی')adjust(p=>/سقف$|سقف میانی|طبقه|قید مهار به دیوار|3MM/.test(p.name),'length');
    if(type==='ایستاده'){adjust(p=>/سقف$|سقف میانی|طبقه/.test(p.name),'length');adjust(p=>isThreeMMPart(p),'width');}
