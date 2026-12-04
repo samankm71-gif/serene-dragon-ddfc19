@@ -377,6 +377,7 @@ function bandAll(){return {top:'نوار',right:'نوار',bottom:'نوار',lef
 function freshPart(unit,overrides={}){return {id:Date.now()+Math.random(),unit,length:'',width:'',qty:'1',color:'',desc:'',note:'',edges:{},origin:'manual',manualFields:{},reviewFields:{},...overrides}}
 function unitSourceKey(u,i){return String(u.id??u.unitNo??u.name??('row'+i))}
 function unitSignature(u){return JSON.stringify({type:u?.type,w:u?.w,h:u?.h,d:u?.d,door:u?.door,drawerCount:u?.drawerCount,drawerWidth:u?.drawerWidth,drawerSpecs:u?.drawerSpecs||[],parts:(u?.parts||[]).map(p=>({name:p.name,qty:p.qty,length:p.length,width:p.width}))})}
+function isGlassDoorUnit(u){return /فریم\\s*لس|دکو\\s*فیکس/i.test(String(u?.customName||'')+' '+String(u?.name||''))}
 function calcDoorParts(u,index=0){
  const w=Number(u.w)||0,rawH=Number(u.h)||0,unitType=String(u.type||''),incomingDoor=String(u.door||'').replace(/^درب\s*/,''),door=({'کشویی':'بصورت کشو','بازشو تک لنگه':'کتابی یک لنگه','یک لنگه بازشو':'کتابی یک لنگه','تک لنگه بازشو':'کتابی یک لنگه','درب قدی تک لنگه':'کتابی یک لنگه','قدی تک لنگه':'کتابی یک لنگه','قدی دو لنگه':'کتابی دو لنگه','بازشو دو لنگه':'کتابی دو لنگه','دو لنگه بازشو':'کتابی دو لنگه','درب قدی دو لنگه':'کتابی دو لنگه','ترکیب جکی و بازشو':'ترکیبی جکی و بازشو کتابی'})[incomingDoor]||incomingDoor;let out=[],sourceUnitId=unitSourceKey(u,index);
  const h=door==='بصورت کشو'?rawH:(unitType==='زمینی'?Math.max(0,rawH-4):rawH);
@@ -458,7 +459,7 @@ function importFromBody(){
   const incoming=Array.isArray(p.units)?p.units:[],oldUnits=sourceUnits||[];
   const oldById=new Map(oldUnits.map((u,i)=>[unitSourceKey(u,i),u]));
   const newById=new Map(incoming.map((u,i)=>[unitSourceKey(u,i),u]));
-  const generated=incoming.flatMap((u,i)=>{const unitName=u.name||('U'+(u.unitNo||i+1)),sourceUnitId=unitSourceKey(u,i),doorParts=calcDoorParts({...u,name:unitName},i),marked=(u.parts||[]).filter(part=>/نما|رنگی/.test(String(part?.name||''))).map((part,j)=>freshPart(unitName,{unit:unitName,sourceUnitId,length:part.length,width:part.width,qty:String(part.qty??1),color:part.color||part.colorCode||'',desc:String(u.type||''),note:'قطعه بدنه: '+String(part.name||''),edges:{...(part.edges||{})},origin:'body',sourceKey:sourceUnitId+'|tagged-part|'+j,bodyPartName:String(part.name||''),bodyPartDescription:String(part.description||'')}));return [...doorParts,...marked]});
+  const generated=incoming.flatMap((u,i)=>{const unitName=u.name||('U'+(u.unitNo||i+1)),sourceUnitId=unitSourceKey(u,i),doorParts=isGlassDoorUnit({...u,name:unitName})?[]:calcDoorParts({...u,name:unitName},i),marked=(u.parts||[]).filter(part=>/نما|رنگی/.test(String(part?.name||''))).map((part,j)=>freshPart(unitName,{unit:unitName,sourceUnitId,length:part.length,width:part.width,qty:String(part.qty??1),color:part.color||part.colorCode||'',desc:String(u.type||''),note:'قطعه بدنه: '+String(part.name||''),edges:{...(part.edges||{})},origin:'body',sourceKey:sourceUnitId+'|tagged-part|'+j,bodyPartName:String(part.name||''),bodyPartDescription:String(part.description||'')}));return [...doorParts,...marked]});
   const genMap=new Map(generated.map(x=>[x.sourceKey,x]));
   const initial=!oldUnits.length&&!doors.length,kept=[],seen=new Set();
   doors.forEach(old=>{
@@ -477,6 +478,7 @@ function importFromBody(){
     if(unitDeleted){next.reviewFields={...(next.reviewFields||{}),unit:true,length:true,width:true}}
     kept.push(next);seen.add(old.sourceKey);
    }else if(old.origin==='body'){
+    if(newU&&isGlassDoorUnit(newU))return;
     const retained={...old,edges:{...(old.edges||{})},manualFields:{...(old.manualFields||{})},reviewFields:{...(old.reviewFields||{})}};
     if(newU)retained.note=String(newU.door||'').replace(/^درب\s*/,'');
     retained.reviewFields={...(retained.reviewFields||{}),unit:true,length:true,width:true};
