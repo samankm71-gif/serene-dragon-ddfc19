@@ -32,6 +32,7 @@
 <body><div class="app">
 <header class="top"><div><div class="brand"><span>ز</span> زیباسازان</div><div class="sub">سامانه تخصصی برآورد و برش قطعات</div></div><button class="back" onclick="location.href='index.html'">بازگشت به یونیت‌ها</button></header>
 <section class="intro"><div class="eyebrow">ماژول مستقل کمد</div><h1>محاسبه و ریز قطعات کمد</h1><p>ابعاد کلی کمد را وارد کن؛ سپس تعداد یونیت‌ها یا فریم‌ها و جزئیات هرکدام را مشخص کن.</p></section>
+<section class="section" id="wardrobeProjectTools"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b style="font-size:12px">مدیریت پروژه کمد</b><div id="wardrobeSaveStatus" class="small" style="margin-top:5px">ذخیره خودکار فعال است</div></div><button type="button" class="btn red" id="clearWardrobe">پاکسازی صفحه</button></div></section>
 
 <section class="section"><div class="section-head"><h2>مشخصات پروژه و متریال</h2><p>اطلاعات سفارش</p></div><div class="grid">
 <div class="field"><label>نام پروژه</label><input id="projectName" placeholder="نام پروژه"></div><div class="field"><label>تاریخ</label><input id="projectDate" placeholder="تاریخ پروژه"></div>
@@ -55,11 +56,11 @@
 
 <section class="section"><div class="section-head"><h2>ابعاد کلی کمد</h2><p>همه اندازه‌ها به سانتی‌متر</p></div>
 <div class="dim-grid"><div class="field"><label>طول کلی کمد</label><input id="totalWidth" type="number" min="1" step=".1" placeholder="مثلاً ۳۰۰"></div><div class="field"><label>ارتفاع کلی کمد</label><input id="totalHeight" type="number" min="1" step=".1" placeholder="مثلاً ۲۵۰"></div><div class="field"><label>عمق کلی کمد</label><input id="totalDepth" type="number" min="1" step=".1" placeholder="مثلاً ۶۰"></div></div>
-<div class="count-row"><div class="field"><label id="countLabel">تعداد یونیت‌ها</label><input id="itemCount" type="number" min="1" step="1" value="3"></div><div class="field"><label>&nbsp;</label><button type="button" class="btn green" id="buildItems" style="width:100%;height:39px">ساخت یونیت‌ها</button></div></div>
+<div class="count-row"><div class="field"><label id="countLabel">تعداد یونیت‌ها</label><input id="itemCount" type="number" min="1" step="1" value="3"></div><div class="field"><label>&nbsp;</label><button type="button" class="btn green" id="buildItems" style="width:100%;height:39px">✓ بررسی شد؛ ساخت کمد</button></div></div>
 <div class="help">طول کمد به‌صورت مساوی بین تعداد انتخابی تقسیم می‌شود. عرض هر یونیت یا فریم بعد از ساخت، قابل اصلاح دستی است.</div>
 </section>
 
-<section class="section"><div class="section-head"><h2 id="itemsTitle">جزئیات هر یونیت</h2><p>تعداد کشو و طبقه را جداگانه تعیین کن</p></div>
+<section class="section"><div class="section-head"><h2 id="itemsTitle">جزئیات هر یونیت</h2><p>تعداد کشو و طبقه را جداگانه تعیین کن</p></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:9px"><button type="button" class="btn soft" id="wardrobeUndo" disabled>↶ واگرد</button><button type="button" class="btn soft" id="wardrobeRedo" disabled>↷ ازنو</button></div>
 <div id="items" class="unit-list"><div class="empty">ابتدا ابعاد کلی کمد و تعداد یونیت‌ها را وارد کن، سپس «تقسیم طول و ساخت یونیت‌ها» را بزن.</div></div>
 <div id="widthSummary" class="sumline hidden"><span>مجموع عرض تقسیم‌شده: <b id="widthSum">۰</b> سانتی‌متر</span><span>طول کلی: <b id="widthTarget">۰</b> سانتی‌متر</span><span id="widthStatus"></span></div>
 </section>
@@ -245,4 +246,55 @@ $('frontMaterials').addEventListener('click',e=>{const b=e.target.closest('[data
 document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items')||e.target.closest('#frontMaterials'))return;if(['totalWidth','totalHeight','totalDepth'].includes(e.target.id)&&state.items.length)updateSummary();save()});
 function restore(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;const p=d.project||{},dims=d.dimensions||{};Object.keys(p).forEach(k=>{if(k==='materials'){state.materials=p.materials||[''];return}if($(k))$(k).value=p[k]||''});Object.keys(dims).forEach(k=>{if($(k))$(k).value=dims[k]});state.mode=d.state?.mode==='frame'?'frame':'body';state.door=Number(d.state?.door)||1;state.itemsByMode=d.state?.itemsByMode&&typeof d.state.itemsByMode==='object'?d.state.itemsByMode:{body:Array.isArray(d.state?.items)?d.state.items:[],frame:[]};state.items=Array.isArray(state.itemsByMode[state.mode])?state.itemsByMode[state.mode]:[];document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));$('bodyOptions').classList.toggle('hidden',state.mode!=='body');$('frameOptions').classList.toggle('hidden',state.mode!=='frame');renderMaterials();document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===state.door));}catch(e){}}
 renderMaterials();restore();renderItems();updateSummary();
+
+/* مدیریت پروژه مستقل کمد: ذخیره خودکار و تاریخچه واگرد/ازنو */
+const WARDROBE_AUTO_KEY='zibasazan_wardrobe_autodraft_v1';
+let wardrobeSaveTimer=null,wardrobeHistoryTimer=null,wardrobeUndoStack=[],wardrobeRedoStack=[],wardrobeHistoryBase='';
+function wardrobeProjectSnapshot(){
+ state.itemsByMode=state.itemsByMode||{body:[],frame:[]};state.itemsByMode[state.mode]=state.items;
+ return JSON.stringify({state,project:{projectName:$('projectName').value,projectDate:$('projectDate').value,projectCustomer:$('projectCustomer').value,projectPhone:$('projectPhone').value,projectAddress:$('projectAddress').value,projectType:$('projectType').value,projectInstaller:$('projectInstaller').value,bodyMdfType:$('bodyMdfType').value,projectDescription:$('projectDescription').value,materials:materials()},dimensions:{totalWidth:$('totalWidth').value,totalHeight:$('totalHeight').value,totalDepth:$('totalDepth').value,itemCount:$('itemCount').value,bodyKick:$('bodyKick').value,frameWidth:$('frameWidth').value,frameKick:$('frameKick').value}});
+}
+function wardrobeHistoryButtons(){ $('wardrobeUndo').disabled=!wardrobeUndoStack.length;$('wardrobeRedo').disabled=!wardrobeRedoStack.length; }
+function wardrobeSaveNow(){
+ try{const data=wardrobeProjectSnapshot();localStorage.setItem(KEY,data);localStorage.setItem(WARDROBE_AUTO_KEY,data);const el=$('wardrobeSaveStatus');if(el)el.textContent='آخرین تغییر ذخیره شد · '+new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'}).format(new Date());}
+ catch(e){const el=$('wardrobeSaveStatus');if(el)el.textContent='ذخیره خودکار انجام نشد'}
+}
+function wardrobeScheduleSave(){const el=$('wardrobeSaveStatus');if(el)el.textContent='در حال ذخیره…';clearTimeout(wardrobeSaveTimer);wardrobeSaveTimer=setTimeout(wardrobeSaveNow,450)}
+function wardrobeRecordHistory(){
+ const current=wardrobeProjectSnapshot();
+ if(!wardrobeHistoryBase){wardrobeHistoryBase=current;return}
+ if(current!==wardrobeHistoryBase){wardrobeUndoStack.push(wardrobeHistoryBase);if(wardrobeUndoStack.length>30)wardrobeUndoStack.shift();wardrobeRedoStack=[];wardrobeHistoryBase=current;wardrobeHistoryButtons()}
+}
+function wardrobeRestoreSnapshot(raw){
+ try{const d=JSON.parse(raw),p=d.project||{},dims=d.dimensions||{};
+ Object.keys(p).forEach(k=>{if(k==='materials'){state.materials=p.materials||[''];return}if($(k))$(k).value=p[k]??''});
+ Object.keys(dims).forEach(k=>{if($(k))$(k).value=dims[k]??''});
+ state.mode=d.state?.mode==='frame'?'frame':'body';state.door=Number(d.state?.door)||1;
+ state.itemsByMode=d.state?.itemsByMode&&typeof d.state.itemsByMode==='object'?d.state.itemsByMode:{body:Array.isArray(d.state?.items)?d.state.items:[],frame:[]};
+ state.items=Array.isArray(state.itemsByMode[state.mode])?state.itemsByMode[state.mode]:[];
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
+ $('bodyOptions').classList.toggle('hidden',state.mode!=='body');$('frameOptions').classList.toggle('hidden',state.mode!=='frame');
+ document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===state.door));
+ renderMaterials();renderItems();updateSummary();renderWardrobeOutput();localStorage.setItem(KEY,raw);localStorage.setItem(WARDROBE_AUTO_KEY,raw);
+ wardrobeHistoryBase=raw;wardrobeHistoryButtons();
+ }catch(e){alert('بازیابی این مرحله انجام نشد.')}
+}
+$('wardrobeUndo').addEventListener('click',()=>{if(!wardrobeUndoStack.length)return;wardrobeRedoStack.push(wardrobeProjectSnapshot());wardrobeRestoreSnapshot(wardrobeUndoStack.pop())});
+$('wardrobeRedo').addEventListener('click',()=>{if(!wardrobeRedoStack.length)return;wardrobeUndoStack.push(wardrobeProjectSnapshot());wardrobeRestoreSnapshot(wardrobeRedoStack.pop())});
+$('clearWardrobe').addEventListener('click',()=>{
+ if(!confirm('تمام اطلاعات پروژه، یونیت‌ها/فریم‌ها و قطعات این بخش پاک شوند؟ این عملیات از طریق واگرد قابل برگشت است.'))return;
+ state={mode:'body',door:1,items:[],itemsByMode:{body:[],frame:[]},materials:['']};
+ ['projectName','projectDate','projectCustomer','projectPhone','projectAddress','projectType','projectInstaller','bodyMdfType','projectDescription','totalWidth','totalHeight','totalDepth'].forEach(id=>$(id).value='');
+ $('itemCount').value='3';$('bodyKick').value='10';$('frameWidth').value='9';$('frameKick').value='10';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode==='body'));
+ $('bodyOptions').classList.remove('hidden');$('frameOptions').classList.add('hidden');
+ document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===1));
+ renderMaterials();renderItems();updateSummary();renderWardrobeOutput();wardrobeScheduleSave();
+});
+document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items')||e.target.closest('#frontMaterials'))return;wardrobeRecordHistory();wardrobeScheduleSave()});
+document.querySelector('.app').addEventListener('change',()=>{wardrobeRecordHistory();wardrobeScheduleSave()});
+const originalWardrobeSave=save;
+save=function(){originalWardrobeSave();wardrobeRecordHistory();wardrobeScheduleSave()};
+window.addEventListener('beforeunload',()=>{clearTimeout(wardrobeSaveTimer);wardrobeSaveNow()});
+
 </script></body></html>
