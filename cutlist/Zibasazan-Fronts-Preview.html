@@ -458,7 +458,7 @@ function importFromBody(){
   const incoming=Array.isArray(p.units)?p.units:[],oldUnits=sourceUnits||[];
   const oldById=new Map(oldUnits.map((u,i)=>[unitSourceKey(u,i),u]));
   const newById=new Map(incoming.map((u,i)=>[unitSourceKey(u,i),u]));
-  const generated=incoming.flatMap((u,i)=>calcDoorParts({...u,name:u.name||('U'+(u.unitNo||i+1))},i));
+  const generated=incoming.flatMap((u,i)=>{const unitName=u.name||('U'+(u.unitNo||i+1)),sourceUnitId=unitSourceKey(u,i),doorParts=calcDoorParts({...u,name:unitName},i),marked=(u.parts||[]).filter(part=>/نما|رنگی/.test(String(part?.name||''))).map((part,j)=>freshPart(unitName,{unit:unitName,sourceUnitId,length:part.length,width:part.width,qty:String(part.qty??1),color:part.color||part.colorCode||'',desc:String(u.type||''),note:'قطعه بدنه: '+String(part.name||''),edges:{...(part.edges||{})},origin:'body',sourceKey:sourceUnitId+'|tagged-part|'+j,bodyPartName:String(part.name||''),bodyPartDescription:String(part.description||'')}));return [...doorParts,...marked]});
   const genMap=new Map(generated.map(x=>[x.sourceKey,x]));
   const initial=!oldUnits.length&&!doors.length,kept=[],seen=new Set();
   doors.forEach(old=>{
