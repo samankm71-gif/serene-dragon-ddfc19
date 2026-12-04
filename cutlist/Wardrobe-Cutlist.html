@@ -227,12 +227,16 @@ function calculateWardrobe(){
  rows.forEach(r=>{const k=[r.unit,r.name,r.l,r.w,r.note].join('|');if(!grouped[k])grouped[k]={...r};else grouped[k].q+=r.q});
  const data=Object.values(grouped);
  state.items.forEach((item,i)=>{const unit=(isFrame?'فریم ':'یونیت ')+(i+1);item.parts=data.filter(r=>r.unit===unit||r.unit.startsWith(unit+' /')).map(r=>{
-   const name=r.name,isThreeMM=name==='3MM',isDrawer=/کشو/.test(name)&&!isThreeMM;
+   const name=r.name,isThreeMM=name==='3MM';
+   const isDrawerFaceOrSide=name==='جلو و عقب کشو'||name==='بغل کشو';
+   const isDrawerBodySide=name==='بغل بدنه کشو';
+   const isFixedSide=name==='ثابتی کنار بدنه کشو';
    const isBase=/^(کف|سقف|بغل)/.test(name)||/^(کف|سقف|بغل)/.test(name.replace(/^(F1|F2)\s*/,''));
    const edges={};
    if(!isThreeMM){
-    if(isDrawer){edges.top='نوار';edges.bottom='شیار'}
-    else if(isBase)edges.top='نوار';
+    if(isDrawerFaceOrSide){edges.top='نوار';edges.bottom='شیار'}
+    else if(isDrawerBodySide){edges.top='نوار'}
+    else if(!isFixedSide&&isBase){edges.top='نوار'}
    }
    return {name,length:Number(r.l),width:Number(r.w),qty:r.q,note:r.note||'',edges};
   })});
