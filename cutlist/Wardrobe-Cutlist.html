@@ -283,6 +283,7 @@ $('wardrobeUndo').addEventListener('click',()=>{if(!wardrobeUndoStack.length)ret
 $('wardrobeRedo').addEventListener('click',()=>{if(!wardrobeRedoStack.length)return;wardrobeUndoStack.push(wardrobeProjectSnapshot());wardrobeRestoreSnapshot(wardrobeRedoStack.pop())});
 $('clearWardrobe').addEventListener('click',()=>{
  if(!confirm('تمام اطلاعات پروژه، یونیت‌ها/فریم‌ها و قطعات این بخش پاک شوند؟ این عملیات از طریق واگرد قابل برگشت است.'))return;
+ if(wardrobeHistoryBase){wardrobeUndoStack.push(wardrobeHistoryBase);if(wardrobeUndoStack.length>30)wardrobeUndoStack.shift();wardrobeRedoStack=[];}
  state={mode:'body',door:1,items:[],itemsByMode:{body:[],frame:[]},materials:['']};
  ['projectName','projectDate','projectCustomer','projectPhone','projectAddress','projectType','projectInstaller','bodyMdfType','projectDescription','totalWidth','totalHeight','totalDepth'].forEach(id=>$(id).value='');
  $('itemCount').value='3';$('bodyKick').value='10';$('frameWidth').value='9';$('frameKick').value='10';
