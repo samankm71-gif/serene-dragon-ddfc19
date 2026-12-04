@@ -49,7 +49,7 @@
 @media print{.project-final-report{display:block;margin-top:5mm;padding:4mm;border:1.2px solid #718477;break-inside:auto;page-break-inside:auto}.project-final-report-title{font-size:13px;margin:0 0 3mm;padding:2mm 3mm;background:#edf3ee;border-right:3px solid #39815a;color:#244b34}.project-final-report .project-part-summary{margin:0 0 3mm;padding:2.5mm;border:1px solid #aab8ad}.project-final-report .unit-tape-report{margin:0 0 3mm;padding:2.5mm;border:1px solid #aab8ad;font-size:10px;break-inside:avoid;page-break-inside:avoid}.unit-tape-report h4{font-size:10px;margin:0 0 1.5mm;color:#244b34}.project-final-report .hardware-print-report{margin:0;padding:2.5mm;border:1px solid #aab8ad}.project-final-report .hardware-print-report .print-project{border:0;padding:0;margin:0 0 1mm}.project-final-report .hardware-print-report .print-project h2{font-size:10px;margin:0}.project-final-report .hardware-print-report .hw-meta,.project-final-report .hardware-print-report .hw-address,.project-final-report .hardware-print-report .hw-footer{display:none}.project-final-report .hardware-print-report .hw-table{margin:1mm 0 0}.project-final-report .hardware-print-report .hw-table th,.project-final-report .hardware-print-report .hw-table td{padding:1.2mm;font-size:8px}.project-final-report .hardware-print-report .hw-blank{display:none}}
 .unit-report-shell{border-color:#d6e4da;background:#f9fcfa}.unit-report-shell>.section-title{margin-bottom:10px}.unit-report-panel{padding:11px 12px;border:1px solid #dce8df;border-radius:12px;background:#fff;margin:10px 0}.unit-report-shell #projectPartSummary{margin:10px 0}.unit-report-shell #hardwareSection{padding:11px 12px;margin:10px 0}.unit-report-shell #hardwareSection .hardware-section-head{margin-bottom:7px}
 @media(max-width:600px){.unit-report-shell{padding:12px}.unit-report-panel{padding:9px}}
-</style><link rel="manifest" href="./manifest.json">
+.fixed-tools{position:sticky;top:0;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:7px 9px;border:1px solid #dfe8e2;border-radius:12px;background:rgba(255,255,255,.96);box-shadow:0 3px 12px #17251f12;backdrop-filter:blur(10px)}.fixed-tools-nav,.fixed-tools-actions{display:flex;align-items:center;gap:6px;min-width:0}.tool-link,.tool-button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;border:1px solid #dce6df;border-radius:8px;padding:7px 11px;min-height:32px;background:#f5f8f6;color:#30463a;font:700 11px Tahoma,Arial,sans-serif}.tool-link{background:#edf5ef;color:#24563a}.tool-button{cursor:pointer}.tool-button-main{background:#203d2e;color:#fff;border-color:#203d2e}@media(max-width:480px){.fixed-tools{gap:5px;padding:6px;margin-bottom:8px}.fixed-tools-nav,.fixed-tools-actions{gap:4px}.tool-link,.tool-button{padding:6px 8px;min-height:30px;font-size:10px}}@media print{.fixed-tools{display:none!important}}</style><link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -57,9 +57,19 @@
 </head>
 <body>
 <div class="app">
-<header class="top"><div><div class="brand"><span>Z</span>IBASAZAN</div><div class="sub">سیستم محاسبه و ریز قطعات کابینت</div></div><div class="tag">CUT LIST · نسخه نهایی</div><button type="button" class="primary" style="margin-right:8px" onclick="switchToFronts()">رفتن به درب و نما ←</button><span id="lastSavedTime" class="last-saved-time">آخرین ذخیره: —</span></header><section class="card noprint" style="border:1px solid #b8d8c4;background:linear-gradient(110deg,#f0f8f3,#fff);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b style="color:#17251f">بخش مستقل ریز قطعات کمد</b><div class="small" style="margin-top:5px">محاسبات اختصاصی کمدهای بدنه‌دار و چهارچوبی</div></div><button type="button" class="primary" onclick="window.location.href='Wardrobe-Cutlist.html'">ورود به بخش کمد ←</button></section>
+<nav class="fixed-tools noprint" aria-label="نوار ابزار سریع">
+<div class="fixed-tools-nav">
+<a class="tool-link" href="Wardrobe-Cutlist.html">کمد</a>
+<a class="tool-link" href="Zibasazan-Fronts-Preview.html">درب و نما</a>
+</div>
+<div class="fixed-tools-actions">
+<button type="button" class="tool-button" onclick="document.getElementById('driveArchivePanel')?.scrollIntoView({behavior:'smooth',block:'start'})">گوگل‌درایو</button>
+<button type="button" class="tool-button tool-button-main" onclick="document.getElementById('projectManagementSection')?.scrollIntoView({behavior:'smooth',block:'start'})">مدیریت خروجی</button>
+</div>
+</nav>
+<header class="top"><div><div class="brand"><span>Z</span>IBASAZAN</div><div class="sub">سیستم محاسبه و ریز قطعات کابینت</div></div><div class="tag">CUT LIST · نسخه نهایی</div></header>
 <section class="card">
-<div class="unit-head"><h3 class="section-title">مشخصات پروژه</h3><span id="autoSaveStatus" class="small">ذخیره خودکار فعال است</span></div>
+<div class="unit-head"><h3 class="section-title">مشخصات پروژه</h3></div>
 <div class="grid project-meta-grid">
 <div class="field"><label>نام پروژه</label><input id="projectName" data-project-meta placeholder="مثلاً آشپزخانه واحد ۳"></div>
 <div class="field date-field"><label>تاریخ</label><input id="projectDate" type="text" readonly placeholder="انتخاب تاریخ شمسی" autocomplete="off"><div id="jalaliPicker" class="jalali-picker hidden"><div class="jalali-head"><button type="button" id="jalaliPrev" aria-label="ماه قبل">‹</button><b id="jalaliTitle"></b><button type="button" id="jalaliNext" aria-label="ماه بعد">›</button></div><div class="jalali-grid jalali-week"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span></div><div id="jalaliDays" class="jalali-grid"></div><button type="button" id="jalaliToday" class="jalali-today">امروز</button></div></div>
@@ -103,7 +113,7 @@
 <div id="hardwareSummary"><div class="empty">با ثبت یونیت‌ها، خلاصه یراق‌آلات اینجا نمایش داده می‌شود.</div></div>
 </section>
 </section>
-<section class="card noprint">
+<section class="card noprint" id="projectManagementSection">
 <h3 class="section-title">مدیریت و خروجی پروژه</h3>
 <div class="action-groups">
 <div class="action-group"><div class="action-group-title">ذخیره‌سازی</div><div class="actions">
@@ -116,7 +126,7 @@
 <button class="dark" id="printAll">چاپ / ذخیره PDF</button><button class="primary" id="csv16">SmartCUT · 16 MDF</button><button class="light" id="csv3">SmartCUT · 3MM</button>
 </div></div>
 </div>
-<p class="small action-note">ذخیره خودکار و دستی روی همین دستگاه و مرورگر انجام می‌شود و بین گوشی و کامپیوتر همگام نیست. برای انتقال پروژه بین دستگاه‌ها از دریافت و ورود فایل پروژه استفاده کن. برای PDF، گزینه «ذخیره به‌صورت PDF» را در پنجره چاپ انتخاب کن.</p>
+<p class="small action-note">ذخیره پروژه فقط با فرمان دستی انجام می‌شود. برای انتقال بین دستگاه‌ها از گوگل‌درایو یا دریافت و ورود فایل پروژه استفاده کن. برای PDF، گزینه «ذخیره به‌صورت PDF» را در پنجره چاپ انتخاب کن.</p>
 </section>
 <div class="foot">ZIBASAZAN · طراحی و اجرای فضاهای داخلی</div>
 </div>
@@ -530,20 +540,12 @@ function readFrontMaterialRows(){return [...$('frontMaterialRows').querySelector
 function meta(){return {name:$('projectName').value,date:$('projectDate').dataset.iso||'',customer:$('projectCustomer').value,phone:$('projectPhone').value,address:$('projectAddress').value,projectType:$('projectType').value,bodyMdfType:$('bodyMdfType').value,frontMaterials:readFrontMaterialRows(),installer:$('projectInstaller').value}}
 function payload(){return {version:3,updatedAt:Date.now(),meta:meta(),units,hardwareManualOverrides}}
 function switchToFronts(){openFrontsModule()}
-function clearBodyPage(){if(!confirm('آیا مطمئنی؟ تمام اطلاعات پروژه و یونیت‌های ثبت‌شده در این صفحه پاک می‌شوند. این عملیات قابل بازگشت نیست.'))return;units=[];hardwareManualOverrides={};$('projectName').value='';$('projectCustomer').value='';$('projectPhone').value='';$('projectAddress').value='';$('projectType').value='';$('bodyMdfType').value='';$('projectInstaller').value='';renderFrontMaterialRows([]);setProjectDate('');$('unitSearch').value='';$('dimensionCheckResults').innerHTML='';$('dimensionCheckResults').classList.add('hidden');activeUnitCardIndex=null;render();resetUnitHistory();scheduleAutoSave();}function openFrontsModule(){try{clearTimeout(autoSaveTimer);writeAutoDraft();localStorage.setItem('zibasazan_fronts_transfer_v1',JSON.stringify(payload()));window.location.href='Zibasazan-Fronts-Preview.html?from=body'}catch(e){alert('انتقال اطلاعات به ماژول درب و نما انجام نشد.')}}
+function clearBodyPage(){if(!confirm('آیا مطمئنی؟ تمام اطلاعات پروژه و یونیت‌های ثبت‌شده در این صفحه پاک می‌شوند. این عملیات قابل بازگشت نیست.'))return;units=[];hardwareManualOverrides={};$('projectName').value='';$('projectCustomer').value='';$('projectPhone').value='';$('projectAddress').value='';$('projectType').value='';$('bodyMdfType').value='';$('projectInstaller').value='';renderFrontMaterialRows([]);setProjectDate('');$('unitSearch').value='';$('dimensionCheckResults').innerHTML='';$('dimensionCheckResults').classList.add('hidden');activeUnitCardIndex=null;render();resetUnitHistory();scheduleAutoSave();}function openFrontsModule(){try{localStorage.setItem('zibasazan_fronts_transfer_v1',JSON.stringify(payload()));window.location.href='Zibasazan-Fronts-Preview.html?from=body'}catch(e){alert('انتقال اطلاعات به ماژول درب و نما انجام نشد.')}}
 function apply(data){hardwareManualOverrides=data.hardwareManualOverrides&&typeof data.hardwareManualOverrides==='object'?{...data.hardwareManualOverrides}:{};const m=data.meta||{};$('projectName').value=m.name||'';$('projectCustomer').value=m.customer||'';$('projectPhone').value=m.phone||'';setProjectDate(m.date||'');$('projectAddress').value=m.address||'';$('projectType').value=m.projectType||'';$('bodyMdfType').value=m.bodyMdfColor?[m.bodyMdfType,m.bodyMdfColor].filter(Boolean).join(' '):(m.bodyMdfType||'');$('projectInstaller').value=m.installer||'';renderFrontMaterialRows(m.frontMaterials||[]);units=Array.isArray(data.units)?data.units:[];let seq=0;units=units.map(u=>{let m=String(u.name||'').match(/^U\s*(\d+)\s*(?:\((.*)\))?$/i);if(!u.unitNo)u.unitNo=m?+m[1]:++seq;if(u.customName===undefined)u.customName=m?(m[2]||'').trim():String(u.name||'').trim();u.name='U'+u.unitNo+(u.customName?' ('+u.customName+')':'');return u});resetUnitHistory();render();scheduleAutoSave()}
 window.applyCloudBackup=apply;
-const AUTO_DRAFT_KEY='zibasazan_cutlist_autodraft_v1';const LAST_SAVED_KEY='zibasazan_cutlist_last_saved_v1';let autoSaveTimer=null;
-function renderLastSavedTime(){const el=$('lastSavedTime');if(!el)return;const value=localStorage.getItem(LAST_SAVED_KEY);if(!value){el.textContent='آخرین ذخیره: —';return}const date=new Date(value);if(Number.isNaN(date.getTime())){el.textContent='آخرین ذخیره: —';return}el.textContent='آخرین ذخیره: '+new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(date)}
-function markLastSavedTime(){localStorage.setItem(LAST_SAVED_KEY,new Date().toISOString());renderLastSavedTime()}
-renderLastSavedTime();
-function setAutoSaveStatus(message){const el=$('autoSaveStatus');if(el)el.textContent=message}
-function writeAutoDraft(){try{localStorage.setItem(AUTO_DRAFT_KEY,JSON.stringify(payload()));markLastSavedTime();setAutoSaveStatus('آخرین تغییر ذخیره شد')}catch(e){setAutoSaveStatus('ذخیره خودکار انجام نشد')}}
-function scheduleAutoSave(){setAutoSaveStatus('در حال ذخیره…');clearTimeout(autoSaveTimer);autoSaveTimer=setTimeout(writeAutoDraft,450)}
-document.addEventListener('input',e=>{if(e.target.closest('.app'))scheduleAutoSave()});
-document.addEventListener('change',e=>{if(e.target.closest('.app'))scheduleAutoSave()});
-window.addEventListener('beforeunload',()=>{clearTimeout(autoSaveTimer);writeAutoDraft()});
-$('save').onclick=()=>{localStorage.setItem('zibasazan_cutlist_project',JSON.stringify(payload()));writeAutoDraft();alert('پروژه در همین مرورگر ذخیره شد.')};
+window.getProjectPayload=payload;
+function scheduleAutoSave(){}
+$('save').onclick=()=>{localStorage.setItem('zibasazan_cutlist_project',JSON.stringify(payload()));alert('پروژه در همین مرورگر ذخیره شد.')};
 $('load').onclick=()=>{let x=localStorage.getItem('zibasazan_cutlist_project');if(!x){alert('ذخیره‌ای پیدا نشد.');return}try{apply(JSON.parse(x));alert('پروژه بازیابی شد.')}catch(e){alert('فایل ذخیره خراب است.')}};
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zibasazan-project.json';a.click();URL.revokeObjectURL(a.href)};
 $('importBtn').onclick=()=>$('importFile').click();
@@ -563,7 +565,7 @@ $('printAll').onclick=()=>{if(!units.length){alert('اول حداقل یک یو�
 $('printHardware').onclick=printHardware;
 window.printProjectParts=printProjectParts;
 $('addFrontMaterial').addEventListener('click',()=>{const rows=readFrontMaterialRows();rows.push({type:'',color:''});renderFrontMaterialRows(rows);scheduleAutoSave()});$('frontMaterialRows').addEventListener('click',e=>{const b=e.target.closest('[data-remove-front-material]');if(!b)return;const rows=readFrontMaterialRows();rows.splice(Number(b.dataset.removeFrontMaterial),1);renderFrontMaterialRows(rows);scheduleAutoSave()});renderFrontMaterialRows([]);$('unitSearch').addEventListener('input',render);selectType('زمینی');setProjectDate(isoDate(new Date()));resetUnitHistory();
-try{const draft=localStorage.getItem(AUTO_DRAFT_KEY);if(draft){const parsed=JSON.parse(draft);if(parsed&&Array.isArray(parsed.units)&&confirm('یک نسخه ذخیره‌شده خودکار از پروژه پیدا شد. بازیابی شود؟'))apply(parsed);else setAutoSaveStatus('ذخیره خودکار فعال است')}}catch(e){setAutoSaveStatus('ذخیره خودکار فعال است')}
+
 </script><script src="drive-sync.js?v=20261202-1"></script>
 <script>
 (function(){
