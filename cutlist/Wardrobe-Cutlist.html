@@ -64,7 +64,7 @@
 <div class="help">طول کمد به‌صورت مساوی بین تعداد انتخابی تقسیم می‌شود. عرض هر یونیت یا فریم بعد از ساخت، قابل اصلاح دستی است.</div>
 </section>
 
-<section class="section"><div class="section-head"><h2 id="itemsTitle">جزئیات هر یونیت</h2><p>تعداد کشو و طبقه را جداگانه تعیین کن</p></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:9px"><button type="button" class="btn soft" id="wardrobeUndo" disabled>↶ واگرد</button><button type="button" class="btn soft" id="wardrobeRedo" disabled>↷ ازنو</button></div>
+<section class="section" id="wardrobeItemsSection"><div class="section-head"><h2 id="itemsTitle">جزئیات هر یونیت</h2><p>تعداد کشو و طبقه را جداگانه تعیین کن</p></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:9px"><button type="button" class="btn soft" id="wardrobeUndo" disabled>↶ واگرد</button><button type="button" class="btn soft" id="wardrobeRedo" disabled>↷ ازنو</button></div>
 <div id="items" class="unit-list"><div class="empty">ابتدا ابعاد کلی کمد و تعداد یونیت‌ها را وارد کن، سپس «تقسیم طول و ساخت یونیت‌ها» را بزن.</div></div>
 <div id="widthSummary" class="sumline hidden"><span>مجموع عرض تقسیم‌شده: <b id="widthSum">۰</b> سانتی‌متر</span><span>طول کلی: <b id="widthTarget">۰</b> سانتی‌متر</span><span id="widthStatus"></span></div>
 </section>
@@ -95,6 +95,7 @@
 <script>
 const $=id=>document.getElementById(id),KEY='zibasazan_wardrobe_draft_v3';
 let state={mode:'body',door:1,items:[],itemsByMode:{body:[],frame:[]},materials:['']};
+ $('wardrobeItemsSection').classList.remove('hidden');
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const val=id=>Number($(id).value)||0;
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -262,10 +263,12 @@ function calculateWardrobe(){
    return {name,length:Number(r.l),width:Number(r.w),qty:r.q,note:r.note||'',edges};
   })});
  if(warnings.length)alert(warnings.join('\n'));
- renderWardrobeOutput();save();
+ renderWardrobeOutput();
+ $('wardrobeItemsSection').classList.add('hidden');
+ save();
 }
 
-function buildItems(){const count=Math.max(1,Math.min(40,Math.floor(val('itemCount'))||1)),total=val('totalWidth');if(total<=0||val('totalHeight')<=0||val('totalDepth')<=0){alert('لطفاً طول، ارتفاع و عمق کلی کمد را وارد کن.');return}const old=state.items;state.items=Array.from({length:count},(_,i)=>{const prev=old[i]||{};return {width:prev.width!==undefined&&old.length===count?prev.width:(total/count).toFixed(1),drawers:prev.drawers||0,shelves:prev.shelves||0,sideType:prev.sideType||(prev.strip==='yes'?'strip':'full'),position:prev.position||(count===1?'middle':i===0?'left':i===count-1?'right':'middle'),topHeight:prev.topHeight||50,storage:prev.storage||'yes',strip:prev.strip||'no'}});renderItems();save()}
+function buildItems(){$('wardrobeItemsSection').classList.remove('hidden');const count=Math.max(1,Math.min(40,Math.floor(val('itemCount'))||1)),total=val('totalWidth');if(total<=0||val('totalHeight')<=0||val('totalDepth')<=0){alert('لطفاً طول، ارتفاع و عمق کلی کمد را وارد کن.');return}const old=state.items;state.items=Array.from({length:count},(_,i)=>{const prev=old[i]||{};return {width:prev.width!==undefined&&old.length===count?prev.width:(total/count).toFixed(1),drawers:prev.drawers||0,shelves:prev.shelves||0,sideType:prev.sideType||(prev.strip==='yes'?'strip':'full'),position:prev.position||(count===1?'middle':i===0?'left':i===count-1?'right':'middle'),topHeight:prev.topHeight||50,storage:prev.storage||'yes',strip:prev.strip||'no'}});renderItems();save()}
 function setMode(mode){state.itemsByMode=state.itemsByMode||{body:[],frame:[]};state.itemsByMode[state.mode]=state.items;state.mode=mode;state.items=Array.isArray(state.itemsByMode[mode])?state.itemsByMode[mode]:[];state.door=1;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('bodyOptions').classList.toggle('hidden',mode!=='body');$('frameOptions').classList.toggle('hidden',mode!=='frame');$('itemCount').value=state.items.length||3;renderItems();save()}
 function setDoor(n){state.door=n;document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===n));updateSummary();save()}
 $('buildItems').addEventListener('click',buildItems);
