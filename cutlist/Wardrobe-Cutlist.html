@@ -135,7 +135,7 @@ function syncWardrobeThreeMM(item,changedParts,field,previousValues){
     addDelta(p=>['کف انباری','طبقه عادی','سقف کشو'].includes(p.name),'length',delta);
    }else if(field==='width'){
     addDelta(p=>p.name==='بغل کامل کمد','width',delta);
-    addDelta(p=>['کف انباری','طبقه عادی','سقف کشو'].includes(p.name),'width',delta);
+    addDelta(p=>['کف انباری','طبقه عادی'].includes(p.name),'width',delta);
    }
   }
  }
