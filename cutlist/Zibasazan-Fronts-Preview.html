@@ -86,6 +86,14 @@ td .qty{font-weight:800;color:#24583b}
 @media print{html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important}body{font-family:Tahoma,Arial,sans-serif;color:#111!important;font-size:9px!important}.app{display:none!important}#printArea{display:block!important;width:100%!important;margin:0!important;padding:0!important}.print-project{border-bottom:1px solid #777;padding:0 0 5px;margin:0 0 9px}.print-project h2{font-size:14px;margin:0 0 4px;font-weight:800}.print-project-meta{font-size:9px;line-height:1.7}.print-section{margin:0 0 10px;break-inside:auto;page-break-inside:auto}.print-section h3{font-size:11px;margin:0 0 4px;padding:4px 6px;background:#eee;border:1px solid #aaa}.print-section table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}.print-section th,.print-section td{border:1px solid #aaa;padding:3px 4px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;line-height:1.45;font-size:10px}.print-section th{background:#f1f1f1;font-weight:700}.print-section .print-unit-row td{text-align:right;background:#f7f7f7;font-weight:700}.print-section .print-note{text-align:right}.print-sign{display:flex;justify-content:space-between;margin-top:12px;padding-top:7px;border-top:1px solid #aaa;font-size:9px;break-inside:avoid}}
 
 .action-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.action-group{border:1px solid var(--line);background:#fbfdfb;border-radius:12px;padding:10px;min-width:0}.action-group-title{font-size:11px;font-weight:800;color:#718077;margin:0 0 8px}.action-group .toolbar{display:grid;grid-template-columns:1fr;gap:7px}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group .btn{width:100%;min-height:50px;padding:12px 10px;font-size:16px;font-weight:700;line-height:1.6}.action-group .btn.primary-action{background:var(--green);color:#fff}.utility-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.utility-toolbar .btn{min-height:40px}.utility-toolbar .btn.clear-action{background:#fff5f4;color:#a33b3b;border:1px solid #f2d9d6}.action-status{display:block;margin-top:8px}
+.tool-icon{width:14px;height:14px;flex:0 0 14px;margin-left:5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fixed-tools{position:sticky;top:0;z-index:120;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:stretch;gap:5px;margin:0 0 10px;padding:6px 8px;border:1px solid #245b3d;border-radius:10px;background:linear-gradient(110deg,#102f20,#17472e 55%,#103522);box-shadow:0 3px 13px #09231535;min-width:0}
+.toolbar-dropdown{position:relative;display:block;min-width:0}.toolbar-dropdown>summary{position:relative;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;gap:3px;min-height:52px;padding:5px 3px;cursor:pointer;text-align:center}.toolbar-dropdown>summary::-webkit-details-marker{display:none}.toolbar-dropdown>summary:after{content:"⌄";position:absolute;left:5px;bottom:3px;font-size:10px;line-height:1;color:#c9ead4}
+.toolbar-dropdown-options{position:absolute;top:calc(100% + 6px);right:0;z-index:150;display:grid;grid-template-columns:1fr;gap:6px;min-width:145px;padding:8px;border:1px solid #34764d;border-radius:10px;background:#123522;box-shadow:0 8px 24px #071b10aa}
+.tool-link,.tool-action{width:100%;min-width:0;min-height:42px;padding:5px 3px;font-size:10px;white-space:normal;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:3px;text-decoration:none;border:1px solid #34764d;border-radius:7px;background:#1b5736;color:#e5f7e9;font:700 10px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px #ffffff12;cursor:pointer}.tool-link{background:linear-gradient(#2c8050,#21633e);border-color:#59a976;color:#fff}.tool-action.primary{background:linear-gradient(#62b77b,#368653)!important;border-color:#81d198!important;color:#fff!important}
+.toolbar-drive-actions{display:inline-flex;align-items:center;gap:5px}.toolbar-drive-menu #toolbarDriveActions{display:block!important;position:absolute;top:calc(100% + 6px);right:0;z-index:150;width:min(330px,88vw);padding:8px;border:1px solid #34764d;border-radius:10px;background:#123522;box-shadow:0 8px 24px #071b10aa}.toolbar-drive-menu #driveArchivePanel{display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#e7f6eb}.toolbar-drive-menu #driveArchivePanel .drive-archive-head{display:none!important}.toolbar-drive-menu #driveArchivePanel .drive-archive-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.toolbar-drive-menu #driveArchivePanel .drive-archive-btn{min-height:42px!important}.toolbar-drive-menu #driveArchivePanel .drive-status{display:block!important;grid-column:1/-1!important;margin-top:6px!important}.toolbar-drive-menu #driveProjectList{position:static!important;max-width:100%;max-height:42vh;margin-top:6px}
+@media(max-width:650px){.fixed-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:6px;z-index:9999!important}.toolbar-dropdown[open]{position:relative;z-index:10000!important}.toolbar-dropdown>summary{min-height:48px;font-size:9px!important;padding:5px 2px}.toolbar-dropdown-options{min-width:135px}.toolbar-drive-menu #toolbarDriveActions{position:absolute!important;z-index:10001!important;width:min(310px,calc(100vw - 24px));max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.tool-link,.tool-action{font-size:9px!important;min-height:42px;padding:5px 3px}.tool-icon{width:14px;height:14px;flex-basis:14px;margin:0}}
+@media print{.fixed-tools{display:none!important}}
 @media(max-width:700px){.action-groups{grid-template-columns:1fr;gap:8px}.action-group .toolbar{grid-template-columns:1fr 1fr}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group{padding:9px}.action-group .btn{font-size:15px;min-height:48px;padding:10px 8px}.utility-toolbar .btn{flex:1}}
 
 /* چیدمان نهایی برگه چاپ و PDF */
@@ -314,7 +322,13 @@ td .qty{font-weight:800;color:#24583b}
 <link rel="icon" type="image/png" sizes="192x192" href="./zibasazan-icon-192.png">
 </head>
 <body><main class="app">
-<header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div><span id="lastSavedTime" class="last-saved-time">آخرین ذخیره: —</span></header><div class="toolbar" style="margin:0 0 12px"><button class="btn back" type="button" onclick="window.location.href='index.html'">← بازگشت به بخش یونیت‌ها</button></div>
+<header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div><span id="lastSavedTime" class="last-saved-time">آخرین ذخیره: —</span></header>
+<nav class="fixed-tools noprint" aria-label="نوار ابزار سریع">
+<details class="toolbar-dropdown toolbar-drive-menu"><summary class="tool-action"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z M3 7V5h7l2 2"/></svg>گوگل درایو</summary><span id="toolbarDriveActions" class="toolbar-drive-actions"></span></details>
+<details class="toolbar-dropdown"><summary class="tool-action"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M7 7h10M7 11h4m2 0h4M7 15l3-2 3 2 4-2"/></svg>اسمارت کات</summary><div class="toolbar-dropdown-options"><button class="tool-action" type="button" onclick="exportCSV()">MDF 16</button></div></details>
+<details class="toolbar-dropdown"><summary class="tool-action"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M14 4v5h5 M8 14h8M8 17h8"/></svg>ورود و ذخیره فایل</summary><div class="toolbar-dropdown-options"><button class="tool-action" id="importProject" type="button">ورود فایل</button><button class="tool-action" id="exportProject" type="button">ذخیره فایل</button><input id="projectFile" type="file" accept=".json,application/json" style="display:none"></div></details>
+<button class="tool-action" type="button" onclick="printFronts()">چاپ</button><button class="tool-action primary" id="saveLocal" type="button">ذخیره در مرورگر</button><button class="tool-action" id="loadLocal" type="button">بازیابی از مرورگر</button><button class="tool-action" type="button" onclick="importFromBody()">به‌روزرسانی سربرگ و یونیت‌ها</button><button class="tool-action" type="button" onclick="clearFrontsPage()">پاکسازی صفحه</button><a class="tool-link" href="index.html">بازگشت به بخش یونیت‌ها</a>
+</nav>
 <section class="card source-project-header" id="sourceProjectHeader">
 <div class="source-project-title"><h2 class="section-title">مشخصات پروژه</h2><span id="sourceStatus" class="source-status">در انتظار دریافت سربرگ از بخش یونیت‌ها</span></div>
 <div class="source-project-grid">
@@ -328,7 +342,7 @@ td .qty{font-weight:800;color:#24583b}
 <div><span>نصاب / گروه اجرا</span><strong id="projectHeaderInstaller">—</strong></div>
 </div>
 <input type="hidden" id="project"><input type="hidden" id="customer">
-<div class="utility-toolbar"><button class="btn secondary" onclick="importFromBody()">⟳ به‌روزرسانی سربرگ و یونیت‌ها</button><button class="btn clear-action" type="button" onclick="clearFrontsPage()">پاکسازی صفحه</button></div></section>
+</section>
 
 
 <section class="card"><div class="foot"><div><h2 class="section-title" style="margin-bottom:4px">۱. درب‌ها و نماها</h2><div class="muted">قطعات هر یونیت زیر نام همان یونیت قرار می‌گیرند. برای افزودن قطعه، مشخصات قطعه قبلی همان یونیت کپی می‌شود.</div></div><div class="toolbar"><button class="btn dark" onclick="addUnit()">＋ افزودن یونیت جدید</button></div></div>
@@ -347,18 +361,7 @@ td .qty{font-weight:800;color:#24583b}
 <div class="front-report-block"><h3>تعداد قطعات بر اساس رنگ و ابعاد</h3><div id="frontColorStats" class="color-stats-list"></div></div>
 <div class="front-report-block"><h3>متراژ نوار به تفکیک رنگ</h3><div id="frontTapeSummary" class="hint front-tape-summary"><b>متراژ کل نوار:</b> ۰٫۰۰ متر</div></div>
 </section>
-<section class="card"><h2 class="section-title">ذخیره‌سازی و خروجی پروژه</h2><div class="action-groups">
-<div class="action-group"><div class="action-group-title">ذخیره‌سازی</div><div class="toolbar">
-<button class="btn primary-action" id="saveLocal">ذخیره پروژه</button><button class="btn light" id="loadLocal">بازیابی پروژه</button>
-</div></div>
-<div class="action-group"><div class="action-group-title">انتقال فایل پروژه</div><div class="toolbar">
-<button class="btn light" id="exportProject">دریافت فایل پروژه</button><button class="btn light" id="importProject">ورود فایل پروژه</button><input id="projectFile" type="file" accept=".json,application/json" style="display:none">
-</div></div>
-<div class="action-group output-group"><div class="action-group-title">چاپ و خروجی برش</div><div class="toolbar">
-<button class="btn dark" onclick="printFronts()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="exportCSV()">SmartCUT · 16 MDF</button>
-</div></div>
-</div>
-<span id="autoSaveStatus" class="muted action-status">ذخیره خودکار با اولین تغییر فعال است</span><div class="hint">یونیت‌ها و نوع انتخاب‌شده در منوی «درب بصورت» از برنامه بدنه خوانده می‌شوند. تغییرات دستی این صفحه مستقل از قطعات بدنه است.</div></section>
+<section class="card"><span id="autoSaveStatus" class="muted action-status">ذخیره خودکار با اولین تغییر فعال است</span><div class="hint">یونیت‌ها و نوع انتخاب‌شده در منوی «درب بصورت» از برنامه بدنه خوانده می‌شوند. تغییرات دستی این صفحه مستقل از قطعات بدنه است.</div></section>
 </main>
 <div id="printArea"></div>
 <script>
@@ -684,7 +687,7 @@ $('loadLocal').onclick=()=>{const x=localStorage.getItem('zibasazan_fronts_proje
 $('exportProject').onclick=()=>{const d={version:1,project:$('project').value,customer:$('customer').value,meta:sourceProjectMeta,doors,handles,plinths,independent,sourceUnits},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='Zibasazan-Fronts-Project.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('importProject').onclick=()=>$('projectFile').click();$('projectFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());updateSourceProjectHeader(d.meta||{name:d.project||'',date:'',address:''});doors=d.doors||[];handles=d.handles||[];plinths=d.plinths||[];independent=d.independent||[];sourceUnits=d.sourceUnits||[];render();saveDraft();alert('فایل پروژه وارد شد.')}catch(err){alert('فایل پروژه معتبر نیست.')}e.target.value=''};
 document.addEventListener('input',e=>{if(e.target.closest('.app'))saveDraft()});document.addEventListener('change',e=>{if(e.target.closest('.app'))saveDraft()});window.addEventListener('beforeunload',saveDraft);
-</script><script src="drive-sync.js?v=20261202-1"></script>
+</script><script src="drive-sync.js?v=20261206-1"></script>
 <script>
 (function(){
  const digitMap={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
