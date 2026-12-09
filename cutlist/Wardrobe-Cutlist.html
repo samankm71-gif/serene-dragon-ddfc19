@@ -49,6 +49,14 @@
 .toolbar-drive-menu #driveArchivePanel .drive-status{display:block!important;grid-column:1/-1!important;margin-top:6px!important}
 .toolbar-drive-menu #driveProjectList{position:static!important;max-width:100%;max-height:42vh;margin-top:6px}
 @media(max-width:650px){.fixed-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;z-index:9999!important}.toolbar-dropdown[open]{position:relative;z-index:10000!important}.toolbar-dropdown>summary{min-height:48px;font-size:9px!important;padding:5px 2px}.toolbar-dropdown-options{min-width:135px}.toolbar-drive-menu #toolbarDriveActions{position:absolute!important;z-index:10001!important;width:min(310px,calc(100vw - 24px));max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.toolbar-dropdown-options .tool-action{font-size:10px!important}}
+
+.toolbar-drive-menu #wardrobeDriveArchive{display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#e7f6eb;min-width:0}
+.toolbar-drive-menu #wardrobeDriveArchive .wardrobe-drive-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+.wardrobe-drive-btn{width:100%;min-height:42px;padding:6px 5px;border:1px solid #34764d;border-radius:7px;background:#1b5736;color:#e5f7e9;font:700 10px Tahoma,Arial,sans-serif;white-space:normal;line-height:1.4}
+.wardrobe-drive-btn.drive-main{background:linear-gradient(#62b77b,#368653);border-color:#81d198;color:#fff}
+.wardrobe-drive-status{grid-column:1/-1;margin-top:6px;color:#d4eadb;font-size:9px;line-height:1.7;text-align:center}
+.wardrobe-drive-list{max-height:42vh;overflow-y:auto;margin-top:7px;color:#e7f6eb;font-size:10px}
+@media(max-width:650px){.toolbar-drive-menu #wardrobeDriveArchive{max-height:none}.wardrobe-drive-btn{min-height:42px;font-size:9px}}
 </style></head>
 <body><div class="app">
 <nav class="fixed-tools noprint" aria-label="نوار ابزار سریع">
@@ -501,4 +509,4 @@ save=function(){originalWardrobeSave();wardrobeRecordHistory();wardrobeScheduleS
 window.addEventListener('beforeunload',()=>{clearTimeout(wardrobeSaveTimer);wardrobeSaveNow()});
 wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
 
-</script><script src="Wardrobe-Drive-Sync.js?v=20261204-1"></script></body></html>
+</script><script src="Wardrobe-Drive-Sync.js?v=20261209-1"></script></body></html>
