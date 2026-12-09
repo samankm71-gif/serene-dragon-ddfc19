@@ -5,10 +5,13 @@ const CLIENT_ID='562996121883-b0s0qa7eoaqceie5fo0ac2sg0ik7mg4f.apps.googleuserco
 let tc=null,token='';const $=id=>document.getElementById(id);
 function status(s){const e=$('driveSyncStatus');if(e){e.textContent=s;e.classList.toggle('is-error',/ناموفق|خطا|نیست|ابتدا/.test(s));e.classList.add('is-active')}}
 function busy(v){['driveSignIn','driveUpload','driveBrowse','driveDownload'].forEach(id=>{if($(id))$(id).disabled=v})}
-function cached(){try{const t=sessionStorage.getItem(TK)||'';return Date.now()<Number(sessionStorage.getItem(EK)||0)?t:''}catch(e){return ''}}
+function cached(){try{const t=sessionStorage.getItem(TK)||sessionStorage.getItem('zibasazan_wardrobe_drive_token')||'';const expiry=Number(sessionStorage.getItem(EK)||sessionStorage.getItem('zibasazan_wardrobe_drive_expiry')||0);if(Date.now()>=expiry)return '';if(t&&!sessionStorage.getItem(TK)){sessionStorage.setItem(TK,t);sessionStorage.setItem(EK,String(expiry))}return t}catch(e){return ''}}
 function loadGIS(){return new Promise((ok,no)=>{if(window.google?.accounts?.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>no(Error('بارگذاری ورود گوگل ناموفق بود.'));document.head.appendChild(s)})}
 function initToken(){tc=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:r=>{if(r.error)return status('خطای ورود: '+r.error);token=r.access_token;try{sessionStorage.setItem(TK,token);sessionStorage.setItem(EK,String(Date.now()+(Number(r.expires_in)||3600)*1000-60000))}catch(e){}status('حساب گوگل متصل شد.')}})}
 function signIn(){if(!tc)return status('سرویس ورود هنوز آماده نیست.');tc.requestAccessToken({prompt:''})}
+let autoConnectAttempted=false;
+function autoConnect(){if(!navigator.onLine||!tc||autoConnectAttempted)return;if(cached()){token=cached();status('اتصال گوگل‌درایو آماده است.');return}autoConnectAttempted=true;status('در حال بررسی و اتصال خودکار به گوگل‌درایو…');try{tc.requestAccessToken({prompt:''})}catch(e){status('اتصال خودکار انجام نشد؛ برای اتصال، دکمه «اتصال حساب گوگل» را بزن.')}}
+window.addEventListener('online',()=>{autoConnectAttempted=false;autoConnect()});
 async function api(url,opt={}){token=cached()||token;if(!token)throw Error('ابتدا حساب گوگل را متصل کن.');const h=new Headers(opt.headers||{});h.set('Authorization','Bearer '+token);const r=await fetch(url,{...opt,headers:h});if(!r.ok){let m='';try{m=(await r.json()).error?.message||''}catch(e){}throw Error(m||'خطای Google Drive: '+r.status)}return r}
 const isFronts=location.pathname.toLowerCase().endsWith('zibasazan-fronts-preview.html');
 const moduleKey=isFronts?'fronts':'body',moduleLabel=isFronts?'درب و نما':'یونیت‌ها',fileSuffix=isFronts?' - درب و نما':' - یونیت‌ها';
@@ -32,7 +35,7 @@ document.getElementById('toolbarDriveActions')?.appendChild(p);
 $('driveSignIn').onclick=signIn;$('driveUpload').onclick=save;$('driveBrowse').onclick=browse;
 if(isFronts){$('driveDownload').style.display='none'}else{$('driveDownload').onclick=oldRestore}
 if(cached()){token=cached();status('حساب گوگل در این زبانه متصل است.')}
-loadGIS().then(()=>{initToken();if(!cached())status('برای شروع، حساب گوگل را متصل کن.')}).catch(e=>status(e.message))
+loadGIS().then(()=>{initToken();autoConnect()}).catch(e=>status(e.message))
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
