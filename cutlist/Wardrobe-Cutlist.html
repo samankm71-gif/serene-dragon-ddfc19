@@ -32,9 +32,54 @@
 .wardrobe-edge-svg .edge-f{font:bold 10px Arial,sans-serif;fill:#111;stroke:#fff;stroke-width:2px;paint-order:stroke;pointer-events:none}.wardrobe-part-actions{display:flex;gap:5px}.wardrobe-part-actions button{padding:6px 8px;font-size:10px}.wardrobe-unit-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.wardrobe-unit-actions button{padding:8px 10px;font-size:11px}
 .wardrobe-edge-legend{font-size:10px;color:#59645d;margin-top:7px}.wardrobe-edge-legend b{margin-left:10px}.three-mm-row td{background-color:#fff!important;background-image:repeating-linear-gradient(135deg,transparent 0 4px,#e0e0e0 4px 5px,transparent 5px 9px)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.three-mm-row .part-edit{background-color:#fff!important;background-image:repeating-linear-gradient(135deg,#fff 0 4px,#ededed 4px 5px,#fff 5px 9px)!important}.three-mm-placeholder{display:inline-block;color:#888;font-weight:700;min-width:28px;text-align:center}
 @media(max-width:600px){.wardrobe-output-unit{padding:9px}.wardrobe-output-head{align-items:flex-start}.wardrobe-parts-table{min-width:700px}}
+.fixed-tools{position:sticky;top:0;z-index:120;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));align-items:stretch;gap:5px;margin:0 0 10px;padding:6px 8px;border:1px solid #245b3d;border-radius:10px;background:linear-gradient(110deg,#102f20,#17472e 55%,#103522);box-shadow:0 3px 13px #09231535;min-width:0}.fixed-tools-nav,.fixed-tools-actions{display:contents}.tool-link,.tool-action{width:100%;min-width:0;min-height:38px;padding:5px 3px;font-size:9px;white-space:normal;line-height:1.35;gap:2px;flex-direction:column}.tool-icon{width:15px;height:15px;flex-basis:15px;margin:0}.tool-action.primary{min-height:42px;font-size:10px;padding:5px 2px}.fixed-tools-actions{justify-content:stretch;flex-wrap:nowrap}.tool-link,.tool-action{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;border:1px solid #34764d;border-radius:7px;padding:6px 9px;min-height:29px;background:#1b5736;color:#e5f7e9;font:700 10px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px #ffffff12}.tool-link{background:linear-gradient(#2c8050,#21633e);border-color:#59a976;color:#fff}.tool-action{cursor:pointer}.tool-action.primary{background:linear-gradient(#62b77b,#368653)!important;border-color:#81d198!important;color:#fff!important}.tool-action:hover,.tool-link:hover{background:#3c925b;color:#fff}.tool-action:disabled{opacity:.55;cursor:wait}.toolbar-drive-actions{display:inline-flex;align-items:center;gap:5px}.toolbar-drive-actions button{min-height:29px!important;padding:6px 8px!important;border-radius:7px!important;font:700 10px Tahoma,Arial,sans-serif!important;background:#1b5736!important;border:1px solid #34764d!important;color:#e5f7e9!important}.toolbar-drive-actions button.drive-main{background:linear-gradient(#62b77b,#368653)!important;border-color:#81d198!important;color:#fff!important}@media(max-width:650px){.fixed-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:6px}.tool-link,.tool-action{min-height:42px;padding:5px 3px;font-size:9px;white-space:normal;line-height:1.35;flex-direction:column}.tool-icon{width:14px;height:14px;flex-basis:14px;margin:0}.tool-action.primary{min-height:46px;font-size:10px}.toolbar-drive-actions{display:contents}.toolbar-drive-actions button{width:100%!important;min-height:42px!important;font-size:9px!important;padding:5px 3px!important;white-space:normal!important}}.toolbar-drive-actions{display:contents!important}.fixed-tools>.tool-link,.fixed-tools>.tool-action{width:100%;min-width:0;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;text-align:center;line-height:1.35;flex-direction:column;justify-content:center;gap:3px;padding:5px 2px;box-sizing:border-box}.fixed-tools .tool-icon{flex:0 0 15px;max-width:15px}.fixed-tools .drive-status{grid-column:1/-1!important}.fixed-tools>.tool-link,.fixed-tools>.tool-action{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;min-height:52px;font-size:10px;font-weight:800;line-height:1.3;white-space:normal!important;overflow-wrap:anywhere;word-break:normal;text-align:center}.fixed-tools>.tool-link .tool-icon,.fixed-tools>.tool-action .tool-icon{grid-row:1;align-self:center}.fixed-tools>.tool-action#csv16,.fixed-tools>.tool-action#csv3{grid-template-rows:auto auto;row-gap:2px}.fixed-tools .drive-status{grid-column:1/-1!important}@media print{.fixed-tools{display:none!important}}
+/* Toolbar grouped menus: keep every control inside the fixed toolbar */
+.fixed-tools{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.toolbar-dropdown{position:relative;display:block;min-width:0}
+.toolbar-dropdown>summary{position:relative;list-style:none;display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;gap:3px;min-height:52px;padding:5px 3px;cursor:pointer;text-align:center;white-space:normal!important}
+.toolbar-dropdown>summary::-webkit-details-marker{display:none}
+.toolbar-dropdown>summary:after{content:"⌄";position:absolute;left:5px;bottom:3px;font-size:10px;line-height:1;color:#c9ead4}
+.toolbar-dropdown-options{position:absolute;top:calc(100% + 6px);right:0;z-index:150;display:grid;grid-template-columns:1fr;gap:6px;min-width:145px;padding:8px;border:1px solid #34764d;border-radius:10px;background:#123522;box-shadow:0 8px 24px #071b10aa}
+.toolbar-dropdown-options .tool-action{min-height:40px;width:100%;font-size:11px;white-space:normal}
+.toolbar-drive-menu #toolbarDriveActions{display:block!important;position:absolute;top:calc(100% + 6px);right:0;z-index:150;width:min(330px,88vw);padding:8px;border:1px solid #34764d;border-radius:10px;background:#123522;box-shadow:0 8px 24px #071b10aa}
+.toolbar-drive-menu #driveArchivePanel{display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#e7f6eb}
+.toolbar-drive-menu #driveArchivePanel .drive-archive-head{display:none!important}
+.toolbar-drive-menu #driveArchivePanel .drive-archive-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+.toolbar-drive-menu #driveArchivePanel .drive-archive-btn{min-height:42px!important}
+.toolbar-drive-menu #driveArchivePanel .drive-status{display:block!important;grid-column:1/-1!important;margin-top:6px!important}
+.toolbar-drive-menu #driveProjectList{position:static!important;max-width:100%;max-height:42vh;margin-top:6px}
+@media(max-width:650px){.fixed-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;z-index:9999!important}.toolbar-dropdown[open]{position:relative;z-index:10000!important}.toolbar-dropdown>summary{min-height:48px;font-size:9px!important;padding:5px 2px}.toolbar-dropdown-options{min-width:135px}.toolbar-drive-menu #toolbarDriveActions{position:absolute!important;z-index:10001!important;width:min(310px,calc(100vw - 24px));max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.toolbar-dropdown-options .tool-action{font-size:10px!important}}
 </style></head>
 <body><div class="app">
-<header class="top"><div><div class="brand"><span>ز</span> زیباسازان</div><div class="sub">سامانه تخصصی برآورد و برش قطعات</div></div><button class="back" onclick="location.href='index.html'">بازگشت به یونیت‌ها</button></header>
+<nav class="fixed-tools noprint" aria-label="نوار ابزار سریع">
+<details class="toolbar-dropdown toolbar-drive-menu">
+<summary class="tool-action"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z M3 7V5h7l2 2"/></svg>گوگل درایو</summary>
+<span id="toolbarDriveActions" class="toolbar-drive-actions"></span>
+</details>
+<details class="toolbar-dropdown">
+<summary class="tool-action smartcut-action"><svg class="tool-icon smartcut-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M7 7h10M7 11h4m2 0h4M7 15l3-2 3 2 4-2"/></svg>اسمارت کات</summary>
+<div class="toolbar-dropdown-options">
+<button class="tool-action smartcut-action" id="wardrobeCsv16" type="button">MDF 16</button>
+<button class="tool-action smartcut-action" id="wardrobeCsv3" type="button">3MM</button>
+</div>
+</details>
+<details class="toolbar-dropdown">
+<summary class="tool-action"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M14 4v5h5 M8 14h8M8 17h8"/></svg>ورود و ذخیره فایل</summary>
+<div class="toolbar-dropdown-options">
+<button class="tool-action" id="importWardrobeBtn" type="button"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>ورود فایل</button>
+<button class="tool-action" id="exportWardrobeProject" type="button"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg>ذخیره فایل</button>
+</div>
+</details>
+<button class="tool-action" id="wardrobeUndo" type="button" disabled title="واگرد">↶ واگرد</button>
+<button class="tool-action" id="wardrobeRedo" type="button" disabled title="ازنو">↷ ازنو</button>
+<button class="tool-action" id="printWardrobeAll" type="button"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z M17 11h.01"/></svg>چاپ</button>
+<button class="tool-action primary" id="saveWardrobeProject" type="button"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l3 3v15H4z M8 3v6h8V3 M8 21v-8h8v8"/></svg>ذخیره در مرورگر</button>
+<button class="tool-action" id="loadWardrobeProject" type="button"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17V5h12v12M9 9l3-3 3 3M12 6v8"/></svg>بازیابی از مرورگر</button>
+<a class="tool-link" href="index.html"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M8 7h8M8 11h8M8 15h5"/></svg>ورود به بخش یونیت‌ها</a>
+<a class="tool-link" href="Zibasazan-Fronts-Preview.html"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M8 7h8M8 11h8M8 15h5"/></svg>ورود به درب و نمای کابینت</a>
+<input id="importWardrobeFile" type="file" accept=".json,application/json" class="hidden">
+</nav>
+<header class="top"><div><div class="brand"><span>ز</span> زیباسازان</div><div class="sub">سامانه تخصصی برآورد و برش قطعات</div></div></header>
 <section class="intro"><div class="eyebrow">ماژول مستقل کمد</div><h1>محاسبه و ریز قطعات کمد</h1><p>ابعاد کلی کمد را وارد کن؛ سپس تعداد باکس‌ها یا فریم‌ها و جزئیات هرکدام را مشخص کن.</p></section>
 
 
@@ -64,7 +109,7 @@
 <div class="help">طول کمد به‌صورت مساوی بین تعداد انتخابی تقسیم می‌شود. با تغییر عرض هر باکس یا فریم، اختلاف به‌طور مساوی بین بقیه تقسیم می‌شود و مجموع عرض ثابت می‌ماند.</div>
 </section>
 
-<section class="section" id="wardrobeItemsSection"><div class="section-head"><h2 id="itemsTitle">جزئیات هر باکس</h2><p>تعداد کشو و طبقه را جداگانه تعیین کن</p></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-bottom:9px"><button type="button" class="btn soft" id="wardrobeUndo" disabled>↶ واگرد</button><button type="button" class="btn soft" id="wardrobeRedo" disabled>↷ ازنو</button></div>
+<section class="section" id="wardrobeItemsSection"><div class="section-head"><h2 id="itemsTitle">جزئیات هر باکس</h2><p>تعداد کشو و طبقه را جداگانه تعیین کن</p></div>
 <div id="items" class="unit-list"><div class="empty">ابتدا ابعاد کلی کمد و تعداد باکس‌ها را وارد کن، سپس «تقسیم طول و ساخت باکس‌ها» را بزن.</div></div><div id="frameSideTable" class="hidden" style="margin-top:12px"></div>
 <div class="actions noprint" style="margin-top:10px"><button type="button" class="btn green" id="addWardrobeBox">＋ افزودن باکس</button></div>
 <div id="widthSummary" class="sumline hidden"><span>مجموع عرض تقسیم‌شده: <b id="widthSum">۰</b> سانتی‌متر</span><span>طول کلی: <b id="widthTarget">۰</b> سانتی‌متر</span><span id="widthStatus"></span></div>
@@ -74,17 +119,7 @@
 <section class="section"><div class="section-head"><h2>محاسبات و خروجی ریز قطعات</h2><p>ساخت فهرست کامل قطعات</p></div><button type="button" class="btn green" id="buildWardrobe" style="width:100%;margin-bottom:12px;padding:13px">ساخت کمد و محاسبه تمام قطعات</button><div id="output" class="empty">پس از تعیین مشخصات هر باکس، دکمه «ساخت کمد» را بزن تا فهرست قطعات نمایش داده شود.</div></section>
 <section class="section noprint" id="wardrobeProjectTools">
 <div class="section-head"><h2>مدیریت و خروجی پروژه</h2><p>ذخیره، انتقال و خروجی برش</p></div>
-<div class="action-groups">
- <div class="action-group"><div class="action-group-title">ذخیره‌سازی</div><div class="actions">
-  <button class="primary" id="saveWardrobeProject">ذخیره پروژه</button><button class="light" id="loadWardrobeProject">بازیابی پروژه</button>
- </div></div>
- <div class="action-group"><div class="action-group-title">انتقال فایل پروژه</div><div class="actions">
-  <button class="light" id="exportWardrobeProject">دریافت فایل پروژه</button><button class="light" id="importWardrobeBtn">ورود فایل پروژه</button><input id="importWardrobeFile" type="file" accept=".json,application/json" class="hidden">
- </div></div>
- <div class="action-group output-group"><div class="action-group-title">چاپ و خروجی برش</div><div class="actions">
-  <button class="dark" id="printWardrobeAll">چاپ / ذخیره PDF</button><button class="primary" id="wardrobeCsv16">SmartCUT · 16 MDF</button><button class="light" id="wardrobeCsv3">SmartCUT · 3MM</button>
- </div></div>
-</div>
+
 <p class="small action-note">ذخیره خودکار و دستی روی همین دستگاه و مرورگر انجام می‌شود و بین گوشی و کامپیوتر همگام نیست. برای انتقال پروژه بین دستگاه‌ها از دریافت و ورود فایل پروژه استفاده کن. برای PDF، گزینه «ذخیره به‌صورت PDF» را در پنجره چاپ انتخاب کن.</p>
 <div class="wardrobe-management-bottom"><span id="wardrobeSaveStatus" class="small">ذخیره خودکار فعال است</span><button type="button" class="btn clear-action" id="clearWardrobe">پاکسازی صفحه</button></div>
 </section>
