@@ -552,60 +552,57 @@ if(unitType==='ایستاده'&&u.customName==='ایستاده معمولی'&&['
  return out;
 }
 function importFromBody(){
+ // این دکمه فقط بازبینی می‌کند؛ هیچ داده‌ای را وارد، بازنویسی یا ذخیره نمی‌کند.
  const transferRaw=localStorage.getItem(transferKey),draftRaw=localStorage.getItem('zibasazan_cutlist_autodraft_v1');
  if(!transferRaw&&!draftRaw){alert('اطلاعاتی از برنامه بدنه پیدا نشد. ابتدا پروژه را در برنامه یونیت‌ها ذخیره کن.');return}
  try{
   const transferData=transferRaw?JSON.parse(transferRaw):null,draftData=draftRaw?JSON.parse(draftRaw):null;
   const fromBody=location.search.includes('from=body');
   const p=fromBody?(transferData||draftData):((draftData&&Number(draftData.updatedAt||0)>Number(transferData?.updatedAt||0))?draftData:(transferData||draftData));
-  const incoming=Array.isArray(p.units)?p.units:[],oldUnits=sourceUnits||[];
+  const incoming=Array.isArray(p.units)?p.units:[],oldUnits=Array.isArray(sourceUnits)?sourceUnits:[];
   const oldById=new Map(oldUnits.map((u,i)=>[unitSourceKey(u,i),u]));
   const newById=new Map(incoming.map((u,i)=>[unitSourceKey(u,i),u]));
-  const generated=incoming.flatMap((u,i)=>{const unitName=u.name||('U'+(u.unitNo||i+1)),sourceUnitId=unitSourceKey(u,i),doorParts=isGlassDoorUnit({...u,name:unitName})?[]:calcDoorParts({...u,name:unitName},i),marked=(u.parts||[]).filter(part=>/نما|رنگی/.test(String(part?.name||''))).map((part,j)=>freshPart(unitName,{unit:unitName,sourceUnitId,length:part.length,width:part.width,qty:String(part.qty??1),color:part.color||part.colorCode||'',desc:String(u.type||''),note:'قطعه بدنه: '+String(part.name||''),edges:{...(part.edges||{})},origin:'body',sourceKey:sourceUnitId+'|tagged-part|'+j,bodyPartName:String(part.name||''),bodyPartDescription:String(part.description||'')}));return [...doorParts,...marked]});
-  const genMap=new Map(generated.map(x=>[x.sourceKey,x]));
-  const initial=!oldUnits.length&&!doors.length,kept=[],seen=new Set();
-  doors.forEach(old=>{
-   const sid=String(old.sourceUnitId||'');
-   const oldU=oldById.get(sid)||oldUnits.find(x=>x.name===old.unit);
-   const newU=newById.get(sid)||incoming.find(x=>x.name===old.unit);
-   const unitChanged=!!(oldU&&newU&&unitSignature(oldU)!==unitSignature(newU));
-   const unitDeleted=!!(oldU&&!newU);
-   if(old.origin==='body'&&old.sourceKey&&genMap.has(old.sourceKey)){
-    const fresh=genMap.get(old.sourceKey),next={...fresh,id:old.id,unit:old.unit,edges:{...(old.edges||fresh.edges||{})},color:old.color,manualFields:{...(old.manualFields||{})},reviewFields:{...(old.reviewFields||{})}};
-    ['length','width'].forEach(k=>{
-     if(Number(old[k])!==Number(fresh[k]))next.reviewFields[k]=true;
-     if(old.manualFields?.[k]){next[k]=old[k];if(unitChanged)next.reviewFields[k]=true}
-     if(unitChanged)next.reviewFields[k]=true;
-    });
-    if(unitDeleted){next.reviewFields={...(next.reviewFields||{}),unit:true,length:true,width:true}}
-    kept.push(next);seen.add(old.sourceKey);
-   }else if(old.origin==='body'){
-    if(newU&&isGlassDoorUnit(newU))return;
-    const retained={...old,edges:{...(old.edges||{})},manualFields:{...(old.manualFields||{})},reviewFields:{...(old.reviewFields||{})}};
-    if(newU)retained.note=String(newU.door||'').replace(/^درب\s*/,'');
-    retained.reviewFields={...(retained.reviewFields||{}),unit:true,length:true,width:true};
-    kept.push(retained);
-   }else{
-    const retained={...old,edges:{...(old.edges||{})},manualFields:{...(old.manualFields||{})},reviewFields:{...(old.reviewFields||{})}};
-    if(unitChanged||unitDeleted)retained.reviewFields={...(retained.reviewFields||{}),unit:true,length:true,width:true};
-    kept.push(retained);
-   }
+  const lines=[];
+  const metaFields=[['name','نام پروژه'],['date','تاریخ'],['customer','نام کارفرما'],['address','آدرس'],['projectType','نوع پروژه'],['bodyMdfType','نوع MDF بدنه'],['installer','نصاب']];
+  metaFields.forEach(([key,label])=>{
+   const before=String(sourceProjectMeta?.[key]||''),after=String(p.meta?.[key]||'');
+   if(before!==after)lines.push('سربرگ: '+label+' در اطلاعات بدنه تغییر کرده است.');
   });
-  generated.forEach(g=>{
-   if(seen.has(g.sourceKey))return;
-   const sid=String(g.sourceUnitId||''),newU=newById.get(sid),oldU=oldById.get(sid);
-   const isNewUnit=!!(oldUnits.length&&newU&&!oldU);
-   const isChangedUnit=!!(oldU&&newU&&unitSignature(oldU)!==unitSignature(newU));
-   const next={...g,reviewFields:{...(g.reviewFields||{})}};
-   if(!initial&&(isNewUnit||isChangedUnit))next.reviewFields={...next.reviewFields,unit:true,length:true,width:true};
-   kept.push(next);
+  incoming.forEach((u,i)=>{
+   const id=unitSourceKey(u,i),oldU=oldById.get(id);
+   if(!oldU){lines.push('یونیت «'+String(u.name||('U'+(i+1)))+'» جدید است و هنوز در این صفحه ثبت نشده.');return}
+   const fields=[['w','عرض'],['h','ارتفاع'],['d','عمق'],['type','نوع یونیت'],['door','نوع درب'],['name','نام یونیت']];
+   fields.forEach(([key,label])=>{
+    if(String(oldU[key]??'')!==String(u[key]??''))lines.push('یونیت «'+String(u.name||oldU.name||id)+'»: '+label+' تغییر کرده است (قبلی: '+String(oldU[key]??'—')+'، جدید: '+String(u[key]??'—')+').');
+   });
+   const oldParts=Array.isArray(oldU.parts)?oldU.parts:[],newParts=Array.isArray(u.parts)?u.parts:[];
+   const partKey=x=>[String(x.name||''),String(x.length??''),String(x.width??'')].join('|');
+   const countParts=arr=>{const m=new Map();arr.forEach(x=>{const k=partKey(x);m.set(k,(m.get(k)||0)+Number(x.qty||1))});return m};
+   const a=countParts(oldParts),b=countParts(newParts),keys=new Set([...a.keys(),...b.keys()]);
+   keys.forEach(k=>{if((a.get(k)||0)!==(b.get(k)||0)){const label=(newParts.find(x=>partKey(x)===k)||oldParts.find(x=>partKey(x)===k)||{}).name||'قطعه';lines.push('یونیت «'+String(u.name||id)+'»: تعداد قطعه «'+label+'» از '+(a.get(k)||0)+' به '+(b.get(k)||0)+' تغییر کرده است.');}});
   });
-  doors=kept;sourceUnits=incoming;
-  updateSourceProjectHeader(p.meta||{});
-  $('sourceStatus').textContent=sourceUnits.length+' یونیت از برنامه بدنه دریافت شد';
-  $('manualNote').style.display=sourceUnits.some(u=>String(u.door||'').includes('داشبوردی'))?'block':'none';
-  render();saveDraft();
- }catch(e){console.error(e);alert('اطلاعات انتقال‌یافته معتبر نیست.')}
+  oldUnits.forEach((u,i)=>{if(!newById.has(unitSourceKey(u,i)))lines.push('یونیت «'+String(u.name||unitSourceKey(u,i))+'» در اطلاعات فعلی بدنه وجود ندارد؛ حذف‌شدن آن را بررسی کن.')});
+  const generated=incoming.flatMap((u,i)=>{
+   const unitName=u.name||('U'+(u.unitNo||i+1)),sourceUnitId=unitSourceKey(u,i);
+   const doorParts=isGlassDoorUnit({...u,name:unitName})?[]:calcDoorParts({...u,name:unitName},i);
+   const marked=(u.parts||[]).filter(part=>/نما|رنگی/.test(String(part?.name||''))).map((part,j)=>freshPart(unitName,{unit:unitName,sourceUnitId,length:part.length,width:part.width,qty:String(part.qty??1),color:part.color||part.colorCode||'',desc:String(u.type||''),note:'قطعه بدنه: '+String(part.name||''),edges:{...(part.edges||{})},origin:'body',sourceKey:sourceUnitId+'|tagged-part|'+j,bodyPartName:String(part.name||''),bodyPartDescription:String(part.description||'')}));
+   return [...doorParts,...marked];
+  });
+  const actualByKey=new Map((doors||[]).filter(x=>x.origin==='body'&&x.sourceKey).map(x=>[x.sourceKey,x]));
+  generated.forEach(expected=>{
+   const actual=actualByKey.get(expected.sourceKey);
+   if(!actual){lines.push('یونیت «'+expected.unit+'»: قطعه مورد انتظار «'+(expected.note||expected.sourceKey)+'» در جدول درب و نما وجود ندارد.');return}
+   ['qty','length','width'].forEach(key=>{
+    const a=Number(actual[key]||0),b=Number(expected[key]||0);
+    if(a!==b)lines.push('یونیت «'+expected.unit+'» / «'+(expected.note||'قطعه')+'»: '+({qty:'تعداد',length:'طول',width:'عرض'}[key])+' فعلی '+a+' است؛ مقدار مورد انتظار '+b+' است. مقدار فعلی دست‌نخورده می‌ماند.');
+   });
+  });
+  (doors||[]).filter(x=>x.origin==='body'&&x.sourceKey&&!generated.some(g=>g.sourceKey===x.sourceKey)).forEach(x=>lines.push('قطعه «'+(x.note||x.unit||'بدون نام')+'» از یونیت «'+(x.unit||'—')+'» دیگر در خروجی محاسبه‌شده بدنه وجود ندارد؛ حذف یا تغییر آن را بررسی کن.'));
+  const unique=[...new Set(lines)];
+  if(!unique.length){alert('بررسی انجام شد؛ مغایرتی بین سربرگ، یونیت‌ها و قطعات منتقل‌شده پیدا نشد. هیچ اطلاعاتی تغییر نکرد.');return}
+  const shown=unique.slice(0,35);
+  alert('گزارش بررسی سربرگ و یونیت‌ها ('+unique.length+' مورد)\n\n'+shown.map((x,i)=>(i+1)+'. '+x).join('\n')+(unique.length>shown.length?'\n\n... و '+(unique.length-shown.length)+' مورد دیگر.':'')+'\n\nهیچ تغییری در سربرگ، یونیت‌ها، تعدادها، ابعاد یا قطعات اعمال نشد.');
+ }catch(e){console.error(e);alert('اطلاعات انتقال‌یافته معتبر نیست؛ هیچ تغییری اعمال نشد.')}
 }
 function printEdgeGraphic(r){
  const e=r.edges||{},L=Math.max(1,Number(r.length)||1),W=Math.max(1,Number(r.width)||1),scale=Math.min(48/L,28/W),rw=Math.max(14,L*scale),rh=Math.max(10,W*scale),x=(76-rw)/2,y=(48-rh)/2;
