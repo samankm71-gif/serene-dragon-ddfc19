@@ -1,440 +1,4 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17251f"><title>زیباسازان | درب و نمای کابینت</title>
-<style>
-:root{--green:#168653;--deep:#17251f;--ink:#202a25;--muted:#758078;--line:#e4eae6;--bg:#f4f7f5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px Tahoma,Arial,sans-serif}.app{max-width:1250px;margin:auto;padding:14px}.top{position:relative;background:var(--deep);color:#fff;border-radius:18px;padding:18px;margin-bottom:13px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:22px;font-weight:900}.brand span{color:#52c78b}.sub{color:#b6c8bd;font-size:12px;margin-top:6px}.tag{border:1px solid #47745b;color:#b9e8cc;border-radius:30px;padding:7px 10px;font-size:11px}.last-saved-time{position:absolute;left:11px;top:6px;font-size:8px;line-height:1.3;color:#b6c8bd;opacity:.72;direction:rtl;white-space:nowrap;pointer-events:none}@media print{.last-saved-time{display:none!important}}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 3px 14px #183b280a}.section-title{font-size:15px;font-weight:800;margin:0 0 11px}.muted,.small{color:var(--muted);font-size:11px;line-height:1.9}.toolbar,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer;background:var(--green);color:white}.btn.secondary{background:#eaf3ed;color:#216b46}.btn.dark{background:var(--deep);color:white}.btn.light{background:#f1f4f2;color:#435148}.btn.back{background:#168653;color:#fff;padding:13px 20px;font-size:14px;font-weight:900;box-shadow:0 4px 12px #16865335;border:2px solid #0e7042}.review-wrap{display:flex;align-items:center;gap:4px}.review-wrap input.needs-review{border:2px solid #dc3545!important;background:#fff3f3!important;box-shadow:0 0 0 2px #dc354522}.review-ok{border:0;border-radius:6px;background:#ffe5e5;color:#a21d2b;padding:5px 7px;cursor:pointer;font-weight:900}.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.field label{display:block;color:#69756d;font-size:11px;margin:0 0 5px}.field input{width:100%;border:1px solid #dce5df;background:#fbfdfb;border-radius:9px;padding:9px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px}table{border-collapse:separate;border-spacing:0;width:100%;min-width:1080px;background:#fff}th{background:#f0f5f1;color:#4b5c51;font-size:11px;padding:10px 7px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:center}td{padding:7px;border-bottom:1px solid #edf1ee;text-align:center;vertical-align:middle}td input,td select{width:100%;min-width:60px;border:1px solid #dfe7e1;border-radius:8px;padding:8px 6px;background:#fcfdfc;font:inherit;text-align:center}td .unit{width:75px}td .qty{width:58px}td .note{min-width:150px}td .desc{min-width:125px}.shape-cell{min-width:100px}.edge-svg{width:76px;height:48px;display:inline-block;vertical-align:middle;overflow:visible}.edge-svg .edge-base{fill:#9ca3af;fill-opacity:.12;stroke:#59645d;stroke-width:1.2}.edge-svg .edge-hit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer;pointer-events:stroke}.edge-svg .edge-band{stroke:#111;stroke-width:4.5;fill:none;pointer-events:none;stroke-linecap:square}.edge-svg .edge-groove{stroke:#111;stroke-width:1.6;fill:none;pointer-events:none}.edge-svg .edge-f{font:bold 10px Arial,sans-serif;fill:#111;stroke:#fff;stroke-width:2px;paint-order:stroke;pointer-events:none}.group-row td{background:#f5f8f6;text-align:right;padding:10px 12px}.group-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.group-name{font-weight:900;color:#1d6843}.group-count{font-size:10px;color:#738078;margin-right:8px}.unit-dimensions{display:inline-block;margin-right:10px;padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #dce8df;color:#405b49;font-size:10px;font-weight:700;white-space:nowrap}.row-actions{display:flex;gap:5px;justify-content:center}.iconbtn{border:0;border-radius:7px;padding:7px 9px;cursor:pointer;background:#f1f4f2;color:#536158}.iconbtn.del{color:#a33b3b;background:#fff0f0}.hint{background:#f5faf6;border:1px solid #e0eee4;padding:10px 12px;border-radius:10px;color:#53645a;font-size:11px;line-height:1.9;margin-top:10px}.foot{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.count{font-weight:800;color:#176d43}.pill{display:inline-block;background:#e8f4ec;color:#236b45;border-radius:20px;padding:4px 8px;font-size:10px}.section-separator{border-top:1px solid var(--line);margin:15px 0}.unit-label{font-weight:800;color:#176d43}.warning{color:#98631b;background:#fff8e9;border:1px solid #f1dfb8;padding:8px 10px;border-radius:9px;font-size:11px;margin-top:8px}
-
-/* جدول‌بندی یکدست و خواناتر */
-.table-wrap{border:1px solid #d8e2db;border-radius:13px;box-shadow:0 2px 8px #183b2808;background:#fff}
-table{border-collapse:separate;border-spacing:0}
-thead th{position:sticky;top:0;z-index:2;background:#edf4ef;border-bottom:2px solid #cbd9cf;border-right:1px solid #dce6df;padding:12px 8px;color:#344b3c;line-height:1.6}
-thead th:last-child,tbody td:last-child{border-left:0}
-tbody td{padding:9px 7px;border-bottom:1px solid #e3eae5;border-right:1px solid #edf1ee;line-height:1.55;background:#fff}
-tbody tr:nth-child(even):not(.group-row) td{background:#fafcfb}
-tbody tr:not(.group-row):hover td{background:#f2f8f4}
-tbody tr:last-child td{border-bottom:0}
-.group-row td{background:#eaf3ed!important;border-top:1px solid #d4e4d8;border-bottom:1px solid #d4e4d8;border-right:4px solid #268253;color:#24583b;padding:11px 12px}
-.group-head{min-height:34px}
-td input,td select{border:1px solid #d7e2da;background:#fff;min-height:35px;transition:border-color .15s,box-shadow .15s}
-td input:focus,td select:focus{outline:none;border-color:#4b9b70;box-shadow:0 0 0 2px #4b9b7020;background:#fff}
-td .qty{font-weight:800;color:#24583b}
-.row-actions{align-items:center}
-.iconbtn{border:1px solid #e0e7e2;min-width:32px}
-.iconbtn.del{border-color:#f1dada}
-@media(max-width:700px){thead th{padding:10px 7px}tbody td{padding:8px 6px}}
-
-@media(max-width:700px){.app{padding:8px}.top{padding:14px}.brand{font-size:20px}.meta{grid-template-columns:1fr 1fr}.card{padding:11px}}
-@page{size:A4 portrait;margin:8mm 8mm 18mm}
-@media print{
- html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important}
- body{font-size:8px!important}
- .app{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
- .top{background:#fff!important;color:#111!important;border:1px solid #ddd!important;border-radius:0!important;padding:5px 8px!important;margin:0 0 3px!important}
- .brand{font-size:12px!important}.sub{color:#555!important;font-size:7px!important}.tag{color:#333!important;border-color:#aaa!important}
- .toolbar,.row-actions,.hint button,.btn.back{display:none!important}
- .card{box-shadow:none!important;border:1px solid #bbb!important;border-radius:0!important;padding:4px!important;margin:0 0 3px!important;break-inside:avoid}
- .section-title{font-size:9px!important;margin:0 0 2px!important}
- .muted,.small{font-size:7px!important}
- .table-wrap{overflow:visible!important;border:0!important;margin-top:1px!important}
- table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;font-size:7px!important}
- th,td{padding:2px 1px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;min-width:0!important}
- th{font-size:7px!important}
- td input,td select{min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:1px!important;font-size:7px!important;border:0!important;background:transparent!important}
- td .unit,td .qty,td .note,td .desc{min-width:0!important;width:100%!important}
- table:has(#doorRows) th:nth-child(1),table:has(#doorRows) td:nth-child(1){width:14%!important}
- table:has(#doorRows) th:nth-child(2),table:has(#doorRows) td:nth-child(2),table:has(#doorRows) th:nth-child(3),table:has(#doorRows) td:nth-child(3){width:7%!important}
- table:has(#doorRows) th:nth-child(4),table:has(#doorRows) td:nth-child(4){width:5%!important}
- table:has(#doorRows) th:nth-child(5),table:has(#doorRows) td:nth-child(5){width:16%!important}
- table:has(#doorRows) th:nth-child(6),table:has(#doorRows) td:nth-child(6){width:12%!important}
- table:has(#doorRows) th:nth-child(7),table:has(#doorRows) td:nth-child(7){width:12%!important}
- table:has(#doorRows) th:nth-child(8),table:has(#doorRows) td:nth-child(8){width:19%!important}
- table:has(#doorRows) th:nth-child(9),table:has(#doorRows) td:nth-child(9){width:8%!important}
- table:has(#handleRows),table:has(#plinthRows),table:has(#independentRows){font-size:7px!important}
- table:has(#handleRows) th:nth-child(1),table:has(#handleRows) td:nth-child(1),
- table:has(#plinthRows) th:nth-child(1),table:has(#plinthRows) td:nth-child(1),
- table:has(#independentRows) th:nth-child(1),table:has(#independentRows) td:nth-child(1){width:9%!important}
- table:has(#handleRows) th:nth-child(2),table:has(#handleRows) td:nth-child(2),
- table:has(#plinthRows) th:nth-child(2),table:has(#plinthRows) td:nth-child(2),
- table:has(#independentRows) th:nth-child(2),table:has(#independentRows) td:nth-child(2){width:7%!important}
- table:has(#handleRows) th:nth-child(3),table:has(#handleRows) td:nth-child(3),
- table:has(#plinthRows) th:nth-child(3),table:has(#plinthRows) td:nth-child(3),
- table:has(#independentRows) th:nth-child(3),table:has(#independentRows) td:nth-child(3){width:6%!important}
- table:has(#handleRows) th:nth-child(4),table:has(#handleRows) td:nth-child(4),
- table:has(#plinthRows) th:nth-child(4),table:has(#plinthRows) td:nth-child(4),
- table:has(#independentRows) th:nth-child(4),table:has(#independentRows) td:nth-child(4){width:20%!important}
- table:has(#handleRows) th:nth-child(5),table:has(#handleRows) td:nth-child(5),
- table:has(#plinthRows) th:nth-child(5),table:has(#plinthRows) td:nth-child(5),
- table:has(#independentRows) th:nth-child(5),table:has(#independentRows) td:nth-child(5){width:14%!important}
- table:has(#handleRows) th:nth-child(6),table:has(#handleRows) td:nth-child(6),
- table:has(#plinthRows) th:nth-child(6),table:has(#plinthRows) td:nth-child(6),
- table:has(#independentRows) th:nth-child(6),table:has(#independentRows) td:nth-child(6){width:30%!important}
- table:has(#handleRows) th:nth-child(7),table:has(#handleRows) td:nth-child(7),
- table:has(#plinthRows) th:nth-child(7),table:has(#plinthRows) td:nth-child(7),
- table:has(#independentRows) th:nth-child(7),table:has(#independentRows) td:nth-child(7){width:14%!important}
- .shape-cell{min-width:0!important}.edge-svg{width:30px!important;height:20px!important}
- .group-row{break-after:avoid!important}.group-head{gap:2px!important}.group-head button{display:none!important}
- .review-wrap{display:block!important}.review-ok{display:none!important}
- .review-wrap input.needs-review{border:1px solid #dc3545!important;background:#fff!important}
- .foot{gap:2px!important;margin-top:3px!important}.count{font-size:7px!important}
-}
-
-#printArea{display:none}
-@page{size:A4 portrait;margin:8mm 8mm 18mm}
-@media print{html,body{width:100%!important;margin:0!important;padding:0!important;background:#fff!important}body{font-family:Tahoma,Arial,sans-serif;color:#111!important;font-size:9px!important}.app{display:none!important}#printArea{display:block!important;width:100%!important;margin:0!important;padding:0!important}.print-project{border-bottom:1px solid #777;padding:0 0 5px;margin:0 0 9px}.print-project h2{font-size:14px;margin:0 0 4px;font-weight:800}.print-project-meta{font-size:9px;line-height:1.7}.print-section{margin:0 0 10px;break-inside:auto;page-break-inside:auto}.print-section h3{font-size:11px;margin:0 0 4px;padding:4px 6px;background:#eee;border:1px solid #aaa}.print-section table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10px}.print-section th,.print-section td{border:1px solid #aaa;padding:3px 4px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;line-height:1.45;font-size:10px}.print-section th{background:#f1f1f1;font-weight:700}.print-section .print-unit-row td{text-align:right;background:#f7f7f7;font-weight:700}.print-section .print-note{text-align:right}.print-sign{display:flex;justify-content:space-between;margin-top:12px;padding-top:7px;border-top:1px solid #aaa;font-size:9px;break-inside:avoid}}
-
-.action-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.action-group{border:1px solid var(--line);background:#fbfdfb;border-radius:12px;padding:10px;min-width:0}.action-group-title{font-size:11px;font-weight:800;color:#718077;margin:0 0 8px}.action-group .toolbar{display:grid;grid-template-columns:1fr;gap:7px}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group .btn{width:100%;min-height:50px;padding:12px 10px;font-size:16px;font-weight:700;line-height:1.6}.action-group .btn.primary-action{background:var(--green);color:#fff}.utility-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.utility-toolbar .btn{min-height:40px}.utility-toolbar .btn.clear-action{background:#fff5f4;color:#a33b3b;border:1px solid #f2d9d6}.action-status{display:block;margin-top:8px}
-.tool-icon{width:14px;height:14px;flex:0 0 14px;margin-left:5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fixed-tools{position:sticky;top:0;z-index:120;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));align-items:stretch;gap:5px;margin:0 0 10px;padding:6px 8px;border:1px solid #245b3d;border-radius:10px;background:linear-gradient(110deg,#102f20,#17472e 55%,#103522);box-shadow:0 3px 13px #09231535;min-width:0}
-.toolbar-dropdown{position:relative;display:block;min-width:0}.toolbar-dropdown>summary{position:relative;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:center;gap:3px;min-height:52px;padding:5px 3px;cursor:pointer;text-align:center}.toolbar-dropdown>summary::-webkit-details-marker{display:none}.toolbar-dropdown>summary:after{content:"⌄";position:absolute;left:5px;bottom:3px;font-size:10px;line-height:1;color:#c9ead4}
-.toolbar-dropdown-options{position:absolute;top:calc(100% + 6px);right:0;z-index:150;display:grid;grid-template-columns:1fr;gap:6px;min-width:145px;padding:8px;border:1px solid #34764d;border-radius:10px;background:#123522;box-shadow:0 8px 24px #071b10aa}
-.tool-link,.tool-action{width:100%;min-width:0;min-height:42px;padding:5px 3px;font-size:10px;white-space:normal;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:3px;text-decoration:none;border:1px solid #34764d;border-radius:7px;background:#1b5736;color:#e5f7e9;font:700 10px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px #ffffff12;cursor:pointer}.tool-link{background:linear-gradient(#2c8050,#21633e);border-color:#59a976;color:#fff}.tool-action.primary{background:linear-gradient(#62b77b,#368653)!important;border-color:#81d198!important;color:#fff!important}
-.toolbar-drive-actions{display:inline-flex;align-items:center;gap:5px}.toolbar-drive-menu #toolbarDriveActions{display:block!important;position:absolute;top:calc(100% + 6px);right:0;z-index:150;width:min(330px,88vw);padding:8px;border:1px solid #34764d;border-radius:10px;background:#123522;box-shadow:0 8px 24px #071b10aa}.toolbar-drive-menu #driveArchivePanel{display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#e7f6eb}.toolbar-drive-menu #driveArchivePanel .drive-archive-head{display:none!important}.toolbar-drive-menu #driveArchivePanel .drive-archive-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.toolbar-drive-menu #driveArchivePanel .drive-archive-btn{min-height:42px!important}.toolbar-drive-menu #driveArchivePanel .drive-status{display:block!important;grid-column:1/-1!important;margin-top:6px!important}.toolbar-drive-menu #driveProjectList{position:static!important;max-width:100%;max-height:42vh;margin-top:6px}
-@media(max-width:650px){.fixed-tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:6px;z-index:9999!important}.toolbar-dropdown[open]{position:relative;z-index:10000!important}.toolbar-dropdown>summary{min-height:48px;font-size:9px!important;padding:5px 2px}.toolbar-dropdown-options{min-width:135px}.toolbar-drive-menu #toolbarDriveActions{position:absolute!important;z-index:10001!important;width:min(310px,calc(100vw - 24px));max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.tool-link,.tool-action{font-size:9px!important;min-height:42px;padding:5px 3px}.tool-icon{width:14px;height:14px;flex-basis:14px;margin:0}}
-@media print{.fixed-tools{display:none!important}}
-@media(max-width:700px){.action-groups{grid-template-columns:1fr;gap:8px}.action-group .toolbar{grid-template-columns:1fr 1fr}.action-group.output-group .toolbar{grid-template-columns:1fr 1fr}.action-group{padding:9px}.action-group .btn{font-size:15px;min-height:48px;padding:10px 8px}.utility-toolbar .btn{flex:1}}
-
-/* چیدمان نهایی برگه چاپ و PDF */
-@page{size:A4 portrait;margin:8mm 8mm 18mm}
-@media print{
- #printArea{color:#17231b;font-family:Tahoma,Arial,sans-serif}
- .print-project{border-bottom:2px solid #47795a;padding:0 0 8px;margin:0 0 12px}
- .print-project h2{font-size:16px;letter-spacing:0;margin:0 0 7px;color:#1f4932}
- .print-project-meta{font-size:10px;line-height:1.9;color:#3e4b42}
- .print-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;font-size:9px;line-height:1.55;color:#26382d}
- .print-project-grid>div{display:flex;gap:4px;min-width:0;align-items:flex-start;border-bottom:1px dotted #c4cec6;padding:2px 0}
- .print-project-grid b{flex:0 0 auto;color:#526357;font-weight:800}
- .print-project-grid span{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
- .print-project-grid .print-project-wide{grid-column:span 2}
- .print-section-title-row{break-after:avoid!important;page-break-after:avoid!important}
- .print-section-title-row th{background:#edf3ee!important;color:#244b34!important;text-align:right!important;font-size:10px!important;padding:6px 8px!important;border-right:3px solid #39815a!important}
- .print-section-start{display:table-row-group!important;break-inside:avoid!important;page-break-inside:avoid!important}
- .print-section-start>tr{break-inside:avoid!important;page-break-inside:avoid!important}
- .print-section-start .print-section-title-row{break-after:avoid!important;page-break-after:avoid!important}
- .print-tape-summary{display:block!important;visibility:visible!important;min-height:12mm;padding:3mm!important;font-size:10px!important;line-height:2!important;border:1px solid #66736a!important;background:#fff!important;color:#17231b!important}
- .front-tape-report{break-inside:avoid-page!important;page-break-inside:avoid!important}
- .print-section{margin:0 0 13px;break-inside:auto;page-break-inside:auto}
- .print-section h3{font-size:11px;margin:0 0 6px;padding:7px 9px;background:#edf3ee!important;color:#244b34;border:1px solid #cbd9ce;border-right:4px solid #39815a;border-radius:3px;break-after:avoid-page;page-break-after:avoid}
- .print-section table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9px;direction:rtl}
- .print-section-start-keep{display:block!important;break-inside:avoid!important;page-break-inside:avoid!important}
- .print-section-start-title{display:block;background:#edf3ee!important;color:#244b34!important;text-align:right;font-size:10px;font-weight:800;padding:6px 8px;border:1px solid #c5cec7;border-right:3px solid #39815a;margin:0}
- .print-start-row{display:grid;grid-template-columns:repeat(var(--print-cols),minmax(0,1fr));direction:rtl;break-inside:avoid!important;page-break-inside:avoid!important}
- .print-start-cell{min-width:0;border:1px solid #c5cec7;border-top:0;padding:6px 5px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;line-height:1.6;font-size:9px}
- .print-start-head .print-start-cell{background:#e8eee9!important;color:#263e2e;font-weight:800;border-bottom:2px solid #9daf9f}
- .print-start-row .print-note{text-align:right}
- .print-start-cell svg{width:58px;height:32px;vertical-align:middle}
- .print-section-rest{display:block!important;break-inside:auto!important;page-break-inside:auto!important}
- .print-section-rest .print-start-row{display:grid!important;grid-template-columns:repeat(var(--print-cols),minmax(0,1fr));break-inside:avoid!important;page-break-inside:avoid!important;margin:0}
- .print-section-rest .print-start-unit-row{break-after:avoid!important;page-break-after:avoid!important}
- .print-section-rest .print-start-cell{display:block!important}
- .print-section-rest .print-start-unit-row .print-start-cell{grid-column:1 / -1!important;text-align:right;background:#eaf2ec!important;color:#24563a;font-weight:800}
- .print-section thead{display:table-header-group}
- .print-section tr{break-inside:avoid;page-break-inside:avoid}
- .print-section th,.print-section td{border:1px solid #c5cec7;padding:6px 7px;text-align:center;vertical-align:middle;overflow-wrap:anywhere;line-height:1.6;font-size:9px}
- .print-section th{background:#e8eee9!important;color:#263e2e;font-weight:800;border-bottom:2px solid #9daf9f}
- .print-section tbody tr:nth-child(even):not(.print-unit-row) td{background:#fafcfb}
- .print-section .print-unit-row{break-after:avoid;page-break-after:avoid}
- .print-section .print-unit-row td{text-align:right;background:#eaf2ec!important;color:#24563a;font-weight:800;border-top:1.5px solid #9bb6a2;border-bottom:1px solid #bdcfc1;padding:6px 9px}
- .print-section .print-note{text-align:right}
- .print-section td:nth-child(1),.print-section td:nth-child(2),.print-section td:nth-child(3){font-variant-numeric:tabular-nums}
- .print-section td svg{width:58px;height:32px;vertical-align:middle}
- .print-edge-variants{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
- .print-edge-variant{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:42px}
- .print-edge-qty{font-size:8px;font-weight:800;line-height:1.2;color:#111}
- .print-edge-variant .edge-svg{width:48px!important;height:31px!important}
- .print-sign{display:flex;justify-content:space-between;gap:30px;margin-top:16px;padding:10px 4px 0;border-top:1px solid #9eaaa1;font-size:10px;break-inside:avoid}
-}
-
-
-/* هویت بصری مستقل بخش درب و نما */
-@media screen{
- body{background:radial-gradient(ellipse at 12% 4%,#dcefe4 0,transparent 34%),linear-gradient(145deg,#edf4ef 0%,#f7f5ed 52%,#e8f0eb 100%);background-attachment:fixed}
- .app{max-width:1280px}
- .top{position:relative;overflow:hidden;background:linear-gradient(118deg,#10251d 0%,#174b35 58%,#23764e 100%);border:1px solid #347a55;box-shadow:0 10px 28px #153d2a24;padding:23px 22px;min-height:104px}
- .top:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff20;border-radius:50%;left:-55px;top:-130px;box-shadow:0 0 0 22px #ffffff08,0 0 0 48px #ffffff06;pointer-events:none}
- .brand{letter-spacing:1.3px;text-shadow:0 2px 12px #0005}
- .brand span{color:#8ce0ae}
- .sub{color:#d1e5d8}
- .tag{background:#ffffff12;border-color:#82bd99;color:#e3f7e9}
- .app>.card{position:relative;border-radius:17px;border:1px solid #d6e4da;box-shadow:0 5px 18px #183b280b;overflow:hidden}
- .app>section.card:before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:#4a9b6c}
- .app>section.card:nth-of-type(2){background:linear-gradient(120deg,#f8fcf8,#edf6ef)}
- .app>section.card:nth-of-type(3){background:linear-gradient(125deg,#f2faf4,#e5f3e9);border-color:#c8e1d0}
- .app>section.card:nth-of-type(4){background:linear-gradient(125deg,#fffaf1,#f8f0e2);border-color:#eadfc9}
- .app>section.card:nth-of-type(5){background:linear-gradient(125deg,#f4f7fc,#eaf0f8);border-color:#d6e0ef}
- .app>section.card:nth-of-type(6){background:linear-gradient(125deg,#f7f4fb,#eeeaf6);border-color:#dfd7ed}
- .app>section.card:nth-of-type(7){background:linear-gradient(125deg,#f7faf8,#eaf1ed)}
- .section-title{display:flex;align-items:center;gap:9px;color:#183f2c}
- .app>section.card:nth-of-type(3) .section-title{color:#17643e}
- .app>section.card:nth-of-type(4) .section-title{color:#85602b}
- .app>section.card:nth-of-type(5) .section-title{color:#3f5d86}
- .app>section.card:nth-of-type(6) .section-title{color:#665184}
- .table-wrap{border-color:#cfddd3;box-shadow:0 3px 12px #173c270b}
- thead th{background:#dfeee4;color:#214d34;border-bottom-color:#bfd7c7}
- .group-row td{background:#d9ecdf!important;border-right-color:#278451;color:#1b5837}
- .btn{box-shadow:0 2px 6px #143d2815}
- .btn.secondary{background:#dceee2;color:#1d6842;border:1px solid #c5dfce}
- .btn.back{background:linear-gradient(110deg,#167446,#26945b);border-color:#12633b}
- .hint{background:#eaf5ed;border-color:#d0e6d6}
- .pill{background:#d9eee0;color:#1b6940}
- .toolbar .btn.light{background:#edf1ee}
- @media(max-width:700px){
-  .top{padding:18px 15px;min-height:92px;border-radius:16px}
-  .app>section.card{border-radius:14px}
- }
-}
-
-
-/* افزایش خوانایی محتوای جدول‌های قطعات در صفحه */
-@media screen{
- table{font-size:14px!important}
- thead th{font-size:14px!important;line-height:1.6;padding:14px 9px!important}
- tbody td{font-size:14px!important;line-height:1.6;padding:11px 8px!important}
- td input,td select{font-size:14px!important;min-height:42px!important;padding:9px 8px!important}
- td .qty{font-size:15px!important;font-weight:800}
- .group-name{font-size:15px!important}
- .group-count{font-size:13px!important}
- .row-actions .iconbtn{font-size:13px!important;min-height:36px;padding:8px 11px}
- .shape-cell{min-width:125px!important}
- .edge-svg{width:108px!important;height:68px!important}
- .edge-svg .edge-base{stroke-width:1.5}
- .edge-svg .edge-band{stroke-width:5.5}
- .edge-svg .edge-groove{stroke-width:2.2}
- .edge-svg .edge-f{font-size:13px!important;stroke-width:2.5px}
-}
-@media screen and (max-width:700px){
- thead th{font-size:13px!important}
- tbody td{font-size:13px!important}
- td input,td select{font-size:13px!important;min-height:40px!important}
- .edge-svg{width:96px!important;height:62px!important}
-}
-/* آمار رنگ و ابعاد؛ فشرده و هماهنگ با جدول یراق‌آلات */
-@media screen{.color-stats-card{padding:11px 12px!important;margin-top:10px!important;background:#fbfdfb!important;border-color:#dce8df!important}.color-stats-card:before{background:#238553!important}.color-stats-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.color-stats-head .section-title{font-size:14px;margin:0;color:var(--deep)}.color-stats-head .muted{font-size:10px}.color-stats-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px}.color-stat-group{min-width:0;padding:8px;border:1px solid #e1e9e3;border-radius:10px;background:#fff}.color-stat-group-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:5px}.color-stat-name{font-size:12px;font-weight:800;color:#28563a;overflow-wrap:anywhere}.color-stat-total{font-size:10px;color:#68776d;white-space:nowrap}.color-stat-total b{font-size:13px;color:#17683f}.color-stat-table{width:100%;min-width:0;border-collapse:collapse}.color-stat-table th,.color-stat-table td{padding:4px 5px;border-bottom:1px solid #edf1ee;font-size:10px;line-height:1.45;text-align:right}.color-stat-table th{background:#f5f8f6;color:#68776d;font-weight:700}.color-stat-table th:last-child,.color-stat-table td:last-child{text-align:center;width:22%}.color-stats-empty{font-size:11px;color:#718077;padding:5px}@media(max-width:700px){.color-stats-card{padding:10px!important}.color-stats-head{align-items:flex-start;flex-direction:column;gap:2px}.color-stats-list{grid-template-columns:1fr}.color-stat-group{padding:7px}}}
-@media print{.color-stats-card{display:none!important}.print-color-stats{margin-top:10px;break-inside:auto;page-break-inside:auto}.print-color-stats h3{font-size:11px;margin:0 0 5px;padding:5px 7px;background:#edf3ee!important;color:#244b34;border:1px solid #cbd9ce;border-right:3px solid #39815a}.print-color-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.print-color-group{border:1px solid #888;padding:5px;break-inside:avoid;page-break-inside:avoid}.print-color-group-head{display:flex;justify-content:space-between;gap:6px;font-size:9px;font-weight:800;margin-bottom:3px}.print-color-group table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8px}.print-color-group th,.print-color-group td{border:1px solid #aaa;padding:3px 4px;text-align:right}.print-color-group th{background:#eee!important}.print-color-group th:last-child,.print-color-group td:last-child{text-align:center;width:22%}.print-color-empty{font-size:8px;color:#555}}
-/* افزایش یکپارچه اندازه و وضوح تمام نوشته‌های صفحه در نمایشگر */
-@media screen{
- body{font-size:16px!important;line-height:1.75!important}
- .app{font-size:16px!important}
- .top{padding:22px 24px!important}
- .brand{font-size:27px!important}
- .sub{font-size:15px!important;line-height:1.7!important}
- .tag{font-size:14px!important;padding:9px 13px!important}
- .card{padding:19px!important}
- .section-title{font-size:19px!important;line-height:1.6!important;margin-bottom:14px!important}
- .muted,.small{font-size:14px!important;line-height:1.8!important}
- .field label,.meta label{font-size:14px!important;margin-bottom:7px!important}
- .field input,.meta input{font-size:15px!important;min-height:44px!important;padding:10px 12px!important}
- .btn{font-size:15px!important;line-height:1.5!important;min-height:46px!important;padding:11px 16px!important;font-weight:800!important}
- .btn.back{font-size:16px!important;min-height:50px!important}
- .iconbtn,.review-ok{font-size:14px!important;min-height:38px!important;padding:8px 11px!important;font-weight:800!important}
- .hint,.warning{font-size:14px!important;line-height:1.9!important;padding:12px 14px!important}
- .pill,.count,.unit-label{font-size:14px!important}
- .group-name{font-size:16px!important}
- .group-count{font-size:14px!important}
- .action-group-title{font-size:15px!important}
- .action-status{font-size:14px!important}
- .utility-toolbar{gap:10px!important}
- .toolbar,.actions{gap:10px!important}
-}
-@media screen and (max-width:700px){
- .app{padding:10px!important}
- .top{padding:17px!important}
- .brand{font-size:23px!important}
- .sub{font-size:13px!important}
- .tag{font-size:12px!important}
- .card{padding:14px!important}
- .section-title{font-size:17px!important}
- .muted,.small,.hint,.warning{font-size:13px!important}
- .btn{font-size:14px!important;min-height:44px!important;padding:10px 12px!important}
- .field label,.meta label{font-size:13px!important}
- .field input,.meta input{font-size:14px!important}
- .iconbtn,.review-ok{font-size:13px!important}
-}
-
-
-@media print{.print-quote{position:fixed;left:0;right:0;bottom:0;z-index:999;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:2mm 0 0;background:#fff;border-top:1px solid #8eaa96;color:#315b40;text-align:center;font-size:9px;line-height:1.8;break-inside:avoid;page-break-inside:avoid}.print-quote-mark{color:#399363;font-size:12px}.print-quote-brand{font-size:8px;color:#71877a;white-space:nowrap}}
-@media print{.front-final-report-start-keep{display:block!important;break-inside:avoid!important;page-break-inside:avoid!important}.front-final-report{margin-top:5mm;padding:4mm;border:1.2px solid #718477;break-inside:auto;page-break-inside:auto}.front-final-report-title{font-size:13px;margin:0 0 3mm;padding:2mm 3mm;background:#edf3ee!important;color:#244b34;border:1px solid #cbd9ce;border-right:3px solid #39815a}.front-final-report .print-color-stats{margin:0 0 3mm;padding:2.5mm;border:1px solid #aab8ad}.front-final-report .print-color-stats h3{margin-top:0}.front-final-report .front-tape-report{margin:0;padding:0;border:1px solid #aab8ad;break-inside:auto}.front-final-report .front-tape-report h3{margin:0;border:0;border-bottom:1px solid #cbd9ce}.front-final-report .print-tape-summary{padding:2.5mm;font-size:10px;line-height:1.8}.front-final-report .print-color-group{break-inside:avoid;page-break-inside:avoid}}
-
-/* تنظیم نهایی اندازه نوشته‌ها: جدول‌ها کمی جمع‌وجورتر، جمله چاپی خواناتر */
-@media screen{
- body,.app{font-size:14px!important}
- .brand{font-size:24px!important}
- .sub{font-size:13px!important}
- .tag{font-size:12px!important}
- .section-title{font-size:17px!important}
- .muted,.small,.field label,.meta label{font-size:12px!important}
- .field input,.meta input{font-size:13px!important}
- table{font-size:12px!important}
- thead th{font-size:12px!important;padding:11px 8px!important}
- tbody td{font-size:12px!important;padding:9px 7px!important}
- td input,td select{font-size:12px!important;min-height:38px!important;padding:7px 6px!important}
- td .qty{font-size:13px!important}
- .group-name{font-size:14px!important}
- .group-count{font-size:12px!important}
- .row-actions .iconbtn{font-size:12px!important;min-height:32px;padding:6px 9px}
- .shape-cell{min-width:112px!important}
- .edge-svg{width:96px!important;height:60px!important}
-}
-@media print{
- .print-quote{font-size:13px!important;line-height:2!important;padding:3mm 0 0!important}
- .print-quote-mark{font-size:17px!important}
- .print-quote-brand{font-size:11px!important}
-}
-
-/* اصلاح نهایی خطوط جدول در چاپ کروم */
-@media print{
- #printArea .print-section table{
-  width:100%!important;
-  border-collapse:collapse!important;
-  border-spacing:0!important;
-  border:1px solid #66736a!important;
-  table-layout:fixed!important;
- }
- #printArea .print-section th,
- #printArea .print-section td{
-  border:1px solid #66736a!important;
-  border-style:solid!important;
-  border-width:1px!important;
-  color:#17231b!important;
-  -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important;
-  background-clip:padding-box!important;
- }
- #printArea .print-section th{
-  border-bottom:1.5px solid #536257!important;
- }
- #printArea .print-section .print-unit-row td{
-  border:1px solid #66736a!important;
-  background:#eaf2ec!important;
- }
-}
-
-/* خطوط پرکنتراست و خوانای جدول چاپ */
-@media print{
- #printArea .print-section table{
-  border:1.2pt solid #303030!important;
-  border-collapse:collapse!important;
-  border-spacing:0!important;
- }
- #printArea .print-section th,
- #printArea .print-section td,
- #printArea .print-section .print-unit-row td{
-  border:1.2pt solid #303030!important;
-  border-color:#303030!important;
- }
- #printArea .print-section th{
-  border-bottom:1.5pt solid #202020!important;
- }
-}
-
-/* کاهش مصرف جوهر در ردیف‌های جداکننده چاپ */
-@media print{
- #printArea .print-section .print-unit-row td{
-  background:#fbfdfb!important;
-  -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important;
- }
-}
-
-@media screen{.front-summary-report{border-color:#d6e4da!important;background:#f9fcfa!important}.front-summary-report>.color-stats-head{margin-bottom:10px}.front-report-block{padding:10px 11px;border:1px solid #dce8df;border-radius:11px;background:#fff;margin-top:9px}.front-report-block>h3{font-size:12px;color:#365342;margin:0 0 8px}.front-report-block .front-tape-summary{margin:0;line-height:1.9}.front-report-block .color-stats-list{margin:0}}
-@media(max-width:600px){.front-report-block{padding:9px}}
-
-@media screen{.source-project-header{border-color:#d6e4da!important;background:#f9fcfa!important}.source-project-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.source-project-title .section-title{margin:0}.source-status{font-size:10px;color:var(--muted)}.source-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.source-project-grid>div{min-width:0;padding:9px 11px;border:1px solid #dce8df;border-radius:10px;background:#fff}.source-project-grid>div span{display:block;font-size:10px;color:#68776d;margin-bottom:5px}.source-project-grid>div strong{display:block;font-size:12px;color:var(--deep);font-weight:800;overflow-wrap:anywhere;white-space:pre-wrap}.source-project-address{grid-column:1/-1}}
-@media(max-width:600px){.source-project-grid{grid-template-columns:1fr}.source-project-address{grid-column:auto}.source-project-title{align-items:flex-start;flex-direction:column}}
-
-
-/* نمایش قابل اتکای شکل‌های وضعیت لبه در سلول‌های تبدیل‌شده چاپ */
-@media print{
- #printArea .print-start-cell .print-edge-variants{
-  display:inline-block!important;
-  white-space:nowrap!important;
-  width:auto!important;
-  max-width:100%!important;
-  vertical-align:middle!important;
- }
- #printArea .print-start-cell .print-edge-variant{
-  display:inline-block!important;
-  vertical-align:middle!important;
-  text-align:center!important;
-  margin:0 2px!important;
-  min-width:42px!important;
- }
- #printArea .print-start-cell .print-edge-variant .print-edge-qty{
-  display:block!important;
-  line-height:12px!important;
- }
- #printArea .print-start-cell .print-edge-variant svg.edge-svg{
-  display:block!important;
-  width:48px!important;
-  height:31px!important;
-  visibility:visible!important;
- }
-}
-
-/* تثبیت نمایش شکل چند وضعیت لبه در ردیف‌های چاپی */
-@media print{
- #printArea .print-edge-variants{
-  display:flex!important;
-  flex-direction:row!important;
-  flex-wrap:nowrap!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:4px!important;
-  width:100%!important;
-  min-width:0!important;
- }
- #printArea .print-edge-variant{
-  display:inline-flex!important;
-  flex:0 0 auto!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  min-width:0!important;
- }
- #printArea .print-edge-variant svg.edge-svg{
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  width:42px!important;
-  height:28px!important;
-  max-width:none!important;
-  overflow:visible!important;
- }
- #printArea .print-edge-qty{display:block!important;visibility:visible!important}
-}
-</style><link rel="manifest" href="./manifest.json">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="192x192" href="./zibasazan-icon-192.png">
-</head>
-<body><main class="app">
-<header class="top"><div><div class="brand">ZIBA<span>SAZAN</span></div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div><span id="lastSavedTime" class="last-saved-time">آخرین ذخیره: —</span></header>
-<nav class="fixed-tools noprint" aria-label="نوار ابزار سریع">
-<details class="toolbar-dropdown toolbar-drive-menu"><summary class="tool-action"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z M3 7V5h7l2 2"/></svg>گوگل درایو</summary><span id="toolbarDriveActions" class="toolbar-drive-actions"></span></details>
-<details class="toolbar-dropdown"><summary class="tool-action"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M7 7h10M7 11h4m2 0h4M7 15l3-2 3 2 4-2"/></svg>اسمارت کات</summary><div class="toolbar-dropdown-options"><button class="tool-action" type="button" onclick="exportCSV()">MDF 16</button></div></details>
-<details class="toolbar-dropdown"><summary class="tool-action"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z M14 4v5h5 M8 14h8M8 17h8"/></svg>ورود و ذخیره فایل</summary><div class="toolbar-dropdown-options"><button class="tool-action" id="importProject" type="button">ورود فایل</button><button class="tool-action" id="exportProject" type="button">ذخیره فایل</button><input id="projectFile" type="file" accept=".json,application/json" style="display:none"></div></details>
-<button class="tool-action" id="frontUndoBtn" type="button" onclick="undoFronts()" disabled title="واگرد">↶ واگرد</button>
-<button class="tool-action" id="frontRedoBtn" type="button" onclick="redoFronts()" disabled title="ازنو">↷ ازنو</button>
-<button class="tool-action" type="button" onclick="printFronts()">چاپ</button><button class="tool-action primary" id="saveLocal" type="button">ذخیره در مرورگر</button><button class="tool-action" id="loadLocal" type="button">بازیابی از مرورگر</button><button class="tool-action" type="button" onclick="importFromBody()">به‌روزرسانی سربرگ و یونیت‌ها</button><button class="tool-action" type="button" onclick="clearFrontsPage()">پاکسازی صفحه</button><a class="tool-link" href="index.html?restoreUnits=1" onclick="try{sessionStorage.setItem('zibasazan_return_to_units_v1','1')}catch(e){}">بازگشت به بخش یونیت‌ها</a>
-</nav>
-<section class="card source-project-header" id="sourceProjectHeader">
-<div class="source-project-title"><h2 class="section-title">مشخصات پروژه</h2><span id="sourceStatus" class="source-status">در انتظار دریافت سربرگ از بخش یونیت‌ها</span></div>
-<div class="source-project-grid">
-<div><span>نام پروژه</span><strong id="projectHeaderName">—</strong></div>
-<div><span>تاریخ</span><strong id="projectHeaderDate">—</strong></div>
-<div><span>نام کارفرما</span><strong id="projectHeaderCustomer">—</strong></div>
-<div class="source-project-address"><span>آدرس پروژه</span><strong id="projectHeaderAddress">—</strong></div>
-<div><span>نوع پروژه</span><strong id="projectHeaderType">—</strong></div>
-<div><span>نوع و رنگ MDF بدنه</span><strong id="projectHeaderBodyType">—</strong></div>
-<div><span>درب و نما</span><strong id="projectHeaderFrontMaterials">—</strong></div>
-<div><span>نصاب / گروه اجرا</span><strong id="projectHeaderInstaller">—</strong></div>
-</div>
-<input type="hidden" id="project"><input type="hidden" id="customer">
-</section>
-
+</section><div id="headerReviewWarnings"></div>
 
 <section class="card"><div class="foot"><div><h2 class="section-title" style="margin-bottom:4px">۱. درب‌ها و نماها</h2><div class="muted">قطعات هر یونیت زیر نام همان یونیت قرار می‌گیرند. برای افزودن قطعه، مشخصات قطعه قبلی همان یونیت کپی می‌شود.</div></div><div class="toolbar"><button class="btn dark" onclick="addUnit()">＋ افزودن یونیت جدید</button></div></div>
 
@@ -551,8 +115,70 @@ if(unitType==='ایستاده'&&u.customName==='ایستاده معمولی'&&['
  else if(door==='داشبوردی')out.push(freshPart(u.name,{unit:u.name,sourceUnitId,desc:unitType,note:incomingDoor,edges:bandAll(),origin:'body',sourceKey:sourceUnitId+'|'+door+'|0'}));
  return out;
 }
+let pendingReviewItems=[],reviewItemSequence=0;
+function reviewDisplayValue(value){
+ if(Array.isArray(value))return value.map(x=>x.description||[x.type,x.color].filter(Boolean).join(' ')).filter(Boolean).join('، ')||'—';
+ if(value===undefined||value===null||value==='')return '—';
+ if(typeof value==='object')return JSON.stringify(value);
+ return String(value);
+}
+function addReviewItem(item){item.id=++reviewItemSequence;pendingReviewItems.push(item)}
+function reviewCardHTML(item){
+ return '<div class="sync-review-item"><div class="sync-review-title">'+esc(item.title)+'</div><div class="sync-review-message">'+esc(item.message||'')+'</div><div class="sync-review-values"><span><b>فعلی:</b> '+esc(reviewDisplayValue(item.current))+'</span><span><b>پیشنهادی:</b> '+esc(reviewDisplayValue(item.proposed))+'</span></div><div class="sync-review-actions"><button type="button" class="btn sync-review-accept" onclick="applyReviewItem('+item.id+')">تأیید و اعمال</button><button type="button" class="btn sync-review-reject" onclick="rejectReviewItem('+item.id+')">رد تغییر</button></div></div>';
+}
+function renderHeaderReviewWarnings(){
+ const el=$('headerReviewWarnings');if(!el)return;
+ const items=pendingReviewItems.filter(x=>x.scope==='header');
+ el.innerHTML=items.length?'<div class="sync-review-list"><div class="sync-review-list-title">اخطارهای سربرگ؛ هر مورد جداگانه تأیید می‌شود</div>'+items.map(reviewCardHTML).join('')+'</div>':'';
+}
+function renderUnitReviewWarnings(unit){
+ const items=pendingReviewItems.filter(x=>x.scope==='unit'&&String(x.unitName||'')===String(unit||''));
+ return items.length?'<tr class="sync-review-row"><td colspan="9"><div class="sync-review-list">'+items.map(reviewCardHTML).join('')+'</div></td></tr>':'';
+}
+function rejectReviewItem(id){
+ pendingReviewItems=pendingReviewItems.filter(x=>x.id!==id);
+ render();
+}
+function applyReviewItem(id){
+ const item=pendingReviewItems.find(x=>x.id===id);if(!item)return;
+ try{
+  const action=item.action||{};
+  if(action.type==='meta'){
+   updateSourceProjectHeader({...sourceProjectMeta,[action.key]:action.value});
+  }else if(action.type==='unitField'){
+   const unit=sourceUnits.find((u,i)=>unitSourceKey(u,i)===String(action.sourceId));
+   if(!unit)throw Error('یونیت موردنظر پیدا نشد.');
+   unit[action.key]=action.value;
+   if(action.key==='name'){
+    doors.filter(x=>String(x.sourceUnitId||'')===String(action.sourceId)).forEach(x=>x.unit=String(action.value||''));
+   }
+  }else if(action.type==='unitParts'){
+   const unit=sourceUnits.find((u,i)=>unitSourceKey(u,i)===String(action.sourceId));
+   if(!unit)throw Error('یونیت موردنظر پیدا نشد.');
+   unit.parts=JSON.parse(JSON.stringify(action.value||[]));
+  }else if(action.type==='addUnit'){
+   if(!sourceUnits.some((u,i)=>unitSourceKey(u,i)===String(action.sourceId))){
+    sourceUnits.push(JSON.parse(JSON.stringify(action.unit)));
+    (action.generated||[]).forEach(part=>{if(!doors.some(x=>x.sourceKey&&x.sourceKey===part.sourceKey))doors.push({...part,id:Date.now()+Math.random()})});
+   }
+  }else if(action.type==='removeUnit'){
+   sourceUnits=sourceUnits.filter((u,i)=>unitSourceKey(u,i)!==String(action.sourceId));
+   doors=doors.filter(x=>!(x.origin==='body'&&String(x.sourceUnitId||'')===String(action.sourceId)));
+  }else if(action.type==='doorField'){
+   const part=doors.find(x=>x.id===action.doorId);if(!part)throw Error('قطعه موردنظر پیدا نشد.');
+   part[action.key]=action.value;
+  }else if(action.type==='addDoor'){
+   if(!doors.some(x=>x.sourceKey&&x.sourceKey===action.part.sourceKey))doors.push({...action.part,id:Date.now()+Math.random()});
+  }else if(action.type==='removeDoor'){
+   doors=doors.filter(x=>x.id!==action.doorId);
+  }
+  pendingReviewItems=pendingReviewItems.filter(x=>x.id!==id);
+  $('sourceStatus').textContent=sourceUnits.length+' یونیت دریافت‌شده';
+  render();saveDraft();
+ }catch(error){console.error(error);alert('این تغییر اعمال نشد: '+(error.message||error));}
+}
 function importFromBody(){
- // این دکمه فقط بازبینی می‌کند؛ هیچ داده‌ای را وارد، بازنویسی یا ذخیره نمی‌کند.
+ // بررسی‌ها به‌صورت موردی نمایش داده می‌شوند؛ هیچ داده‌ای تا زمان تأیید همان مورد تغییر نمی‌کند.
  const transferRaw=localStorage.getItem(transferKey),draftRaw=localStorage.getItem('zibasazan_cutlist_autodraft_v1');
  if(!transferRaw&&!draftRaw){alert('اطلاعاتی از برنامه بدنه پیدا نشد. ابتدا پروژه را در برنامه یونیت‌ها ذخیره کن.');return}
  try{
@@ -562,48 +188,75 @@ function importFromBody(){
   const incoming=Array.isArray(p.units)?p.units:[],oldUnits=Array.isArray(sourceUnits)?sourceUnits:[];
   const oldById=new Map(oldUnits.map((u,i)=>[unitSourceKey(u,i),u]));
   const newById=new Map(incoming.map((u,i)=>[unitSourceKey(u,i),u]));
-  const lines=[];
-  const metaFields=[['name','نام پروژه'],['date','تاریخ'],['customer','نام کارفرما'],['address','آدرس'],['projectType','نوع پروژه'],['bodyMdfType','نوع MDF بدنه'],['installer','نصاب']];
+  pendingReviewItems=[];reviewItemSequence=0;
+  const metaFields=[['name','نام پروژه'],['date','تاریخ'],['customer','نام کارفرما'],['phone','شماره تماس'],['address','آدرس'],['projectType','نوع پروژه'],['bodyMdfType','نوع و رنگ MDF بدنه'],['installer','نصاب / گروه اجرا'],['frontMaterials','مشخصات درب و نما']];
+  const incomingMeta=p.meta||{};
   metaFields.forEach(([key,label])=>{
-   const before=String(sourceProjectMeta?.[key]||''),after=String(p.meta?.[key]||'');
-   if(before!==after)lines.push('سربرگ: '+label+' در اطلاعات بدنه تغییر کرده است.');
+   const incomingValue=key==='bodyMdfType'?(incomingMeta.bodyMdfColor?[incomingMeta.bodyMdfType,incomingMeta.bodyMdfColor].filter(Boolean).join(' '):(incomingMeta.bodyMdfType||'')):(incomingMeta[key]??(key==='frontMaterials'?[]:''));
+   const currentValue=sourceProjectMeta?.[key]??(key==='frontMaterials'?[]:'');
+   if(JSON.stringify(currentValue)!==JSON.stringify(incomingValue)){
+    addReviewItem({scope:'header',title:'تغییر در سربرگ پروژه: '+label,message:'مقدار این بخش در اطلاعات بدنه تغییر کرده است. فقط با تأیید تو به‌روزرسانی می‌شود.',current:currentValue,proposed:incomingValue,action:{type:'meta',key,value:incomingValue}});
+   }
   });
+  const generatedByUnit=new Map();
   incoming.forEach((u,i)=>{
-   const id=unitSourceKey(u,i),oldU=oldById.get(id);
-   if(!oldU){lines.push('یونیت «'+String(u.name||('U'+(i+1)))+'» جدید است و هنوز در این صفحه ثبت نشده.');return}
-   const fields=[['w','عرض'],['h','ارتفاع'],['d','عمق'],['type','نوع یونیت'],['door','نوع درب'],['name','نام یونیت']];
+   const id=unitSourceKey(u,i),unitName=String(u.name||('U'+(i+1))),oldU=oldById.get(id);
+   const generated=(()=>{
+    const unitDoorParts=isGlassDoorUnit({...u,name:unitName})?[]:calcDoorParts({...u,name:unitName},i);
+    const marked=(u.parts||[]).filter(part=>/نما|رنگی/.test(String(part?.name||''))).map((part,j)=>freshPart(unitName,{unit:unitName,sourceUnitId:id,length:part.length,width:part.width,qty:String(part.qty??1),color:part.color||part.colorCode||'',desc:String(u.type||''),note:'قطعه بدنه: '+String(part.name||''),edges:{...(part.edges||{})},origin:'body',sourceKey:id+'|tagged-part|'+j,bodyPartName:String(part.name||''),bodyPartDescription:String(part.description||'')}));
+    return [...unitDoorParts,...marked];
+   })();
+   generatedByUnit.set(id,generated);
+   if(!oldU){
+    addReviewItem({scope:'unit',unitName,title:'یونیت جدید: '+unitName,message:'این یونیت در اطلاعات بدنه وجود دارد اما هنوز در بخش درب و نما ثبت نشده است.',current:'ثبت نشده',proposed:'افزودن یونیت و قطعات محاسبه‌شده آن',action:{type:'addUnit',sourceId:id,unit:u,generated}});
+    return;
+   }
+   const fields=[['w','عرض کلی'],['h','ارتفاع کلی'],['d','عمق کلی'],['type','نوع یونیت'],['door','نوع درب'],['name','نام یونیت']];
    fields.forEach(([key,label])=>{
-    if(String(oldU[key]??'')!==String(u[key]??''))lines.push('یونیت «'+String(u.name||oldU.name||id)+'»: '+label+' تغییر کرده است (قبلی: '+String(oldU[key]??'—')+'، جدید: '+String(u[key]??'—')+').');
+    if(String(oldU[key]??'')!==String(u[key]??'')){
+     addReviewItem({scope:'unit',unitName:String(oldU.name||unitName),title:'تغییر '+label+' در یونیت «'+String(oldU.name||unitName)+'»',message:'این تغییر فقط در صورت تأیید، در مشخصات همین یونیت اعمال می‌شود؛ قطعات دستی به‌صورت خودکار بازنویسی نمی‌شوند.',current:oldU[key],proposed:u[key],action:{type:'unitField',sourceId:id,key,value:u[key]}});
+    }
    });
    const oldParts=Array.isArray(oldU.parts)?oldU.parts:[],newParts=Array.isArray(u.parts)?u.parts:[];
-   const partKey=x=>[String(x.name||''),String(x.length??''),String(x.width??'')].join('|');
-   const countParts=arr=>{const m=new Map();arr.forEach(x=>{const k=partKey(x);m.set(k,(m.get(k)||0)+Number(x.qty||1))});return m};
-   const a=countParts(oldParts),b=countParts(newParts),keys=new Set([...a.keys(),...b.keys()]);
-   keys.forEach(k=>{if((a.get(k)||0)!==(b.get(k)||0)){const label=(newParts.find(x=>partKey(x)===k)||oldParts.find(x=>partKey(x)===k)||{}).name||'قطعه';lines.push('یونیت «'+String(u.name||id)+'»: تعداد قطعه «'+label+'» از '+(a.get(k)||0)+' به '+(b.get(k)||0)+' تغییر کرده است.');}});
+   if(JSON.stringify(oldParts)!==JSON.stringify(newParts)){
+    const summarize=arr=>arr.length?arr.map(x=>String(x.name||'قطعه')+' ('+String(x.qty??1)+' عدد، '+String(x.length??'—')+' × '+String(x.width??'—')+')').join('؛ '):'بدون قطعه';
+    addReviewItem({scope:'unit',unitName:String(oldU.name||unitName),title:'تغییر قطعات بدنه یونیت «'+String(oldU.name||unitName)+'»',message:'فهرست قطعات بدنه این یونیت تغییر کرده است. تأیید این مورد فقط فهرست قطعات بدنه را به‌روز می‌کند.',current:summarize(oldParts),proposed:summarize(newParts),action:{type:'unitParts',sourceId:id,value:newParts}});
+   }
   });
-  oldUnits.forEach((u,i)=>{if(!newById.has(unitSourceKey(u,i)))lines.push('یونیت «'+String(u.name||unitSourceKey(u,i))+'» در اطلاعات فعلی بدنه وجود ندارد؛ حذف‌شدن آن را بررسی کن.')});
-  const generated=incoming.flatMap((u,i)=>{
-   const unitName=u.name||('U'+(u.unitNo||i+1)),sourceUnitId=unitSourceKey(u,i);
-   const doorParts=isGlassDoorUnit({...u,name:unitName})?[]:calcDoorParts({...u,name:unitName},i);
-   const marked=(u.parts||[]).filter(part=>/نما|رنگی/.test(String(part?.name||''))).map((part,j)=>freshPart(unitName,{unit:unitName,sourceUnitId,length:part.length,width:part.width,qty:String(part.qty??1),color:part.color||part.colorCode||'',desc:String(u.type||''),note:'قطعه بدنه: '+String(part.name||''),edges:{...(part.edges||{})},origin:'body',sourceKey:sourceUnitId+'|tagged-part|'+j,bodyPartName:String(part.name||''),bodyPartDescription:String(part.description||'')}));
-   return [...doorParts,...marked];
+  oldUnits.forEach((u,i)=>{
+   const id=unitSourceKey(u,i);
+   if(!newById.has(id))addReviewItem({scope:'unit',unitName:String(u.name||id),title:'حذف یونیت «'+String(u.name||id)+'»',message:'این یونیت دیگر در اطلاعات فعلی بدنه وجود ندارد. با تأیید، فقط اطلاعات همین یونیت و قطعات منتقل‌شده از بدنه حذف می‌شوند.',current:'یونیت موجود است',proposed:'حذف یونیت از بخش درب و نما',action:{type:'removeUnit',sourceId:id}});
   });
+  const generated=incoming.flatMap((u,i)=>generatedByUnit.get(unitSourceKey(u,i))||[]);
   const actualByKey=new Map((doors||[]).filter(x=>x.origin==='body'&&x.sourceKey).map(x=>[x.sourceKey,x]));
   generated.forEach(expected=>{
    const actual=actualByKey.get(expected.sourceKey);
-   if(!actual){lines.push('یونیت «'+expected.unit+'»: قطعه مورد انتظار «'+(expected.note||expected.sourceKey)+'» در جدول درب و نما وجود ندارد.');return}
-   ['qty','length','width'].forEach(key=>{
-    const a=Number(actual[key]||0),b=Number(expected[key]||0);
-    if(a!==b)lines.push('یونیت «'+expected.unit+'» / «'+(expected.note||'قطعه')+'»: '+({qty:'تعداد',length:'طول',width:'عرض'}[key])+' فعلی '+a+' است؛ مقدار مورد انتظار '+b+' است. مقدار فعلی دست‌نخورده می‌ماند.');
+   if(!actual){
+    addReviewItem({scope:'unit',unitName:String(expected.unit||'بدون نام'),title:'قطعه جدید برای یونیت «'+String(expected.unit||'بدون نام')+'»',message:'قطعه مورد انتظار در جدول درب و نما وجود ندارد. با تأیید، فقط همین قطعه اضافه می‌شود.',current:'قطعه ثبت نشده',proposed:(expected.note||'قطعه')+' — '+reviewDisplayValue(expected.length)+' × '+reviewDisplayValue(expected.width)+'، تعداد '+reviewDisplayValue(expected.qty),action:{type:'addDoor',part:expected}});
+    return;
+   }
+   [['qty','تعداد'],['length','طول'],['width','عرض']].forEach(([key,label])=>{
+    const current=Number(actual[key]||0),proposed=Number(expected[key]||0),difference=Math.abs(current-proposed);
+    // بادخور دستی: اختلاف حداکثر ۲ میلی‌متر (۰٫۲ سانتی‌متر) نادیده گرفته می‌شود.
+    if(key!=='qty'&&difference<=0.2000001)return;
+    if(current!==proposed){
+     addReviewItem({scope:'unit',unitName:String(expected.unit||actual.unit||'بدون نام'),title:'مغایرت '+label+' قطعه «'+String(expected.note||expected.sourceKey)+'» در یونیت «'+String(expected.unit||actual.unit||'بدون نام')+'»',message:key==='qty'?'تعداد قطعه با محاسبه فعلی بدنه متفاوت است.':'اختلاف اندازه بیشتر از ۲ میلی‌متر است؛ مقدار دستی تا زمان تأیید تو حفظ می‌شود.',current:actual[key],proposed:expected[key],action:{type:'doorField',doorId:actual.id,key,value:expected[key]}});
+    }
    });
   });
-  (doors||[]).filter(x=>x.origin==='body'&&x.sourceKey&&!generated.some(g=>g.sourceKey===x.sourceKey)).forEach(x=>lines.push('قطعه «'+(x.note||x.unit||'بدون نام')+'» از یونیت «'+(x.unit||'—')+'» دیگر در خروجی محاسبه‌شده بدنه وجود ندارد؛ حذف یا تغییر آن را بررسی کن.'));
-  const unique=[...new Set(lines)];
-  if(!unique.length){alert('بررسی انجام شد؛ مغایرتی بین سربرگ، یونیت‌ها و قطعات منتقل‌شده پیدا نشد. هیچ اطلاعاتی تغییر نکرد.');return}
-  const shown=unique.slice(0,35);
-  alert('گزارش بررسی سربرگ و یونیت‌ها ('+unique.length+' مورد)\n\n'+shown.map((x,i)=>(i+1)+'. '+x).join('\n')+(unique.length>shown.length?'\n\n... و '+(unique.length-shown.length)+' مورد دیگر.':'')+'\n\nهیچ تغییری در سربرگ، یونیت‌ها، تعدادها، ابعاد یا قطعات اعمال نشد.');
- }catch(e){console.error(e);alert('اطلاعات انتقال‌یافته معتبر نیست؛ هیچ تغییری اعمال نشد.')}
+  (doors||[]).filter(x=>x.origin==='body'&&x.sourceKey&&!generated.some(g=>g.sourceKey===x.sourceKey)).forEach(part=>{
+   addReviewItem({scope:'unit',unitName:String(part.unit||'بدون نام'),title:'قطعه اضافی در یونیت «'+String(part.unit||'بدون نام')+'»',message:'این قطعه دیگر در محاسبه فعلی بدنه وجود ندارد. اگر قطعه را دستی نگه می‌داری، «رد تغییر» را بزن.',current:(part.note||'قطعه')+' — '+String(part.length||'—')+' × '+String(part.width||'—')+'، تعداد '+String(part.qty||1),proposed:'حذف قطعه منتقل‌شده از بدنه',action:{type:'removeDoor',doorId:part.id}});
+  });
+  if(!pendingReviewItems.length){
+   render();
+   alert('بررسی انجام شد؛ مغایرتی برای تأیید پیدا نشد. اختلاف اندازه قطعات تا ۲ میلی‌متر نیز طبق قانون بادخور نادیده گرفته می‌شود.');
+   return;
+  }
+  $('sourceStatus').textContent='برای '+pendingReviewItems.length+' مورد، تأیید لازم است';
+  render();
+ }catch(e){console.error(e);alert('بررسی اطلاعات انجام نشد؛ هیچ تغییری اعمال نشد. خطا: '+(e.message||e))}
 }
+
 function printEdgeGraphic(r){
  const e=r.edges||{},L=Math.max(1,Number(r.length)||1),W=Math.max(1,Number(r.width)||1),scale=Math.min(48/L,28/W),rw=Math.max(14,L*scale),rh=Math.max(10,W*scale),x=(76-rw)/2,y=(48-rh)/2;
  const sides={top:'M'+x+' '+y+' H'+(x+rw),bottom:'M'+x+' '+(y+rh)+' H'+(x+rw),left:'M'+x+' '+y+' V'+(y+rh),right:'M'+(x+rw)+' '+y+' V'+(y+rh)};
@@ -660,7 +313,7 @@ function saveDraft(){try{recordFrontHistory();const d={project:$('project').valu
 function loadDraft(){try{const d=JSON.parse(localStorage.getItem(draftKey)||'null');if(d){updateSourceProjectHeader(d.meta||{name:d.project||'',date:'',address:''});doors=d.doors||[];handles=d.handles||[];plinths=d.plinths||[];independent=d.independent||[];sourceUnits=d.sourceUnits||[];$('sourceStatus').textContent=sourceUnits.length+' یونیت دریافت‌شده';}}catch(e){}}
 function doorReviewInput(r,k){const marked=!!r.reviewFields?.[k];return '<span class="review-wrap"><input type="number" step=".1" value="'+esc(r[k])+'" '+(marked?'class="needs-review"':'')+' oninput="editDoor('+r.id+',\''+k+'\',this.value)">'+(marked?'<button class="review-ok" title="بررسی شد" onclick="clearReview(\'door\','+r.id+',\''+k+'\')">✓</button>':'')+'</span>'}
 function getUnitDimensionsLabel(unit,parts){const sourceId=parts.find(r=>r.sourceUnitId)?.sourceUnitId;const source=sourceId!=null?sourceUnits.find((u,i)=>unitSourceKey(u,i)===String(sourceId)):sourceUnits.find(u=>String(u.name||'')===String(unit));if(!source)return '';const w=Number(source.w),h=Number(source.h),d=Number(source.d);if(![w,h,d].every(Number.isFinite)||!w||!h||!d)return '';return fa(w)+' × '+fa(h)+' × '+fa(d)+' سانتی‌متر'}
-function renderDoor(){const body=$('doorRows'),groups=[...new Set(doors.map(r=>r.unit||'بدون نام'))];body.innerHTML=groups.map(unit=>{const parts=doors.filter(r=>r.unit===unit),dimensions=getUnitDimensionsLabel(unit,parts);return '<tr class="group-row"><td colspan="9"><div class="group-head"><div><span class="group-name">'+esc(unit)+'</span>'+(dimensions?'<span class="unit-dimensions">ابعاد کلی: '+dimensions+'</span>':'')+'</div><button class="btn secondary" onclick="addPartToUnit(\''+esc(unit)+'\')">＋ افزودن قطعه به همین یونیت</button></div></td></tr>'+parts.map(r=>'<tr data-row-id="'+r.id+'"><td><span class="review-wrap"><input class="unit '+(r.reviewFields?.unit?'needs-review':'')+'" value="'+esc(r.unit)+'" onchange="editDoor('+r.id+',\'unit\',this.value)">'+(r.reviewFields?.unit?'<button class="review-ok" title="بررسی شد" onclick="clearReview(\'door\','+r.id+',\'unit\')">✓</button>':'')+'</span></td><td>'+doorReviewInput(r,'length')+'</td><td>'+doorReviewInput(r,'width')+'</td><td><input class="qty" type="number" min="1" value="'+esc(r.qty)+'" onchange="editDoor('+r.id+',\'qty\',this.value)"></td><td class="shape-cell">'+edgeUI(r,'door')+'</td><td><input value="'+esc(r.color)+'" placeholder="کد رنگ" onchange="editDoor('+r.id+',\'color\',this.value)"></td><td><select class="desc" onchange="editDoor('+r.id+',\'desc\',this.value)"><option value="">انتخاب</option>'+types.map(t=>'<option '+(r.desc===t?'selected':'')+'>'+t+'</option>').join('')+'</select></td><td><input class="note" value="'+esc(r.note)+'" placeholder="توضیحات..." onchange="editDoor('+r.id+',\'note\',this.value)"></td><td><div class="row-actions"><button class="iconbtn" onclick="duplicateDoor('+r.id+')">کپی</button><button class="iconbtn del" onclick="removeDoor('+r.id+')">×</button></div></td></tr>').join('')}).join('');$('doorTotal').textContent=fa(doors.length)}
+function renderDoor(){const body=$('doorRows'),groups=[...new Set([...doors.map(r=>r.unit||'بدون نام'),...pendingReviewItems.filter(x=>x.scope==='unit').map(x=>x.unitName||'')].filter(Boolean))];body.innerHTML=groups.map(unit=>{const parts=doors.filter(r=>r.unit===unit),dimensions=getUnitDimensionsLabel(unit,parts);return '<tr class="group-row"><td colspan="9"><div class="group-head"><div><span class="group-name">'+esc(unit)+'</span>'+(dimensions?'<span class="unit-dimensions">ابعاد کلی: '+dimensions+'</span>':'')+'</div><button class="btn secondary" onclick="addPartToUnit(\''+esc(unit)+'\')">＋ افزودن قطعه به همین یونیت</button></div></td></tr>'+renderUnitReviewWarnings(unit)+parts.map(r=>'<tr data-row-id="'+r.id+'"><td><span class="review-wrap"><input class="unit '+(r.reviewFields?.unit?'needs-review':'')+'" value="'+esc(r.unit)+'" onchange="editDoor('+r.id+',\'unit\',this.value)">'+(r.reviewFields?.unit?'<button class="review-ok" title="بررسی شد" onclick="clearReview(\'door\','+r.id+',\'unit\')">✓</button>':'')+'</span></td><td>'+doorReviewInput(r,'length')+'</td><td>'+doorReviewInput(r,'width')+'</td><td><input class="qty" type="number" min="1" value="'+esc(r.qty)+'" onchange="editDoor('+r.id+',\'qty\',this.value)"></td><td class="shape-cell">'+edgeUI(r,'door')+'</td><td><input value="'+esc(r.color)+'" placeholder="کد رنگ" onchange="editDoor('+r.id+',\'color\',this.value)"></td><td><select class="desc" onchange="editDoor('+r.id+',\'desc\',this.value)"><option value="">انتخاب</option>'+types.map(t=>'<option '+(r.desc===t?'selected':'')+'>'+t+'</option>').join('')+'</select></td><td><input class="note" value="'+esc(r.note)+'" placeholder="توضیحات..." onchange="editDoor('+r.id+',\'note\',this.value)"></td><td><div class="row-actions"><button class="iconbtn" onclick="duplicateDoor('+r.id+')">کپی</button><button class="iconbtn del" onclick="removeDoor('+r.id+')">×</button></div></td></tr>').join('')}).join('');$('doorTotal').textContent=fa(doors.length);renderHeaderReviewWarnings()}
 function reviewInput(r,kind,k){const marked=!!r.reviewFields?.[k];return '<span class="review-wrap"><input '+((k==='length'||k==='width')?'type="number" step=".1"':'')+' value="'+esc(r[k])+'" '+(marked?'class="needs-review"':'')+' oninput="editSpecial(\''+kind+'\','+r.id+',\''+k+'\',this.value)">'+(marked?'<button class="review-ok" title="بررسی شد" onclick="clearReview(\''+kind+'\','+r.id+',\''+k+'\')">✓</button>':'')+'</span>'}
 function changeIndependentType(id,value){const r=independent.find(x=>x.id===id);if(!r)return;if(value==='__manual__'){r.descCustom=true;r.desc='';}else{r.descCustom=false;r.desc=value;}saveDraft();renderSpecial('independent')}
 function renderSpecial(kind){const arr=kind==='handle'?handles:kind==='plinth'?plinths:independent,id=kind==='handle'?'handleRows':kind==='plinth'?'plinthRows':'independentRows';$(id).innerHTML=arr.map(r=>'<tr data-row-id="'+r.id+'">'+(kind==='independent'?'<td><select onchange="changeIndependentType('+r.id+',this.value)"><option value="">نوع قطعه</option>'+independentTypes.map(t=>'<option value="'+esc(t)+'" '+(!r.descCustom&&r.desc===t?'selected':'')+'>'+esc(t)+'</option>').join('')+'<option value="__manual__" '+(r.descCustom?'selected':'')+'>نوشتن دستی…</option></select>'+(r.descCustom?'<input style="width:100%;min-width:100px;margin-top:5px" value="'+esc(r.desc||'')+'" placeholder="نام دلخواه قطعه" oninput="editSpecial(\'independent\','+r.id+',\'desc\',this.value)">':'')+'</td>':'')+'<td>'+reviewInput(r,kind,'length')+'</td><td>'+reviewInput(r,kind,'width')+'</td><td><input class="qty" type="number" min="1" value="'+esc(r.qty)+'" oninput="editSpecial(\''+kind+'\','+r.id+',\'qty\',this.value)"></td><td class="shape-cell">'+edgeUI(r,kind)+'</td><td><input value="'+esc(r.color)+'" placeholder="کد رنگ" oninput="editSpecial(\''+kind+'\','+r.id+',\'color\',this.value)"></td><td><input class="note" value="'+esc(r.note)+'" placeholder="توضیحات..." oninput="editSpecial(\''+kind+'\','+r.id+',\'note\',this.value)"></td><td><div class="row-actions"><button class="iconbtn" onclick="duplicateSpecial(\''+kind+'\','+r.id+')">کپی</button><button class="iconbtn del" onclick="removeSpecial(\''+kind+'\','+r.id+')">×</button></div></td></tr>').join('')}
@@ -836,4 +489,20 @@ document.addEventListener('input',e=>{if(e.target.closest('.app'))saveDraft()});
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('ثبت حالت آفلاین انجام نشد:',err));});}
 </script>
-</body></html>
+</body></html
+@media screen{
+ .sync-review-list{display:grid;gap:8px;margin:9px 0}
+ .sync-review-list-title{font-size:12px;font-weight:800;color:#704b18;margin-bottom:1px}
+ .sync-review-item{border:1px solid #e1c98f;border-right:4px solid #c58a27;border-radius:9px;background:#fffdf7;padding:10px;display:grid;gap:7px}
+ .sync-review-title{font-size:12px;font-weight:850;color:#4f3a18}
+ .sync-review-message{font-size:11px;line-height:1.8;color:#5f5a4d}
+ .sync-review-values{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;line-height:1.8;color:#303b32}
+ .sync-review-actions{display:flex;gap:7px;flex-wrap:wrap}
+ .sync-review-actions .btn{font-size:11px;min-height:32px;padding:6px 12px}
+ .sync-review-accept{background:#285b3b!important;color:#fff!important;border-color:#285b3b!important}
+ .sync-review-reject{background:#fff!important;color:#7a3434!important;border:1px solid #d8bcbc!important}
+ .sync-review-row>td{padding:5px 8px 10px!important;background:#fff!important}
+ .sync-review-row .sync-review-list{margin:3px 0}
+ #headerReviewWarnings:empty{display:none}
+}
+>
