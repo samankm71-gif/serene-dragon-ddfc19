@@ -619,7 +619,7 @@ function applyReviewItem(id){
  }catch(error){console.error(error);alert('این تغییر اعمال نشد: '+(error.message||error))}
 }
 function importFromBody(){
- // هر مغایرت کنار همان یونیت یا در سربرگ نمایش داده می‌شود و فقط با تأیید همان مورد اعمال خواهد شد.
+ // در این بخش فقط سربرگ پروژه، وجود یونیت و ابعاد کلی آن و ابعاد خودِ درب‌ها بررسی می‌شود؛ قطعات داخلی بدنه ارتباطی به درب و نما ندارند.
  const transferRaw=localStorage.getItem(transferKey),draftRaw=localStorage.getItem('zibasazan_cutlist_autodraft_v1');
  if(!transferRaw&&!draftRaw){alert('اطلاعاتی از برنامه بدنه پیدا نشد. ابتدا پروژه را در برنامه یونیت‌ها ذخیره کن.');return}
  try{
@@ -646,35 +646,33 @@ function importFromBody(){
     return [...unitDoorParts,...marked];
    })();
    generatedByUnit.set(id,generated);
-   if(!oldU){addReviewItem({scope:'unit',unitName,title:'یونیت جدید: '+unitName,message:'این یونیت در اطلاعات بدنه وجود دارد اما هنوز در بخش درب و نما ثبت نشده است.',current:'ثبت نشده',proposed:'افزودن یونیت و قطعات محاسبه‌شده آن',action:{type:'addUnit',sourceId:id,unit:u,generated}});return}
-   const fields=[['w','عرض کلی'],['h','ارتفاع کلی'],['d','عمق کلی'],['type','نوع یونیت'],['door','نوع درب'],['name','نام یونیت']];
-   fields.forEach(([key,label])=>{if(String(oldU[key]??'')!==String(u[key]??''))addReviewItem({scope:'unit',unitName:String(oldU.name||unitName),title:'تغییر '+label+' در یونیت «'+String(oldU.name||unitName)+'»',message:'این تغییر فقط در صورت تأیید، در مشخصات همین یونیت اعمال می‌شود؛ قطعات دستی به‌صورت خودکار بازنویسی نمی‌شوند.',current:oldU[key],proposed:u[key],action:{type:'unitField',sourceId:id,key,value:u[key]}})});
-   const oldParts=Array.isArray(oldU.parts)?oldU.parts:[],newParts=Array.isArray(u.parts)?u.parts:[];
-   if(JSON.stringify(oldParts)!==JSON.stringify(newParts)){
-    const summarize=arr=>arr.length?arr.map(x=>String(x.name||'قطعه')+' ('+String(x.qty??1)+' عدد، '+String(x.length??'—')+' × '+String(x.width??'—')+')').join('؛ '):'بدون قطعه';
-    addReviewItem({scope:'unit',unitName:String(oldU.name||unitName),title:'تغییر قطعات بدنه یونیت «'+String(oldU.name||unitName)+'»',message:'فهرست قطعات بدنه این یونیت تغییر کرده است. تأیید این مورد فقط فهرست قطعات بدنه را به‌روز می‌کند.',current:summarize(oldParts),proposed:summarize(newParts),action:{type:'unitParts',sourceId:id,value:newParts}});
-   }
+   if(!oldU){addReviewItem({scope:'unit',unitName,title:'یونیت جدید: '+unitName,message:'این یونیت در اطلاعات بدنه وجود دارد اما هنوز در بخش درب و نما ثبت نشده است.',current:'ثبت نشده',proposed:'افزودن یونیت و قطعات محاسبه‌شده درب و نما',action:{type:'addUnit',sourceId:id,unit:u,generated}});return}
+   // فقط ابعاد کلی یونیت (عرض، ارتفاع و عمق) برای سربرگ و کنترل اندازه درب‌ها اهمیت دارد.
+   [['w','عرض کلی'],['h','ارتفاع کلی'],['d','عمق کلی']].forEach(([key,label])=>{
+    if(String(oldU[key]??'')!==String(u[key]??''))addReviewItem({scope:'unit',unitName:String(oldU.name||unitName),title:'تغییر '+label+' یونیت «'+String(oldU.name||unitName)+'»',message:'این اندازه کلی در سربرگ یونیت و محاسبه اندازه درب‌ها استفاده می‌شود. قطعات داخلی بدنه در این بخش بررسی یا تغییر داده نمی‌شوند.',current:oldU[key],proposed:u[key],action:{type:'unitField',sourceId:id,key,value:u[key]}});
+   });
   });
   oldUnits.forEach((u,i)=>{const id=unitSourceKey(u,i);if(!newById.has(id))addReviewItem({scope:'unit',unitName:String(u.name||id),title:'حذف یونیت «'+String(u.name||id)+'»',message:'این یونیت دیگر در اطلاعات فعلی بدنه وجود ندارد. با تأیید، فقط اطلاعات همین یونیت و قطعات منتقل‌شده از بدنه حذف می‌شوند.',current:'یونیت موجود است',proposed:'حذف یونیت از بخش درب و نما',action:{type:'removeUnit',sourceId:id}})});
-  const generated=incoming.flatMap((u,i)=>oldById.has(unitSourceKey(u,i))?(generatedByUnit.get(unitSourceKey(u,i))||[]):[]);
-  const actualByKey=new Map((doors||[]).filter(x=>x.origin==='body'&&x.sourceKey).map(x=>[x.sourceKey,x]));
+  // فقط قطعات مربوط به درب و نما کنترل می‌شوند؛ قطعات داخلی بدنه اصلاً وارد مقایسه نمی‌شوند.
+  const generated=incoming.flatMap((u,i)=>(generatedByUnit.get(unitSourceKey(u,i))||[]).filter(part=>!String(part.note||'').startsWith('قطعه بدنه: ')));
+  const actualByKey=new Map((doors||[]).filter(x=>x.origin==='body'&&x.sourceKey&&!String(x.note||'').startsWith('قطعه بدنه: ')).map(x=>[x.sourceKey,x]));
   generated.forEach(expected=>{
    const actual=actualByKey.get(expected.sourceKey);
-   if(!actual){addReviewItem({scope:'unit',unitName:String(oldById.get(String(expected.sourceUnitId))?.name||expected.unit||'بدون نام'),title:'قطعه جدید برای یونیت «'+String(oldById.get(String(expected.sourceUnitId))?.name||expected.unit||'بدون نام')+'»',message:'قطعه مورد انتظار در جدول درب و نما وجود ندارد. با تأیید، فقط همین قطعه اضافه می‌شود.',current:'قطعه ثبت نشده',proposed:(expected.note||'قطعه')+' — '+reviewDisplayValue(expected.length)+' × '+reviewDisplayValue(expected.width)+'، تعداد '+reviewDisplayValue(expected.qty),action:{type:'addDoor',part:expected}});return}
+   const unitLabel=String(oldById.get(String(expected.sourceUnitId))?.name||expected.unit||'بدون نام');
+   if(!actual){addReviewItem({scope:'unit',unitName:unitLabel,title:'قطعه درب/نما برای یونیت «'+unitLabel+'»',message:'قطعه مورد انتظار در جدول درب و نما وجود ندارد. با تأیید، فقط همین قطعه اضافه می‌شود.',current:'قطعه ثبت نشده',proposed:(expected.note||'قطعه')+' — '+reviewDisplayValue(expected.length)+' × '+reviewDisplayValue(expected.width)+'، تعداد '+reviewDisplayValue(expected.qty),action:{type:'addDoor',part:expected}});return}
    [['qty','تعداد'],['length','طول'],['width','عرض']].forEach(([key,label])=>{
     const current=Number(actual[key]||0),proposed=Number(expected[key]||0),difference=Math.abs(current-proposed);
-    // بادخور دستی: اختلاف حداکثر ۲ میلی‌متر (۰٫۲ سانتی‌متر) نادیده گرفته می‌شود.
-    if(key!=='qty'&&difference<=0.2000001)return;
-    if(current!==proposed)addReviewItem({scope:'unit',unitName:String(oldById.get(String(expected.sourceUnitId))?.name||actual.unit||expected.unit||'بدون نام'),title:'مغایرت '+label+' قطعه «'+String(expected.note||expected.sourceKey)+'» در یونیت «'+String(oldById.get(String(expected.sourceUnitId))?.name||actual.unit||expected.unit||'بدون نام')+'»',message:key==='qty'?'تعداد قطعه با محاسبه فعلی بدنه متفاوت است.':'اختلاف اندازه بیشتر از ۲ میلی‌متر است؛ مقدار دستی تا زمان تأیید تو حفظ می‌شود.',current:actual[key],proposed:expected[key],action:{type:'doorField',doorId:actual.id,key,value:expected[key]}});
+    // اندازه‌ها بر حسب سانتی‌مترند؛ ۰٫۳ سانتی‌متر برابر ۳ میلی‌متر است.
+    if(key!=='qty'&&difference<=0.3000001)return;
+    if(current!==proposed)addReviewItem({scope:'unit',unitName:unitLabel,title:'مغایرت '+label+' قطعه «'+String(expected.note||expected.sourceKey)+'» در یونیت «'+unitLabel+'»',message:key==='qty'?'تعداد قطعه با محاسبه فعلی درب و نما متفاوت است.':'اختلاف اندازه بیشتر از ۳ میلی‌متر است؛ مقدار دستی تا زمان تأیید تو حفظ می‌شود.',current:actual[key],proposed:expected[key],action:{type:'doorField',doorId:actual.id,key,value:expected[key]}});
    });
   });
   const removedUnitIds=new Set(oldUnits.map((u,i)=>unitSourceKey(u,i)).filter(id=>!newById.has(id)));
-  (doors||[]).filter(x=>x.origin==='body'&&x.sourceKey&&!removedUnitIds.has(String(x.sourceUnitId||''))&&!generated.some(g=>g.sourceKey===x.sourceKey)).forEach(part=>addReviewItem({scope:'unit',unitName:String(part.unit||'بدون نام'),title:'قطعه اضافی در یونیت «'+String(part.unit||'بدون نام')+'»',message:'این قطعه دیگر در محاسبه فعلی بدنه وجود ندارد. اگر قطعه را دستی نگه می‌داری، «رد تغییر» را بزن.',current:(part.note||'قطعه')+' — '+String(part.length||'—')+' × '+String(part.width||'—')+'، تعداد '+String(part.qty||1),proposed:'حذف قطعه منتقل‌شده از بدنه',action:{type:'removeDoor',doorId:part.id}}));
-  if(!pendingReviewItems.length){render();alert('بررسی انجام شد؛ مغایرتی برای تأیید پیدا نشد. اختلاف اندازه قطعات تا ۲ میلی‌متر طبق قانون بادخور نادیده گرفته می‌شود.');return}
+  (doors||[]).filter(x=>x.origin==='body'&&x.sourceKey&&!String(x.note||'').startsWith('قطعه بدنه: ')&&!removedUnitIds.has(String(x.sourceUnitId||''))&&!generated.some(g=>g.sourceKey===x.sourceKey)).forEach(part=>addReviewItem({scope:'unit',unitName:String(part.unit||'بدون نام'),title:'قطعه اضافی در یونیت «'+String(part.unit||'بدون نام')+'»',message:'این قطعه دیگر در محاسبه فعلی درب و نما وجود ندارد. اگر قطعه را دستی نگه می‌داری، «رد تغییر» را بزن.',current:(part.note||'قطعه')+' — '+String(part.length||'—')+' × '+String(part.width||'—')+'، تعداد '+String(part.qty||1),proposed:'حذف قطعه منتقل‌شده از بدنه',action:{type:'removeDoor',doorId:part.id}}));
+  if(!pendingReviewItems.length){render();alert('بررسی انجام شد؛ مغایرتی برای تأیید پیدا نشد. اختلاف اندازه درب‌ها تا ۳ میلی‌متر نادیده گرفته می‌شود.');return}
   $('sourceStatus').textContent='برای '+pendingReviewItems.length+' مورد، تأیید لازم است';render();
  }catch(e){console.error(e);alert('بررسی اطلاعات انجام نشد؛ هیچ تغییری اعمال نشد. خطا: '+(e.message||e))}
 }
-
 function printEdgeGraphic(r){
  const e=r.edges||{},L=Math.max(1,Number(r.length)||1),W=Math.max(1,Number(r.width)||1),scale=Math.min(48/L,28/W),rw=Math.max(14,L*scale),rh=Math.max(10,W*scale),x=(76-rw)/2,y=(48-rh)/2;
  const sides={top:'M'+x+' '+y+' H'+(x+rw),bottom:'M'+x+' '+(y+rh)+' H'+(x+rw),left:'M'+x+' '+y+' V'+(y+rh),right:'M'+(x+rw)+' '+y+' V'+(y+rh)};
