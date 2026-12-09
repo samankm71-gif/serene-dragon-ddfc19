@@ -343,6 +343,38 @@ td .qty{font-weight:800;color:#24583b}
 
 @media screen{.source-project-header{border-color:#d6e4da!important;background:#f9fcfa!important}.source-project-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.source-project-title .section-title{margin:0}.source-status{font-size:10px;color:var(--muted)}.source-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.source-project-grid>div{min-width:0;padding:9px 11px;border:1px solid #dce8df;border-radius:10px;background:#fff}.source-project-grid>div span{display:block;font-size:10px;color:#68776d;margin-bottom:5px}.source-project-grid>div strong{display:block;font-size:12px;color:var(--deep);font-weight:800;overflow-wrap:anywhere;white-space:pre-wrap}.source-project-address{grid-column:1/-1}}
 @media(max-width:600px){.source-project-grid{grid-template-columns:1fr}.source-project-address{grid-column:auto}.source-project-title{align-items:flex-start;flex-direction:column}}
+
+/* تثبیت نمایش شکل چند وضعیت لبه در ردیف‌های چاپی */
+@media print{
+ #printArea .print-edge-variants{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  width:100%!important;
+  min-width:0!important;
+ }
+ #printArea .print-edge-variant{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+ }
+ #printArea .print-edge-variant svg.edge-svg{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  width:42px!important;
+  height:28px!important;
+  max-width:none!important;
+  overflow:visible!important;
+ }
+ #printArea .print-edge-qty{display:block!important;visibility:visible!important}
+}
 </style><link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
