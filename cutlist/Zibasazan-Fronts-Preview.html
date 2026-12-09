@@ -656,16 +656,16 @@ function importFromBody(){
    }
   });
   oldUnits.forEach((u,i)=>{const id=unitSourceKey(u,i);if(!newById.has(id))addReviewItem({scope:'unit',unitName:String(u.name||id),title:'حذف یونیت «'+String(u.name||id)+'»',message:'این یونیت دیگر در اطلاعات فعلی بدنه وجود ندارد. با تأیید، فقط اطلاعات همین یونیت و قطعات منتقل‌شده از بدنه حذف می‌شوند.',current:'یونیت موجود است',proposed:'حذف یونیت از بخش درب و نما',action:{type:'removeUnit',sourceId:id}})});
-  const generated=incoming.filter(u=>oldById.has(unitSourceKey(u,incoming.indexOf(u)))).flatMap((u,i)=>generatedByUnit.get(unitSourceKey(u,incoming.indexOf(u)))||[]);
+  const generated=incoming.flatMap((u,i)=>oldById.has(unitSourceKey(u,i))?(generatedByUnit.get(unitSourceKey(u,i))||[]):[]);
   const actualByKey=new Map((doors||[]).filter(x=>x.origin==='body'&&x.sourceKey).map(x=>[x.sourceKey,x]));
   generated.forEach(expected=>{
    const actual=actualByKey.get(expected.sourceKey);
-   if(!actual){addReviewItem({scope:'unit',unitName:String(expected.unit||'بدون نام'),title:'قطعه جدید برای یونیت «'+String(expected.unit||'بدون نام')+'»',message:'قطعه مورد انتظار در جدول درب و نما وجود ندارد. با تأیید، فقط همین قطعه اضافه می‌شود.',current:'قطعه ثبت نشده',proposed:(expected.note||'قطعه')+' — '+reviewDisplayValue(expected.length)+' × '+reviewDisplayValue(expected.width)+'، تعداد '+reviewDisplayValue(expected.qty),action:{type:'addDoor',part:expected}});return}
+   if(!actual){addReviewItem({scope:'unit',unitName:String(oldById.get(String(expected.sourceUnitId))?.name||expected.unit||'بدون نام'),title:'قطعه جدید برای یونیت «'+String(oldById.get(String(expected.sourceUnitId))?.name||expected.unit||'بدون نام')+'»',message:'قطعه مورد انتظار در جدول درب و نما وجود ندارد. با تأیید، فقط همین قطعه اضافه می‌شود.',current:'قطعه ثبت نشده',proposed:(expected.note||'قطعه')+' — '+reviewDisplayValue(expected.length)+' × '+reviewDisplayValue(expected.width)+'، تعداد '+reviewDisplayValue(expected.qty),action:{type:'addDoor',part:expected}});return}
    [['qty','تعداد'],['length','طول'],['width','عرض']].forEach(([key,label])=>{
     const current=Number(actual[key]||0),proposed=Number(expected[key]||0),difference=Math.abs(current-proposed);
     // بادخور دستی: اختلاف حداکثر ۲ میلی‌متر (۰٫۲ سانتی‌متر) نادیده گرفته می‌شود.
     if(key!=='qty'&&difference<=0.2000001)return;
-    if(current!==proposed)addReviewItem({scope:'unit',unitName:String(expected.unit||actual.unit||'بدون نام'),title:'مغایرت '+label+' قطعه «'+String(expected.note||expected.sourceKey)+'» در یونیت «'+String(expected.unit||actual.unit||'بدون نام')+'»',message:key==='qty'?'تعداد قطعه با محاسبه فعلی بدنه متفاوت است.':'اختلاف اندازه بیشتر از ۲ میلی‌متر است؛ مقدار دستی تا زمان تأیید تو حفظ می‌شود.',current:actual[key],proposed:expected[key],action:{type:'doorField',doorId:actual.id,key,value:expected[key]}});
+    if(current!==proposed)addReviewItem({scope:'unit',unitName:String(oldById.get(String(expected.sourceUnitId))?.name||actual.unit||expected.unit||'بدون نام'),title:'مغایرت '+label+' قطعه «'+String(expected.note||expected.sourceKey)+'» در یونیت «'+String(oldById.get(String(expected.sourceUnitId))?.name||actual.unit||expected.unit||'بدون نام')+'»',message:key==='qty'?'تعداد قطعه با محاسبه فعلی بدنه متفاوت است.':'اختلاف اندازه بیشتر از ۲ میلی‌متر است؛ مقدار دستی تا زمان تأیید تو حفظ می‌شود.',current:actual[key],proposed:expected[key],action:{type:'doorField',doorId:actual.id,key,value:expected[key]}});
    });
   });
   const removedUnitIds=new Set(oldUnits.map((u,i)=>unitSourceKey(u,i)).filter(id=>!newById.has(id)));
