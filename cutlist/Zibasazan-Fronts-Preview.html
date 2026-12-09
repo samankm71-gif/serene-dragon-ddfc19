@@ -793,7 +793,7 @@ $('loadLocal').onclick=()=>{const x=localStorage.getItem('zibasazan_fronts_proje
 $('exportProject').onclick=()=>{const d={version:1,project:$('project').value,customer:$('customer').value,meta:sourceProjectMeta,doors,handles,plinths,independent,sourceUnits},a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='Zibasazan-Fronts-Project.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('importProject').onclick=()=>$('projectFile').click();$('projectFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());updateSourceProjectHeader(d.meta||{name:d.project||'',date:'',address:''});doors=d.doors||[];handles=d.handles||[];plinths=d.plinths||[];independent=d.independent||[];sourceUnits=d.sourceUnits||[];render();saveDraft();alert('فایل پروژه وارد شد.')}catch(err){alert('فایل پروژه معتبر نیست.')}e.target.value=''};
 document.addEventListener('input',e=>{if(e.target.closest('.app'))saveDraft()});document.addEventListener('change',e=>{if(e.target.closest('.app'))saveDraft()});window.addEventListener('beforeunload',saveDraft);
-</script><script src="drive-sync.js?v=20261206-1"></script>
+</script><script src="drive-sync.js?v=20261209-2"></script>
 <script>
 (function(){
  const digitMap={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
