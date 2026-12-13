@@ -185,25 +185,25 @@ function wardrobeEdgeDiagram(p,unitIndex,indices){
  for(const side of ['top','bottom','left','right']){
   const state=e[side],horizontal=side==='top'||side==='bottom',span=horizontal?rw:rh,shortPrint=span<15;
   if(state==='نوار')out+='<path class="band" d="'+sides[side]+'"/>';
-  else if(state==='شیار'||state==='فارسی'){
+  else if(state==='شیار'||state==='فارسی'||state==='FB'){
    if(shortPrint){
     const mx=horizontal?x+rw/2:(side==='left'?x:x+rw),my=horizontal?(side==='top'?y:y+rh):y+rh/2,dx=side==='left'?-1:side==='right'?1:0,dy=side==='top'?-1:side==='bottom'?1:0;
     const ex=mx+dx*10,ey=my+dy*10;
     out+='<g fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M'+mx+' '+my+' L'+ex+' '+ey+'"/><path d="M'+(mx+dx*3-dy*2)+' '+(my+dy*3+dx*2)+' L'+mx+' '+my+' L'+(mx+dx*3+dy*2)+' '+(my+dy*3-dx*2)+'"/></g>';
     if(state==='شیار')out+='<path d="M'+(ex-5)+' '+ey+' H'+(ex+5)+' M'+(ex-3)+' '+(ey-3)+' V'+(ey+3)+' M'+ex+' '+(ey-3)+' V'+(ey+3)+' M'+(ex+3)+' '+(ey-3)+' V'+(ey+3)+'" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>';
-    else out+='<text x="'+(ex+dx*4)+'" y="'+(ey+dy*4+(dy===0?3:0))+'" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#111">F</text>';
+    else out+='<text x="'+(ex+dx*4)+'" y="'+(ey+dy*4+(dy===0?3:0))+'" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#111">'+(state==='فارسی'?'F':'FB')+'</text>';
    }else if(state==='شیار'){
     let ticks='';if(horizontal){const yy=side==='top'?y:y+rh;for(let xx=x+3;xx<x+rw-1;xx+=5)ticks+='<path d="M'+xx+' '+(yy-3)+' v6"/>';}else{const xx=side==='left'?x:x+rw;for(let yy=y+3;yy<y+rh-1;yy+=5)ticks+='<path d="M'+(xx-3)+' '+yy+' h6"/>';}out+='<g class="groove">'+ticks+'</g>';
    }else{
     const mx=horizontal?x+rw/2:(side==='left'?x:x+rw),my=side==='top'?y-2:side==='bottom'?y+rh+9:y+rh/2;
-    out+='<text class="edge-f" x="'+mx+'" y="'+my+'" text-anchor="middle">F</text>';
+    out+='<text class="edge-f" x="'+mx+'" y="'+my+'" text-anchor="middle">'+(state==='فارسی'?'F':'FB')+'</text>';
    }
   }
   out+='<path class="hit" d="'+sides[side]+'" onclick="cycleWardrobeEdge('+unitIndex+','+JSON.stringify(indices)+',&quot;'+side+'&quot;)"/>';
  }
  return out+'</svg>';
 }
-window.cycleWardrobeEdge=(i,indices,side)=>{const order=['','نوار','شیار','فارسی'],item=state.items[i];if(!item)return;const next=order[(order.indexOf(item.parts[indices[0]]?.edges?.[side]||'')+1)%order.length];indices.forEach(j=>{const p=item.parts[j];if(p&&!isWardrobeThreeMM(p)){p.edges=p.edges||{};p.edges[side]=next}});renderWardrobeOutput();save()};
+window.cycleWardrobeEdge=(i,indices,side)=>{const order=['','نوار','شیار','فارسی','FB'],item=state.items[i];if(!item)return;const next=order[(order.indexOf(item.parts[indices[0]]?.edges?.[side]||'')+1)%order.length];indices.forEach(j=>{const p=item.parts[j];if(p&&!isWardrobeThreeMM(p)){p.edges=p.edges||{};p.edges[side]=next}});renderWardrobeOutput();save()};
 window.duplicateWardrobeParts=(i,ids)=>{const item=state.items[i];if(!item)return;const token='copy-'+Date.now();ids.forEach(j=>{const p=item.parts[j];if(p)item.parts.push({...JSON.parse(JSON.stringify(p)),_copyGroup:token})});renderWardrobeOutput();save()};
 window.removeWardrobeParts=(i,ids)=>{const item=state.items[i];if(!item||!confirm('تمام قطعات این ردیف حذف شوند؟'))return;ids.slice().sort((a,b)=>b-a).forEach(j=>item.parts.splice(j,1));renderWardrobeOutput();save()};
 window.addWardrobePart=i=>{const item=state.items[i];if(!item)return;const name=prompt('نام قطعه جدید:','قطعه جدید');if(!name)return;const length=Number(prompt('طول (سانتی‌متر):','0')||0),width=Number(prompt('عرض (سانتی‌متر):','0')||0),qty=Number(prompt('تعداد:','1')||1);item.parts=item.parts||[];item.parts.push({name,length,width,qty,edges:{}});renderWardrobeOutput();save()};
@@ -437,14 +437,15 @@ $('wardrobeRedo').addEventListener('click',()=>{if(!wardrobeRedoStack.length)ret
 
 // مدیریت و خروجی پروژه کمد؛ هم‌ساختار با نوار مدیریت باکس‌ها
 function wardrobeSmartCutEdgeCode(part){
- const counts={T:{band:0,groove:0,face:0},A:{band:0,groove:0,face:0}};
+ const counts={T:{band:0,groove:0,face:0,faceBack:0},A:{band:0,groove:0,face:0,faceBack:0}};
  [['top','T'],['bottom','T'],['right','A'],['left','A']].forEach(([side,axis])=>{
   const v=part.edges?.[side]||'';
-  if(v==='نوار')counts[axis].band++;else if(v==='شیار')counts[axis].groove++;else if(v==='فارسی')counts[axis].face++;
+  if(v==='نوار')counts[axis].band++;else if(v==='شیار')counts[axis].groove++;else if(v==='فارسی')counts[axis].face++;else if(v==='FB')counts[axis].faceBack++;
  });
  const out=[];if(counts.T.band)out.push(counts.T.band+'T');if(counts.A.band)out.push(counts.A.band+'A');
  if(counts.T.groove)out.push(counts.T.groove+'TSH');if(counts.A.groove)out.push(counts.A.groove+'ASH');
  if(counts.T.face)out.push(counts.T.face+'TF');if(counts.A.face)out.push(counts.A.face+'AF');
+  if(counts.T.faceBack)out.push(counts.T.faceBack+'TFB');if(counts.A.faceBack)out.push(counts.A.faceBack+'AFB');
  return out.join('+');
 }
 function wardrobeSmartCutRows(category){
