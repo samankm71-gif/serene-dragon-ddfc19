@@ -455,7 +455,9 @@ function wardrobeSmartCutRows(category){
   if((three?'3':'16')!==category)return;
   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
-  rows.push({length,width,qty,edgeCode:wardrobeSmartCutEdgeCode(part)});
+  const hasCNC=/CNC/i.test(JSON.stringify(part));
+  const description=[wardrobeSmartCutEdgeCode(part),hasCNC?'CNC':''].filter(Boolean).join('+ ');
+  rows.push({length,width,qty,description});
  }));
  return rows;
 }
@@ -463,7 +465,7 @@ function downloadWardrobeSmartCutCSV(category){
  const rows=wardrobeSmartCutRows(category);
  if(!rows.length){alert('برای این دسته قطعه‌ای جهت خروجی وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
- const csv=rows.map((r,i)=>[i+1,r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.edgeCode].join(',')).join('\r\n');
+ const csv=rows.map((r,i)=>[i+1,r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.description].join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=category==='16'?'zibasazan-wardrobe-MDF-16mm.csv':'zibasazan-wardrobe-MDF-3mm.csv';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
