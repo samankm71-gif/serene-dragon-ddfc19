@@ -280,25 +280,25 @@ function isThreeMMPart(p){return /^(?:3MM|3\\s*mm|۳\\s*میل|3\\s*میل|سه\
  for(const side of ['top','bottom','left','right']){
   const state=e[side],horizontal=side==='top'||side==='bottom',span=horizontal?rw:rh,shortPrint=span<15;
   if(state==='نوار')out+='<path class="edge-band" d="'+sides[side]+'"/>';
-  else if(state==='شیار'||state==='فارسی'){
+  else if(state==='شیار'||state==='فارسی'||state==='FB'){
    if(shortPrint){
     const mx=horizontal?x+rw/2:(side==='left'?x:x+rw),my=horizontal?(side==='top'?y:y+rh):y+rh/2,dx=side==='left'?-1:side==='right'?1:0,dy=side==='top'?-1:side==='bottom'?1:0;
     const ex=mx+dx*10,ey=my+dy*10;
     out+='<g fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M'+mx+' '+my+' L'+ex+' '+ey+'"/><path d="M'+(mx+dx*3-dy*2)+' '+(my+dy*3+dx*2)+' L'+mx+' '+my+' L'+(mx+dx*3+dy*2)+' '+(my+dy*3-dx*2)+'"/></g>';
     if(state==='شیار')out+='<path d="M'+(ex-5)+' '+ey+' H'+(ex+5)+' M'+(ex-3)+' '+(ey-3)+' V'+(ey+3)+' M'+ex+' '+(ey-3)+' V'+(ey+3)+' M'+(ex+3)+' '+(ey-3)+' V'+(ey+3)+'" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>';
-    else out+='<text x="'+(ex+dx*4)+'" y="'+(ey+dy*4+(dy===0?3:0))+'" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#111">F</text>';
+    else out+='<text x="'+(ex+dx*4)+'" y="'+(ey+dy*4+(dy===0?3:0))+'" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#111">'+(state==='فارسی'?'F':'FB')+'</text>';
    }else if(state==='شیار'){
     let ticks='';if(horizontal){const yy=side==='top'?y:y+rh;for(let xx=x+3;xx<x+rw-1;xx+=5)ticks+='<path d="M'+xx+' '+(yy-3)+' v6"/>';}else{const xx=side==='left'?x:x+rw;for(let yy=y+3;yy<y+rh-1;yy+=5)ticks+='<path d="M'+(xx-3)+' '+yy+' h6"/>';}out+='<g class="edge-groove">'+ticks+'</g>';
    }else{
     const mx=horizontal?x+rw/2:(side==='left'?x:x+rw),my=side==='top'?y-2:side==='bottom'?y+rh+9:y+rh/2;
-    out+='<text class="edge-f" x="'+mx+'" y="'+my+'" text-anchor="middle">F</text>';
+    out+='<text class="edge-f" x="'+mx+'" y="'+my+'" text-anchor="middle">'+(state==='فارسی'?'F':'FB')+'</text>';
    }
   }
   if(!print)out+='<path class="edge-hit" d="'+sides[side]+'" onclick="cycleEdgeGroup('+unitIndex+','+JSON.stringify(partIndices||[partIndex])+',&quot;'+side+'&quot;)"/>';
  }
  return out+'</svg>';
 }
-window.cycleEdgeGroup=(i,indices,side)=>{const order=['','نوار','شیار','فارسی'];const current=units[i]?.parts[indices[0]]?.edges?.[side]||'';const next=order[(order.indexOf(current)+1)%order.length];indices.forEach(j=>{const p=units[i]?.parts[j];if(p){p.edges=p.edges||{};p.edges[side]=next}});render();scheduleAutoSave()};
+window.cycleEdgeGroup=(i,indices,side)=>{const order=['','نوار','شیار','فارسی','FB'];const current=units[i]?.parts[indices[0]]?.edges?.[side]||'';const next=order[(order.indexOf(current)+1)%order.length];indices.forEach(j=>{const p=units[i]?.parts[j];if(p){p.edges=p.edges||{};p.edges[side]=next}});render();scheduleAutoSave()};
 function groupedParts(parts){const groups=[],map=new Map();parts.forEach((p,index)=>{const e=p.edges||{},edgeKey=['top','right','bottom','left'].map(k=>e[k]||'').join('|');const thickness=/۳\s*میل|3\s*میل|3mm|سه\s*میل/i.test(p.name)?3:16;const description=String(p.description||'').trim();const key=[Number(p.length),Number(p.width),thickness,edgeKey,description,isFrontOnlyPart(p)?'front-only':'',p._copyGroup||''].join('|');if(!map.has(key)){const g={part:p,indices:[index],names:[p.name],qty:Number(p.qty)||0};map.set(key,g);groups.push(g)}else{const g=map.get(key);g.indices.push(index);g.qty+=Number(p.qty)||0;if(!g.names.includes(p.name))g.names.push(p.name)}});return groups.map(g=>{let displayName=g.names.join(' + ');const matches=g.names.map(n=>n.match(/^(بغل کشوهای |جلو و عقب کشوهای |3MM کشوهای )(.+)$/));if(matches.length&&matches.every(Boolean)&&matches.every(m=>m[1]===matches[0][1])){const nums=[...new Set(matches.flatMap(m=>(m[2].match(/\d+/g)||[]).map(Number)))].sort((a,b)=>a-b);if(nums.length)displayName=matches[0][1]+nums.join(' و ')}return {...g,displayName,description:String(g.part.description||''),thickness:/۳\s*میل|3\s*میل|3mm|سه\s*میل/i.test(g.names.join(' '))?3:16}})}
 function smartCutCategory(unit,part){
  const upvcText=[unit?.customName,unit?.material,unit?.type,part?.name,part?.material,part?.thickness,part?.description].map(v=>String(v??'')).join(' ');
@@ -374,13 +374,13 @@ function checkPartDimensions(){
  box.classList.remove('hidden');
 }
 function smartCutEdgeCode(r){
- const counts={T:{band:0,groove:0,face:0},A:{band:0,groove:0,face:0}};
+ const counts={T:{band:0,groove:0,face:0,faceBack:0},A:{band:0,groove:0,face:0,faceBack:0}};
  const sides=[['top','T'],['bottom','T'],['right','A'],['left','A']];
  sides.forEach(([side,axis])=>{
   const state=r.edges?.[side]||'';
   if(state==='نوار')counts[axis].band++;
   else if(state==='شیار')counts[axis].groove++;
-  else if(state==='فارسی')counts[axis].face++;
+  else if(state==='فارسی')counts[axis].face++;else if(state==='FB')counts[axis].faceBack++;
  });
  const parts=[];
  if(counts.T.band)parts.push(counts.T.band+'T');
@@ -389,6 +389,8 @@ function smartCutEdgeCode(r){
  if(counts.A.groove)parts.push(counts.A.groove+'ASH');
  if(counts.T.face)parts.push(counts.T.face+'TF');
  if(counts.A.face)parts.push(counts.A.face+'AF');
+  if(counts.T.faceBack)parts.push(counts.T.faceBack+'TFB');
+  if(counts.A.faceBack)parts.push(counts.A.faceBack+'AFB');
  return parts.join('+');
 }
 function smartCutRows(category){
