@@ -843,14 +843,16 @@ function exportCSV(){
   const length=Number(r.length),width=Number(r.width),qty=Number(r.qty);
   if(!Number.isFinite(length)||!Number.isFinite(width)||!Number.isFinite(qty)||length<=0||width<=0||qty<=0)return;
   if(!grouped.has(color))grouped.set(color,[]);
-  grouped.get(color).push({length,width,qty,edgeCode:smartCutEdgeCode(r)});
+  const edgeCode=smartCutEdgeCode(r);
+  const hasCNC=String(r.note||'').trim().toUpperCase()==='CNC';
+  grouped.get(color).push({length,width,qty,description:edgeCode+(hasCNC?(edgeCode?'+ ':'')+'CNC':'')});
  });
  if(!grouped.size){alert('برای ورود به SmartCUT اندازه معتبر و تعداد مثبت وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
  const files=[...grouped.entries()].map(([color,rows])=>{
-  // کد عملیات لبه در ستون توضیحات SmartCUT (آخرین ستون اختیاری)
-  const csv=rows.map((r,i)=>[i+1,r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.edgeCode].join(',')).join('\r\n');
-  const safeColor=color.replace(/[\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-');
+  // کد لبه و فقط توضیح CNC در ستون توضیحات SmartCUT
+  const csv=rows.map((r,i)=>[i+1,r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.description].join(',')).join('\\r\\n');
+  const safeColor=color.replace(/[\\\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-');
   return {name:'zibasazan-Fronts-MDF-16mm-'+safeColor+'.csv',blob:new Blob([csv],{type:'text/csv;charset=utf-8;'})};
  });
  files.forEach((file,index)=>setTimeout(()=>{
