@@ -837,16 +837,27 @@ function smartCutEdgeCode(r){
 }
 function exportCSV(){
  const source=[...doors,...handles,...plinths,...independent];
- const rows=source.map(r=>({length:Number(r.length),width:Number(r.width),qty:Number(r.qty),edgeCode:smartCutEdgeCode(r)}))
-  .filter(r=>Number.isFinite(r.length)&&Number.isFinite(r.width)&&Number.isFinite(r.qty)&&r.length>0&&r.width>0&&r.qty>0);
- if(!rows.length){alert('برای ورود به SmartCUT اندازه معتبر و تعداد مثبت وجود ندارد.');return}
+ const grouped=new Map();
+ source.forEach(r=>{
+  const color=String(r.color||'').trim()||'بدون رنگ';
+  const length=Number(r.length),width=Number(r.width),qty=Number(r.qty);
+  if(!Number.isFinite(length)||!Number.isFinite(width)||!Number.isFinite(qty)||length<=0||width<=0||qty<=0)return;
+  if(!grouped.has(color))grouped.set(color,[]);
+  grouped.get(color).push({length,width,qty,edgeCode:smartCutEdgeCode(r)});
+ });
+ if(!grouped.size){alert('برای ورود به SmartCUT اندازه معتبر و تعداد مثبت وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
- // کد عملیات لبه در ستون توضیحات SmartCUT (آخرین ستون اختیاری)
- const csv=rows.map((r,i)=>[i+1,r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.edgeCode].join(',')).join('\r\n');
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='zibasazan-Fronts-MDF-16mm.csv';
- document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const files=[...grouped.entries()].map(([color,rows])=>{
+  // کد عملیات لبه در ستون توضیحات SmartCUT (آخرین ستون اختیاری)
+  const csv=rows.map((r,i)=>[i+1,r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.edgeCode].join(',')).join('\r\n');
+  const safeColor=color.replace(/[\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-');
+  return {name:'zibasazan-Fronts-MDF-16mm-'+safeColor+'.csv',blob:new Blob([csv],{type:'text/csv;charset=utf-8;'})};
+ });
+ files.forEach((file,index)=>setTimeout(()=>{
+  const url=URL.createObjectURL(file.blob),a=document.createElement('a');
+  a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+ },index*700));
 }
 function edgeText(r){return ['top','right','bottom','left'].map((k,i)=>['بالا','راست','پایین','چپ'][i]+':'+(r.edges?.[k]||'')).join('؛')}
 $('project').addEventListener('change',saveDraft);$('customer').addEventListener('change',saveDraft);
