@@ -844,8 +844,9 @@ function exportCSV(){
   if(!Number.isFinite(length)||!Number.isFinite(width)||!Number.isFinite(qty)||length<=0||width<=0||qty<=0)return;
   if(!grouped.has(color))grouped.set(color,[]);
   const edgeCode=smartCutEdgeCode(r);
-  const hasCNC=/CNC/i.test(String(r.note||''));
-  grouped.get(color).push({length,width,qty,description:edgeCode+(hasCNC?(edgeCode?'+ ':'')+'CNC':'')});
+  const hasCNC=/CNC/i.test(JSON.stringify(r));
+  const description=[edgeCode,hasCNC?'CNC':''].filter(Boolean).join('+ ');
+  grouped.get(color).push({length,width,qty,description});
  });
  if(!grouped.size){alert('برای ورود به SmartCUT اندازه معتبر و تعداد مثبت وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
