@@ -681,18 +681,18 @@ function printEdgeGraphic(r){
  for(const side of ['top','bottom','left','right']){
   const state=e[side],horizontal=side==='top'||side==='bottom',span=horizontal?rw:rh;
   if(state==='نوار'){out+='<path class="edge-band" d="'+sides[side]+'"/>';continue}
-  if(state!=='شیار'&&state!=='فارسی')continue;
+  if(state!=='شیار'&&state!=='فارسی'&&state!=='FB')continue;
   if(span<15){
    const mx=horizontal?x+rw/2:(side==='left'?x:x+rw),my=horizontal?(side==='top'?y:y+rh):y+rh/2,dx=side==='left'?-1:side==='right'?1:0,dy=side==='top'?-1:side==='bottom'?1:0,ex=mx+dx*10,ey=my+dy*10;
    out+='<g fill="none" stroke="#111" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M'+mx+' '+my+' L'+ex+' '+ey+'"/><path d="M'+(mx+dx*3-dy*2)+' '+(my+dy*3+dx*2)+' L'+mx+' '+my+' L'+(mx+dx*3+dy*2)+' '+(my+dy*3-dx*2)+'"/></g>';
    if(state==='شیار')out+='<path d="M'+(ex-5)+' '+ey+' H'+(ex+5)+' M'+(ex-3)+' '+(ey-3)+' V'+(ey+3)+' M'+ex+' '+(ey-3)+' V'+(ey+3)+' M'+(ex+3)+' '+(ey-3)+' V'+(ey+3)+'" fill="none" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>';
-   else out+='<text x="'+(ex+dx*4)+'" y="'+(ey+dy*4+(dy===0?3:0))+'" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#111">F</text>';
+   else out+='<text x="'+(ex+dx*4)+'" y="'+(ey+dy*4+(dy===0?3:0))+'" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="700" fill="#111">'+(state==='فارسی'?'F':'FB')+'</text>';
   }else if(state==='شیار'){
    let ticks='';if(horizontal){const yy=side==='top'?y:y+rh;for(let xx=x+3;xx<x+rw-1;xx+=5)ticks+='<path d="M'+xx+' '+(yy-3)+' v6"/>'}else{const xx=side==='left'?x:x+rw;for(let yy=y+3;yy<y+rh-1;yy+=5)ticks+='<path d="M'+(xx-3)+' '+yy+' h6"/>'}
    out+='<g class="edge-groove">'+ticks+'</g>';
   }else{
    const mx=horizontal?x+rw/2:(side==='left'?x:x+rw),my=side==='top'?y-2:side==='bottom'?y+rh+9:y+rh/2;
-   out+='<text class="edge-f" x="'+mx+'" y="'+my+'" text-anchor="middle">F</text>';
+   out+='<text class="edge-f" x="'+mx+'" y="'+my+'" text-anchor="middle">'+(state==='فارسی'?'F':'FB')+'</text>';
   }
  }
  return out+'</svg>';
@@ -806,7 +806,7 @@ function editDoor(id,k,v){
 }
 function editSpecial(kind,id,k,v){const arr=kind==='handle'?handles:kind==='plinth'?plinths:independent,r=arr.find(x=>x.id===id);if(r){r[k]=v;if(k==='color'||k==='qty'||k==='length'||k==='width'){updateFrontColorStats();updateFrontTapeSummary();}if(k==='length'||k==='width'){const bodyId=kind==='handle'?'handleRows':kind==='plinth'?'plinthRows':'independentRows',row=document.querySelector('#'+bodyId+' tr[data-row-id="'+id+'"] .shape-cell');if(row)row.innerHTML=edgeUI(r,kind)}saveDraft()}}
 function clearReview(kind,id,k){const arr=kind==='door'?doors:kind==='handle'?handles:kind==='plinth'?plinths:independent,r=arr.find(x=>x.id===id);if(r){r.reviewFields=r.reviewFields||{};delete r.reviewFields[k];saveDraft();render()}}
-function cycleEdge(kind,id,side){const arr=kind==='door'?doors:kind==='handle'?handles:kind==='plinth'?plinths:independent,r=arr.find(x=>x.id===id);if(!r)return;const order=['','نوار','شیار','فارسی'];const n=order[(order.indexOf(r.edges?.[side]||'')+1)%order.length];r.edges=r.edges||{};if(n)r.edges[side]=n;else delete r.edges[side];render();saveDraft()}
+function cycleEdge(kind,id,side){const arr=kind==='door'?doors:kind==='handle'?handles:kind==='plinth'?plinths:independent,r=arr.find(x=>x.id===id);if(!r)return;const order=['','نوار','شیار','فارسی','FB'];const n=order[(order.indexOf(r.edges?.[side]||'')+1)%order.length];r.edges=r.edges||{};if(n)r.edges[side]=n;else delete r.edges[side];render();saveDraft()}
 function clonePartForCopy(part){const copy=JSON.parse(JSON.stringify(part));copy.id=Date.now()+Math.random();copy.origin='manual';delete copy.sourceKey;delete copy.sourceUnitId;return copy}
 function addPartToUnit(unit){if(!unit)unit=doors.length?doors[doors.length-1].unit:'U1';const prev=[...doors].reverse().find(x=>x.unit===unit),src=sourceUnits.find((u,i)=>(u.name||('U'+(u.unitNo||i+1)))===unit),r=prev?clonePartForCopy(prev):freshPart(unit,{sourceUnitId:src?unitSourceKey(src,sourceUnits.indexOf(src)):undefined});doors.push(r);render();saveDraft()}
 function addUnit(){const nums=doors.map(r=>String(r.unit||'').match(/^U\s*(\d+)/i)).filter(Boolean).map(m=>Number(m[1]));const n=Math.max(0,...nums)+1;doors.push(freshPart('U'+n));render();saveDraft()}
@@ -816,13 +816,13 @@ function addSpecial(kind){const arr=kind==='handle'?handles:kind==='plinth'?plin
 function duplicateSpecial(kind,id){const arr=kind==='handle'?handles:kind==='plinth'?plinths:independent,index=arr.findIndex(x=>x.id===id);if(index<0)return;const copy=clonePartForCopy(arr[index]);arr.splice(index+1,0,copy);render();saveDraft();const tableId=kind==='handle'?'handleRows':kind==='plinth'?'plinthRows':'independentRows';focusCopiedRow(tableId,copy.id)}
 function removeSpecial(kind,id){if(kind==='handle')handles=handles.filter(x=>x.id!==id);else if(kind==='plinth')plinths=plinths.filter(x=>x.id!==id);else independent=independent.filter(x=>x.id!==id);render();saveDraft()}
 function smartCutEdgeCode(r){
- const counts={T:{band:0,groove:0,face:0},A:{band:0,groove:0,face:0}};
+ const counts={T:{band:0,groove:0,face:0,faceBack:0},A:{band:0,groove:0,face:0,faceBack:0}};
  const sides=[['top','T'],['bottom','T'],['right','A'],['left','A']];
  sides.forEach(([side,axis])=>{
   const state=r.edges?.[side]||'';
   if(state==='نوار')counts[axis].band++;
   else if(state==='شیار')counts[axis].groove++;
-  else if(state==='فارسی')counts[axis].face++;
+  else if(state==='فارسی')counts[axis].face++;else if(state==='FB')counts[axis].faceBack++;
  });
  const parts=[];
  if(counts.T.band)parts.push(counts.T.band+'T');
@@ -831,6 +831,8 @@ function smartCutEdgeCode(r){
  if(counts.A.groove)parts.push(counts.A.groove+'ASH');
  if(counts.T.face)parts.push(counts.T.face+'TF');
  if(counts.A.face)parts.push(counts.A.face+'AF');
+  if(counts.T.faceBack)parts.push(counts.T.faceBack+'TFB');
+  if(counts.A.faceBack)parts.push(counts.A.faceBack+'AFB');
  return parts.join('+');
 }
 function exportCSV(){
