@@ -70,6 +70,7 @@
 <div class="toolbar-dropdown-options">
 <button class="tool-action smartcut-action" id="wardrobeCsv16" type="button">MDF 16</button>
 <button class="tool-action smartcut-action" id="wardrobeCsv3" type="button">3MM</button>
+<button class="tool-action smartcut-action" id="wardrobeFacadeCsv" type="button">درب و نما · تفکیک رنگ</button>
 </div>
 </details>
 <details class="toolbar-dropdown">
@@ -445,7 +446,7 @@ function renderWardrobeCollection(){
   const bodySection=w.id===state.activeWardrobeId?'<h3 style="margin:14px 0 8px">قطعات بدنه '+esc(name)+'</h3><div data-active-body-slot></div>':'<h3 style="margin:14px 0 8px">قطعات بدنه '+esc(name)+'</h3>'+(bodyHtml||'<div class="empty">قطعات بدنه‌ای برای این کمد ثبت نشده است.</div>');
   const rows=Array.isArray(w.facadeRows)?w.facadeRows:newWardrobeFacadeRows();
   const collapsed=collapsedWardrobeCards.has(w.id);
-  return '<article class="unit" style="margin:12px 0;padding:12px;border:1px solid var(--line,#ddd);border-radius:12px"><div style="display:flex;align-items:flex-end;gap:10px"><div class="field" style="flex:1;margin:0"><label>عنوان کمد '+fa(i+1)+'</label><input type="text" data-wardrobe-name="'+esc(w.id)+'" value="'+esc(name)+'"></div><button type="button" class="btn soft" data-wardrobe-toggle="'+esc(w.id)+'" aria-expanded="'+(!collapsed)+'" title="باز و بسته کردن بخش کمد" style="min-width:44px;padding:10px 14px;font-size:20px;line-height:1">'+(collapsed?'⌄':'⌃')+'</button></div><div data-wardrobe-content style="display:'+(collapsed?'none':'block')+'"><div class="help">'+(w.mode==='frame'?'چهارچوبی':'بدنه‌دار')+' · ابعاد '+fa(dims.width||'—')+' × '+fa(dims.height||'—')+' × '+fa(dims.depth||'—')+' سانتی‌متر · '+fa(items.length)+' باکس/فریم</div>'+bodySection+'<h3 style="margin:14px 0 8px">درب و نمای '+esc(name)+'</h3><div style="overflow-x:auto"><table class="wardrobe-parts-table wardrobe-facade-table"><thead><tr><th>نام قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>وضعیت لبه‌ها</th><th>رنگ / کد رنگ</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody>'+rows.map((p,j)=>'<tr><td><input type="text" data-facade-field="name" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.name)+'"></td><td><input type="number" step=".1" data-facade-field="length" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.length)+'"></td><td><input type="number" step=".1" data-facade-field="width" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.width)+'"></td><td><input type="number" step="1" data-facade-field="qty" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.qty)+'"></td><td class="wardrobe-facade-edge-cell">'+wardrobeFacadeEdgeDiagram(p,w.id,j)+'</td><td><input type="text" data-facade-field="color" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.color)+'"></td><td><input type="text" data-facade-field="note" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.note)+'"></td><td><div class="wardrobe-part-actions"><button type="button" class="soft" data-facade-copy="'+esc(w.id)+'" data-row="'+j+'">⧉ کپی</button><button type="button" class="red" data-facade-delete="'+esc(w.id)+'" data-row="'+j+'">حذف</button></div></td></tr>').join('')+'</tbody></table></div><div class="wardrobe-facade-legend">برای تغییر وضعیت هر ضلع، روی همان ضلع شکل کلیک کن.</div><div class="actions noprint" style="margin-top:10px"><button type="button" class="btn soft" data-facade-add="'+esc(w.id)+'">＋ افزودن قطعه درب و نما</button></div></div></article>';
+  return '<article class="unit" style="margin:12px 0;padding:12px;border:1px solid var(--line,#ddd);border-radius:12px"><div style="display:flex;align-items:flex-end;gap:10px"><div class="field" style="flex:1;margin:0"><label>عنوان کمد '+fa(i+1)+'</label><input type="text" data-wardrobe-name="'+esc(w.id)+'" value="'+esc(name)+'"></div><button type="button" class="btn soft" data-wardrobe-toggle="'+esc(w.id)+'" aria-expanded="'+(!collapsed)+'" title="باز و بسته کردن بخش کمد" style="min-width:44px;padding:10px 14px;font-size:20px;line-height:1">'+(collapsed?'⌄':'⌃')+'</button></div><div data-wardrobe-content style="display:'+(collapsed?'none':'block')+'"><div class="help">'+(w.mode==='frame'?'چهارچوبی':'بدنه‌دار')+' · ابعاد '+fa(dims.width||'—')+' × '+fa(dims.height||'—')+' × '+fa(dims.depth||'—')+' سانتی‌متر · '+fa(items.length)+' باکس/فریم</div>'+bodySection+'<h3 style="margin:14px 0 8px">درب و نمای '+esc(name)+'</h3><div style="overflow-x:auto"><table class="wardrobe-parts-table wardrobe-facade-table"><thead><tr><th>نام قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>وضعیت لبه‌ها</th><th>رنگ / کد رنگ</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody>'+rows.map((p,j)=>'<tr><td><input type="text" data-facade-field="name" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.name)+'"></td><td><input type="number" step=".1" data-facade-field="length" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.length)+'"></td><td><input type="number" step=".1" data-facade-field="width" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.width)+'"></td><td><input type="number" step="1" data-facade-field="qty" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.qty)+'"></td><td class="wardrobe-facade-edge-cell">'+wardrobeFacadeEdgeDiagram(p,w.id,j)+'</td><td><input type="text" data-facade-field="color" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.color)+'"></td><td><input type="text" data-facade-field="note" data-wid="'+esc(w.id)+'" data-row="'+j+'" value="'+esc(p.note)+'"></td><td><div class="wardrobe-part-actions"><button type="button" class="soft" data-facade-copy="'+esc(w.id)+'" data-row="'+j+'">⧉ کپی</button><button type="button" class="red" data-facade-delete="'+esc(w.id)+'" data-row="'+j+'">حذف</button></div></td></tr>').join('')+'</tbody></table></div><div class="wardrobe-facade-legend">برای تغییر وضعیت هر ضلع، روی همان ضلع شکل کلیک کن.</div><div class="actions noprint" style="margin-top:10px"><button type="button" class="btn soft" data-facade-add="'+esc(w.id)+'">＋ افزودن قطعه درب و نما</button></div><div class="wardrobe-unit-actions noprint" style="margin-top:10px"><button type="button" class="btn soft" data-wardrobe-smartcut="16" data-wid="'+esc(w.id)+'">اسمارت‌کات MDF 16 این کمد</button><button type="button" class="btn soft" data-wardrobe-smartcut="3" data-wid="'+esc(w.id)+'">اسمارت‌کات 3MM این کمد</button><button type="button" class="btn green" data-wardrobe-facade-smartcut="'+esc(w.id)+'">اسمارت‌کات درب و نمای این کمد</button></div></div></article>';
  }).join('');
  root.innerHTML='<div class="section-head"><h2>کمدهای ثبت‌شده این پروژه</h2><p>هر کمد یک رکورد مستقل با قطعات بدنه و درب و نمای خودش است</p></div><div id="wardrobeTapeSummary" style="margin:10px 0 14px;padding:12px;border:1px solid #dce5df;border-radius:10px;background:#f7faf8"></div><div class="actions noprint" style="margin:0 0 10px"><button type="button" class="btn green" id="addNextWardrobe">＋ افزودن کمد جدید</button></div>'+cards;
  const activeSlot=root.querySelector('[data-active-body-slot]');if(outputNode&&activeSlot)activeSlot.appendChild(outputNode);renderWardrobeTapeSummary();
@@ -473,7 +474,7 @@ $('wardrobeCollection').addEventListener('change',e=>{
  syncWardrobeThreeMM(item,ids.map(j=>item.parts[j]),field,previousValues);
  renderWardrobeCollection();save();
 });
-$('wardrobeCollection').addEventListener('click',e=>{const t=e.target.closest('[data-wardrobe-toggle]');if(t){const id=t.dataset.wardrobeToggle,panel=t.closest('article')?.querySelector('[data-wardrobe-content]'),willCollapse=t.getAttribute('aria-expanded')==='true';if(panel){panel.style.display=willCollapse?'none':'block';t.setAttribute('aria-expanded',String(!willCollapse));t.textContent=willCollapse?'⌄':'⌃';if(willCollapse)collapsedWardrobeCards.add(id);else collapsedWardrobeCards.delete(id)}return}const c=e.target.closest('[data-facade-copy]');if(c){const w=state.wardrobes.find(x=>x.id===c.dataset.facadeCopy),i=Number(c.dataset.row);if(w?.facadeRows?.[i]){w.facadeRows.splice(i+1,0,JSON.parse(JSON.stringify(w.facadeRows[i])));renderWardrobeCollection();save()}return}const d=e.target.closest('[data-facade-delete]');if(d){const w=state.wardrobes.find(x=>x.id===d.dataset.facadeDelete);if(w){w.facadeRows.splice(Number(d.dataset.row),1);renderWardrobeCollection();save()}return}const a=e.target.closest('[data-facade-add]');if(a){const w=state.wardrobes.find(x=>x.id===a.dataset.facadeAdd);if(w){w.facadeRows.push({name:'قطعه جدید',length:'',width:'',qty:'',edge:'',color:'',note:''});renderWardrobeCollection();save()}return}const sc=e.target.closest('[data-saved-body-copy]');if(sc){const w=state.wardrobes.find(x=>x.id===sc.dataset.savedBodyCopy),item=w?.items?.[Number(sc.dataset.box)],ids=sc.dataset.indices.split(',').map(Number);if(item){const copies=ids.map(j=>item.parts[j]).filter(Boolean).map(p=>({...JSON.parse(JSON.stringify(p)),_copyGroup:'copy-'+Date.now()}));item.parts.push(...copies);renderWardrobeCollection();save()}return}const sd=e.target.closest('[data-saved-body-delete]');if(sd){const w=state.wardrobes.find(x=>x.id===sd.dataset.savedBodyDelete),item=w?.items?.[Number(sd.dataset.box)],ids=sd.dataset.indices.split(',').map(Number);if(item&&confirm('قطعات این ردیف حذف شوند؟')){ids.sort((a,b)=>b-a).forEach(j=>item.parts.splice(j,1));renderWardrobeCollection();save()}return}const sa=e.target.closest('[data-saved-body-add]');if(sa){addSavedWardrobePart(sa.dataset.savedBodyAdd,Number(sa.dataset.box));return}if(e.target.closest('#addNextWardrobe'))startNextWardrobe()});
+$('wardrobeCollection').addEventListener('click',e=>{const bodyCut=e.target.closest('[data-wardrobe-smartcut]');if(bodyCut){downloadWardrobeSmartCutCSV(bodyCut.dataset.wardrobeSmartcut,bodyCut.dataset.wid);return}const facadeCut=e.target.closest('[data-wardrobe-facade-smartcut]');if(facadeCut){downloadWardrobeFacadeSmartCutCSV(facadeCut.dataset.wardrobeFacadeSmartcut);return}const t=e.target.closest('[data-wardrobe-toggle]');if(t){const id=t.dataset.wardrobeToggle,panel=t.closest('article')?.querySelector('[data-wardrobe-content]'),willCollapse=t.getAttribute('aria-expanded')==='true';if(panel){panel.style.display=willCollapse?'none':'block';t.setAttribute('aria-expanded',String(!willCollapse));t.textContent=willCollapse?'⌄':'⌃';if(willCollapse)collapsedWardrobeCards.add(id);else collapsedWardrobeCards.delete(id)}return}const c=e.target.closest('[data-facade-copy]');if(c){const w=state.wardrobes.find(x=>x.id===c.dataset.facadeCopy),i=Number(c.dataset.row);if(w?.facadeRows?.[i]){w.facadeRows.splice(i+1,0,JSON.parse(JSON.stringify(w.facadeRows[i])));renderWardrobeCollection();save()}return}const d=e.target.closest('[data-facade-delete]');if(d){const w=state.wardrobes.find(x=>x.id===d.dataset.facadeDelete);if(w){w.facadeRows.splice(Number(d.dataset.row),1);renderWardrobeCollection();save()}return}const a=e.target.closest('[data-facade-add]');if(a){const w=state.wardrobes.find(x=>x.id===a.dataset.facadeAdd);if(w){w.facadeRows.push({name:'قطعه جدید',length:'',width:'',qty:'',edge:'',color:'',note:''});renderWardrobeCollection();save()}return}const sc=e.target.closest('[data-saved-body-copy]');if(sc){const w=state.wardrobes.find(x=>x.id===sc.dataset.savedBodyCopy),item=w?.items?.[Number(sc.dataset.box)],ids=sc.dataset.indices.split(',').map(Number);if(item){const copies=ids.map(j=>item.parts[j]).filter(Boolean).map(p=>({...JSON.parse(JSON.stringify(p)),_copyGroup:'copy-'+Date.now()}));item.parts.push(...copies);renderWardrobeCollection();save()}return}const sd=e.target.closest('[data-saved-body-delete]');if(sd){const w=state.wardrobes.find(x=>x.id===sd.dataset.savedBodyDelete),item=w?.items?.[Number(sd.dataset.box)],ids=sd.dataset.indices.split(',').map(Number);if(item&&confirm('قطعات این ردیف حذف شوند؟')){ids.sort((a,b)=>b-a).forEach(j=>item.parts.splice(j,1));renderWardrobeCollection();save()}return}const sa=e.target.closest('[data-saved-body-add]');if(sa){addSavedWardrobePart(sa.dataset.savedBodyAdd,Number(sa.dataset.box));return}if(e.target.closest('#addNextWardrobe'))startNextWardrobe()});
 
 function addWardrobeBox(){
  const frame=state.mode==='frame',limit=40,total=Math.round(val('totalWidth')*10)/10;
@@ -589,7 +590,7 @@ function wardrobeSmartCutRows(category,wardrobeId=null,sourceFilter=null){
   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
   const hasCNC=/CNC/i.test(JSON.stringify(part));
-  const description=[wardrobeSmartCutEdgeCode(part),String(part.color||'').trim(),String(part.note||'').trim(),hasCNC?'CNC':''].filter(Boolean).join('+ ');
+  const description=[wardrobeSmartCutEdgeCode(part),hasCNC?'CNC':''].filter(Boolean).join('+ ');
   const key=[source,length,width,category,description].join('|');
   if(!grouped.has(key))grouped.set(key,{length,width,qty:0,description});
   grouped.get(key).qty+=qty;
@@ -597,14 +598,46 @@ function wardrobeSmartCutRows(category,wardrobeId=null,sourceFilter=null){
  grouped.forEach(row=>rows.push(row));
  return rows;
 }
-function downloadWardrobeSmartCutCSV(category){
- const rows=wardrobeSmartCutRows(category);
+function downloadWardrobeSmartCutCSV(category,wardrobeId=null){
+ const rows=wardrobeSmartCutRows(category,wardrobeId,'body');
  if(!rows.length){alert('برای این دسته قطعه‌ای جهت خروجی وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
  const csv=rows.map((r,i)=>[r.qty,'',num(r.length)+' cm',num(r.width)+' cm','',r.description,'',''].join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=category==='16'?'zibasazan-wardrobe-MDF-16mm.csv':'zibasazan-wardrobe-MDF-3mm.csv';
+ const wardrobe=wardrobeId?state.wardrobes.find(w=>w.id===wardrobeId):null;
+ const suffix=wardrobe?'-'+String(wardrobe.name||'wardrobe').replace(/[\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-'):'';
+ a.href=url;a.download=(category==='16'?'zibasazan-wardrobe-MDF-16mm':'zibasazan-wardrobe-MDF-3mm')+suffix+'.csv';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function downloadWardrobeFacadeSmartCutCSV(wardrobeId=null){
+ if(state.activeWardrobeId&&state.items.some(x=>Array.isArray(x.parts)&&x.parts.length))saveCurrentWardrobe();
+ const grouped=new Map();
+ (state.wardrobes||[]).forEach(w=>{
+  if(wardrobeId&&w.id!==wardrobeId)return;
+  (w.facadeRows||[]).forEach(part=>{
+   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
+   if(!Number.isFinite(length)||!Number.isFinite(width)||!Number.isFinite(qty)||length<=0||width<=0||qty<=0)return;
+   const color=String(part.color||'').trim()||'بدون رنگ';
+   const hasCNC=/CNC/i.test(JSON.stringify(part));
+   const description=[wardrobeSmartCutEdgeCode(part),hasCNC?'CNC':''].filter(Boolean).join('+ ');
+   if(!grouped.has(color))grouped.set(color,[]);
+   grouped.get(color).push({length,width,qty,description});
+  });
+ });
+ if(!grouped.size){alert('برای درب و نمای این کمدها اندازه معتبر و تعداد مثبت وجود ندارد.');return}
+ const num=n=>String(Number(n.toFixed(3)));
+ const files=[...grouped.entries()].map(([color,rows])=>{
+  const csv=rows.map(r=>[r.qty,'',num(r.length)+' cm',num(r.width)+' cm','',r.description,'','','','','',''].join(',')).join('\\r\\n');
+  const safeColor=color.replace(/[\\\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-');
+  const wardrobe=wardrobeId?state.wardrobes.find(w=>w.id===wardrobeId):null;
+  const wardrobeSuffix=wardrobe?'-'+String(wardrobe.name||'wardrobe').replace(/[\\\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-'):'';
+  return {name:'zibasazan-Wardrobe-Fronts-MDF-16mm'+wardrobeSuffix+'-'+safeColor+'.csv',blob:new Blob([csv],{type:'text/csv;charset=utf-8;'})};
+ });
+ files.forEach((file,index)=>setTimeout(()=>{
+  const url=URL.createObjectURL(file.blob),a=document.createElement('a');
+  a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+ },index*700));
 }
 function wardrobePrintEdgeText(part){
  const names=[['top','بالا'],['right','راست'],['bottom','پایین'],['left','چپ']].filter(([side])=>part.edges?.[side]).map(([side,label])=>label+': '+part.edges[side]);
@@ -634,6 +667,7 @@ $('importWardrobeFile').addEventListener('change',async e=>{const file=e.target.
 $('printWardrobeAll').addEventListener('click',printWardrobeProject);
 $('wardrobeCsv16').addEventListener('click',()=>downloadWardrobeSmartCutCSV('16'));
 $('wardrobeCsv3').addEventListener('click',()=>downloadWardrobeSmartCutCSV('3'));
+$('wardrobeFacadeCsv').addEventListener('click',()=>downloadWardrobeFacadeSmartCutCSV());
 
 function clearWardrobePage(){
  if(!confirm('تمام اطلاعات واردشده، کمدهای ثبت‌شده، باکس‌ها/فریم‌ها و خروجی قطعات این صفحه پاک شوند؟ فایل ذخیره‌شده دستی شما حذف نخواهد شد.'))return;
