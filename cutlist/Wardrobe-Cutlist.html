@@ -83,6 +83,7 @@
 <button class="tool-action" id="printWardrobeAll" type="button"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z M17 11h.01"/></svg>چاپ</button>
 <button class="tool-action primary" id="saveWardrobeProject" type="button"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l3 3v15H4z M8 3v6h8V3 M8 21v-8h8v8"/></svg>ذخیره در مرورگر</button>
 <button class="tool-action" id="loadWardrobeProject" type="button"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17V5h12v12M9 9l3-3 3 3M12 6v8"/></svg>بازیابی از مرورگر</button>
+<button class="tool-action clear-action" id="clearWardrobe" type="button" title="پاکسازی کامل اطلاعات صفحه">پاکسازی صفحه</button>
 <a class="tool-link" href="index.html"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M8 7h8M8 11h8M8 15h5"/></svg>ورود به بخش یونیت‌ها</a>
 <a class="tool-link" href="Zibasazan-Fronts-Preview.html"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M8 7h8M8 11h8M8 15h5"/></svg>ورود به درب و نمای کابینت</a>
 <input id="importWardrobeFile" type="file" accept=".json,application/json" class="hidden">
@@ -129,7 +130,7 @@
 <div class="section-head"><h2>مدیریت و خروجی پروژه</h2><p>ذخیره، انتقال و خروجی برش</p></div>
 
 <p class="small action-note">ذخیره خودکار و دستی روی همین دستگاه و مرورگر انجام می‌شود و بین گوشی و کامپیوتر همگام نیست. برای انتقال پروژه بین دستگاه‌ها از دریافت و ورود فایل پروژه استفاده کن. برای PDF، گزینه «ذخیره به‌صورت PDF» را در پنجره چاپ انتخاب کن.</p>
-<div class="wardrobe-management-bottom"><span id="wardrobeSaveStatus" class="small">ذخیره خودکار فعال است</span><button type="button" class="btn clear-action" id="clearWardrobe">پاکسازی صفحه</button></div>
+<div class="wardrobe-management-bottom"><span id="wardrobeSaveStatus" class="small">ذخیره خودکار فعال است</span></div>
 </section>
 <div class="foot">زیباسازان — جزئیات، همون‌جایی که تفاوت شروع میشه</div>
 </div>
@@ -537,16 +538,35 @@ $('wardrobeCsv16').addEventListener('click',()=>downloadWardrobeSmartCutCSV('16'
 $('wardrobeCsv3').addEventListener('click',()=>downloadWardrobeSmartCutCSV('3'));
 
 $('clearWardrobe').addEventListener('click',()=>{
- if(!confirm('تمام اطلاعات پروژه، باکس‌ها/فریم‌ها و قطعات این بخش پاک شوند؟ این عملیات از طریق واگرد قابل برگشت است.'))return;
- if(wardrobeHistoryBase){wardrobeUndoStack.push(wardrobeHistoryBase);if(wardrobeUndoStack.length>30)wardrobeUndoStack.shift();wardrobeRedoStack=[];}
+ if(!confirm('تمام اطلاعات واردشده، کمدهای ثبت‌شده، باکس‌ها/فریم‌ها و خروجی قطعات این صفحه پاک شوند؟ فایل ذخیره‌شده دستی شما حذف نخواهد شد.'))return;
+ clearTimeout(wardrobeSaveTimer);
+ if(wardrobeHistoryBase){wardrobeUndoStack.push(wardrobeHistoryBase);if(wardrobeUndoStack.length>30)wardrobeUndoStack.shift();}
+ wardrobeRedoStack=[];
  state={mode:'body',door:1,items:[],itemsByMode:{body:[],frame:[]},materials:[''],wardrobes:[],activeWardrobeId:null,activeWardrobeName:'',activeFacadeRows:newWardrobeFacadeRows()};
- ['projectName','projectDate','projectCustomer','projectPhone','projectAddress','projectType','projectInstaller','bodyMdfType','projectDescription','totalWidth','totalHeight','totalDepth'].forEach(id=>$(id).value='');if(!$('projectDate').value)setProjectDate(isoDate(new Date()));
+ ['projectName','projectCustomer','projectPhone','projectAddress','projectType','projectInstaller','bodyMdfType','projectDescription','totalWidth','totalHeight','totalDepth'].forEach(id=>$(id).value='');
+ setProjectDate(isoDate(new Date()));
  $('itemCount').value='3';$('bodyKick').value='10';$('frameWidth').value='9';$('frameKick').value='10';
+ $('itemsTitle').textContent='قطعات بدنه کمد شماره ۱';
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode==='body'));
  $('bodyOptions').classList.remove('hidden');$('frameOptions').classList.add('hidden');
  document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===1));
- renderMaterials();renderItems();updateSummary();renderWardrobeOutput();if(!$('projectDate').value)setProjectDate(isoDate(new Date()));wardrobeScheduleSave();
-});
+ $('wardrobeItemsSection').classList.remove('hidden');
+ $('jalaliPicker').classList.add('hidden');
+ $('importWardrobeFile').value='';
+ $('frameSideTable').innerHTML='';$('frameSideTable').classList.add('hidden');
+ $('items').innerHTML='<div class="empty">ابتدا ابعاد کلی کمد و تعداد باکس‌ها را وارد کن، سپس «تقسیم طول و ساخت باکس‌ها» را بزن.</div>';
+ $('widthSummary').classList.add('hidden');$('widthSum').textContent='۰';$('widthTarget').textContent='۰';$('widthStatus').textContent='';
+ $('output').className='empty';$('output').textContent='پس از تعیین مشخصات هر باکس، دکمه «ساخت کمد» را بزن تا فهرست قطعات نمایش داده شود.';
+ $('wardrobeCollection').innerHTML='';
+ $('wardrobePrintArea').innerHTML='';$('wardrobePrintArea').classList.add('hidden');
+ renderMaterials();updateSummary();updateWidths();
+ const blankSnapshot=wardrobeProjectSnapshot();
+ localStorage.setItem(KEY,blankSnapshot);
+ localStorage.removeItem(WARDROBE_AUTO_KEY);
+ wardrobeHistoryBase=blankSnapshot;
+ wardrobeHistoryButtons();
+ $('wardrobeSaveStatus').textContent='صفحه پاکسازی شد؛ آماده ثبت پروژه جدید';
+ });
 document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items')||e.target.closest('#frontMaterials'))return;wardrobeRecordHistory();wardrobeScheduleSave()});
 document.querySelector('.app').addEventListener('change',()=>{wardrobeRecordHistory();wardrobeScheduleSave()});
 const originalWardrobeSave=save;
