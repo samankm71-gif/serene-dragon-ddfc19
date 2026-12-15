@@ -605,7 +605,7 @@ function downloadWardrobeSmartCutCSV(category,wardrobeId=null){
  const csv=rows.map((r,i)=>[r.qty,'',num(r.length)+' cm',num(r.width)+' cm','',r.description,'',''].join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  const wardrobe=wardrobeId?state.wardrobes.find(w=>w.id===wardrobeId):null;
- const suffix=wardrobe?'-'+String(wardrobe.name||'wardrobe').replace(/[\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-'):'';
+ const suffix=wardrobe?'-'+String(wardrobe.name||'wardrobe').replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-'):'';
  a.href=url;a.download=(category==='16'?'zibasazan-wardrobe-MDF-16mm':'zibasazan-wardrobe-MDF-3mm')+suffix+'.csv';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -627,10 +627,10 @@ function downloadWardrobeFacadeSmartCutCSV(wardrobeId=null){
  if(!grouped.size){alert('برای درب و نمای این کمدها اندازه معتبر و تعداد مثبت وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
  const files=[...grouped.entries()].map(([color,rows])=>{
-  const csv=rows.map(r=>[r.qty,'',num(r.length)+' cm',num(r.width)+' cm','',r.description,'','','','','',''].join(',')).join('\\r\\n');
-  const safeColor=color.replace(/[\\\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-');
+  const csv=rows.map(r=>[r.qty,'',num(r.length)+' cm',num(r.width)+' cm','',r.description,'','','','','',''].join(',')).join('\r\n');
+  const safeColor=color.replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-');
   const wardrobe=wardrobeId?state.wardrobes.find(w=>w.id===wardrobeId):null;
-  const wardrobeSuffix=wardrobe?'-'+String(wardrobe.name||'wardrobe').replace(/[\\\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-'):'';
+  const wardrobeSuffix=wardrobe?'-'+String(wardrobe.name||'wardrobe').replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-'):'';
   return {name:'zibasazan-Wardrobe-Fronts-MDF-16mm'+wardrobeSuffix+'-'+safeColor+'.csv',blob:new Blob([csv],{type:'text/csv;charset=utf-8;'})};
  });
  files.forEach((file,index)=>setTimeout(()=>{
