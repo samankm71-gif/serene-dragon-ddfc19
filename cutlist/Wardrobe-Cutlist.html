@@ -406,22 +406,25 @@ window.cycleWardrobeFacadeEdge=(wid,row,side)=>{
 };
 function wardrobeTapeSummaryData(){
  const byColor=new Map();let totalCm=0;
- const addPart=p=>{
+ const addPart=(p,includeColor=false)=>{
   if(!p||isWardrobeThreeMM(p))return;
   const e=p.edges||{},qty=Math.max(0,Number(p.qty)||0),length=Math.max(0,Number(p.length)||0),width=Math.max(0,Number(p.width)||0);
   if(!qty||!length||!width)return;
   let cm=0;if(e.top==='نوار')cm+=length;if(e.bottom==='نوار')cm+=length;if(e.left==='نوار')cm+=width;if(e.right==='نوار')cm+=width;
   cm*=qty;if(!cm)return;
-  const color=String(p.tapeColor||p.edgeColor||p.color||'').trim()||'بدون رنگ مشخص';
-  totalCm+=cm;byColor.set(color,(byColor.get(color)||0)+cm);
+  totalCm+=cm;
+  if(includeColor){
+   const color=String(p.color||'').trim()||'بدون رنگ مشخص';
+   byColor.set(color,(byColor.get(color)||0)+cm);
+  }
  };
  (state.wardrobes||[]).forEach(w=>{
   const items=w.id===state.activeWardrobeId&&state.items?.length?state.items:(w.items||[]);
-  items.forEach(item=>(item.parts||[]).forEach(addPart));
-  (w.facadeRows||[]).forEach(addPart);
+  items.forEach(item=>(item.parts||[]).forEach(p=>addPart(p,false)));
+  (w.facadeRows||[]).forEach(p=>addPart(p,true));
  });
  if(state.activeWardrobeId&&!(state.wardrobes||[]).some(w=>w.id===state.activeWardrobeId))
-  (state.items||[]).forEach(item=>(item.parts||[]).forEach(addPart));
+  (state.items||[]).forEach(item=>(item.parts||[]).forEach(p=>addPart(p,false)));
  return {totalCm,byColor};
 }
 function renderWardrobeTapeSummary(){
