@@ -518,12 +518,21 @@ $('clearWardrobe').addEventListener('click',()=>{
  if(!confirm('تمام اطلاعات پروژه، باکس‌ها/فریم‌ها و قطعات این بخش پاک شوند؟ این عملیات از طریق واگرد قابل برگشت است.'))return;
  if(wardrobeHistoryBase){wardrobeUndoStack.push(wardrobeHistoryBase);if(wardrobeUndoStack.length>30)wardrobeUndoStack.shift();wardrobeRedoStack=[];}
  state={mode:'body',door:1,items:[],itemsByMode:{body:[],frame:[]},materials:['']};
- ['projectName','projectDate','projectCustomer','projectPhone','projectAddress','projectType','projectInstaller','bodyMdfType','projectDescription','totalWidth','totalHeight','totalDepth'].forEach(id=>$(id).value='');
+ ['projectName','projectDate','projectCustomer','projectPhone','projectAddress','projectType','projectInstaller','bodyMdfType','projectDescription','totalWidth','totalHeight','totalDepth'].forEach(id=>$(id).value='');if(!$('projectDate').value)setProjectDate(isoDate(new Date()));
  $('itemCount').value='3';$('bodyKick').value='10';$('frameWidth').value='9';$('frameKick').value='10';
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode==='body'));
  $('bodyOptions').classList.remove('hidden');$('frameOptions').classList.add('hidden');
  document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===1));
- renderMaterials();renderItems();updateSummary();renderWardrobeOutput();// پیمایش با Enter مثل فرم یونیت: هر فیلد به فیلد بعدی می‌رود.
+ renderMaterials();renderItems();updateSummary();renderWardrobeOutput();if(!$('projectDate').value)setProjectDate(isoDate(new Date()));wardrobeScheduleSave();
+});
+document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items')||e.target.closest('#frontMaterials'))return;wardrobeRecordHistory();wardrobeScheduleSave()});
+document.querySelector('.app').addEventListener('change',()=>{wardrobeRecordHistory();wardrobeScheduleSave()});
+const originalWardrobeSave=save;
+save=function(){originalWardrobeSave();wardrobeRecordHistory();wardrobeScheduleSave()};
+window.addEventListener('beforeunload',()=>{clearTimeout(wardrobeSaveTimer);wardrobeSaveNow()});
+wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
+
+// پیمایش با Enter مثل فرم یونیت: هر فیلد به فیلد بعدی می‌رود.
 document.querySelector('.app').addEventListener('keydown',e=>{
  const el=e.target;
  if(e.key!=='Enter'||!el.matches('input,select,textarea')||el.tagName==='TEXTAREA'||el.type==='file')return;
@@ -543,13 +552,6 @@ document.querySelector('.app').addEventListener('keydown',e=>{
 });
 
 wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
-if(!$('projectDate').value)setProjectDate(isoDate(new Date()));wardrobeScheduleSave();
-});
-document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items')||e.target.closest('#frontMaterials'))return;wardrobeRecordHistory();wardrobeScheduleSave()});
-document.querySelector('.app').addEventListener('change',()=>{wardrobeRecordHistory();wardrobeScheduleSave()});
-const originalWardrobeSave=save;
-save=function(){originalWardrobeSave();wardrobeRecordHistory();wardrobeScheduleSave()};
-window.addEventListener('beforeunload',()=>{clearTimeout(wardrobeSaveTimer);wardrobeSaveNow()});
-wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
 
+if(!$('projectDate').value)setProjectDate(isoDate(new Date()));
 </script><script src="Wardrobe-Drive-Sync.js?v=20261209-4"></script></body></html>
