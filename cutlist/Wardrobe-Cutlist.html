@@ -340,6 +340,7 @@ function calculateWardrobe(){
    const edges={};
    if(!isThreeMM){
     if(isDrawerFaceOrSide){edges.top='نوار';edges.bottom='شیار'}
+    else if(name==='طبقه عادی'){edges.top='نوار'}
     else if(isDrawerBodySide){edges.top='نوار'}
     else if(!isFixedSide&&isBase){edges.top='نوار'}
    }
