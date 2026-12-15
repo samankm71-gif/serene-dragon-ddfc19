@@ -156,7 +156,7 @@ $('projectName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDef
 $('projectDate').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('jalaliPicker').classList.toggle('hidden');renderJalaliPicker()}});
 $('jalaliPrev').onclick=()=>{pickerMonth--;if(pickerMonth<1){pickerMonth=12;pickerYear--}renderJalaliPicker()};
 $('jalaliNext').onclick=()=>{pickerMonth++;if(pickerMonth>12){pickerMonth=1;pickerYear++}renderJalaliPicker()};
-$('jalaliDays').addEventListener('click',e=>{let b=e.target.closest('[data-jalali-iso]');if(!b)return;setProjectDate(b.dataset.jalaliIso);$('jalaliPicker').classList.add('hidden');$('projectAddress').focus()});
+$('jalaliDays').addEventListener('click',e=>{let b=e.target.closest('[data-jalali-iso]');if(!b)return;setProjectDate(b.dataset.jalaliIso);$('jalaliPicker').classList.add('hidden');$('projectCustomer').focus()});
 $('jalaliToday').onclick=()=>{setProjectDate(isoDate(new Date()));$('jalaliPicker').classList.add('hidden');$('projectAddress').focus()};
 document.addEventListener('click',e=>{if(!e.target.closest('.date-field'))$('jalaliPicker').classList.add('hidden')});
 
@@ -523,7 +523,27 @@ $('clearWardrobe').addEventListener('click',()=>{
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode==='body'));
  $('bodyOptions').classList.remove('hidden');$('frameOptions').classList.add('hidden');
  document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===1));
- renderMaterials();renderItems();updateSummary();renderWardrobeOutput();wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();wardrobeScheduleSave();
+ renderMaterials();renderItems();updateSummary();renderWardrobeOutput();// پیمایش با Enter مثل فرم یونیت: هر فیلد به فیلد بعدی می‌رود.
+document.querySelector('.app').addEventListener('keydown',e=>{
+ const el=e.target;
+ if(e.key!=='Enter'||!el.matches('input,select,textarea')||el.tagName==='TEXTAREA'||el.type==='file')return;
+ if(el.id==='projectDate'){e.preventDefault();$('jalaliPicker').classList.toggle('hidden');renderJalaliPicker();return}
+ if(el.readOnly)return;
+ e.preventDefault();
+ if(el.id==='projectName'){$('projectDate').focus();$('jalaliPicker').classList.remove('hidden');renderJalaliPicker();return}
+ const projectFields=['projectCustomer','projectPhone','projectAddress','projectType','projectInstaller','bodyMdfType','projectDescription'];
+ const projectIndex=projectFields.indexOf(el.id);
+ if(projectIndex>=0){const next=$(projectFields[projectIndex+1]);if(next){next.focus();next.select?.();return}if(el.id==='projectDescription'){$('totalWidth').focus();$('totalWidth').select?.();return}}
+ const section=el.closest('.section')||document.querySelector('.app');
+ const fields=[...section.querySelectorAll('input:not([type=file]):not([readonly]),select,textarea')].filter(x=>!x.disabled&&x.offsetParent!==null);
+ const at=fields.indexOf(el);
+ if(at>=0&&fields[at+1]){fields[at+1].focus();fields[at+1].select?.();return}
+ const nextAction=section.querySelector('#buildItems,#addWardrobeBox,#buildWardrobe');
+ if(nextAction)nextAction.focus();
+});
+
+wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
+if(!$('projectDate').value)setProjectDate(isoDate(new Date()));wardrobeScheduleSave();
 });
 document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items')||e.target.closest('#frontMaterials'))return;wardrobeRecordHistory();wardrobeScheduleSave()});
 document.querySelector('.app').addEventListener('change',()=>{wardrobeRecordHistory();wardrobeScheduleSave()});
