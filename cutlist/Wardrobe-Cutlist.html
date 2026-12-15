@@ -418,7 +418,7 @@ $('frontMaterials').addEventListener('input',()=>{state.materials=materials();sa
 $('frontMaterials').addEventListener('click',e=>{const b=e.target.closest('[data-del-mat]');if(!b)return;state.materials=materials();state.materials.splice(Number(b.dataset.delMat),1);renderMaterials();save()});
 document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items')||e.target.closest('#frontMaterials'))return;if(['totalWidth','totalHeight','totalDepth'].includes(e.target.id)&&state.items.length)updateSummary();save()});
 function restore(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;const p=d.project||{},dims=d.dimensions||{};Object.keys(p).forEach(k=>{if(k==='materials'){state.materials=p.materials||[''];return}if($(k))$(k).value=p[k]||''});Object.keys(dims).forEach(k=>{if($(k))$(k).value=dims[k]});state.mode=d.state?.mode==='frame'?'frame':'body';state.door=Number(d.state?.door)||1;state.itemsByMode=d.state?.itemsByMode&&typeof d.state.itemsByMode==='object'?d.state.itemsByMode:{body:Array.isArray(d.state?.items)?d.state.items:[],frame:[]};state.items=Array.isArray(state.itemsByMode[state.mode])?state.itemsByMode[state.mode]:[];state.wardrobes=Array.isArray(d.state?.wardrobes)?d.state.wardrobes:[];state.activeWardrobeId=d.state?.activeWardrobeId||null;state.activeWardrobeName=d.state?.activeWardrobeName||'';state.activeFacadeRows=Array.isArray(d.state?.activeFacadeRows)?d.state.activeFacadeRows:newWardrobeFacadeRows();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));$('bodyOptions').classList.toggle('hidden',state.mode!=='body');$('frameOptions').classList.toggle('hidden',state.mode!=='frame');renderMaterials();document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===state.door));}catch(e){}}
-renderMaterials();renderItems();updateSummary();renderWardrobeOutput();renderWardrobeCollection();
+restore();renderMaterials();renderItems();updateSummary();renderWardrobeOutput();renderWardrobeCollection();
 
 /* مدیریت پروژه مستقل کمد: ذخیره خودکار و تاریخچه واگرد/ازنو */
 const WARDROBE_AUTO_KEY='zibasazan_wardrobe_autodraft_v1';
@@ -461,7 +461,7 @@ function wardrobeRestoreSnapshot(raw){
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
  $('bodyOptions').classList.toggle('hidden',state.mode!=='body');$('frameOptions').classList.toggle('hidden',state.mode!=='frame');
  document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===state.door));
- restore();renderMaterials();renderItems();updateSummary();renderWardrobeOutput();renderWardrobeCollection();localStorage.setItem(KEY,raw);localStorage.setItem(WARDROBE_AUTO_KEY,raw);
+ renderMaterials();renderItems();updateSummary();renderWardrobeOutput();renderWardrobeCollection();localStorage.setItem(KEY,raw);localStorage.setItem(WARDROBE_AUTO_KEY,raw);
  wardrobeHistoryBase=raw;wardrobeHistoryButtons();
  }catch(e){alert('بازیابی این مرحله انجام نشد.')}
 }
