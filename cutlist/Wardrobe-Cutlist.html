@@ -546,21 +546,29 @@ function wardrobeSmartCutEdgeCode(part){
   if(counts.T.faceBack)out.push(counts.T.faceBack+'TFB');if(counts.A.faceBack)out.push(counts.A.faceBack+'AFB');
  return out.join('+');
 }
-function wardrobeSmartCutRows(category){
+function wardrobeSmartCutRows(category,wardrobeId=null,sourceFilter=null){
  if(state.activeWardrobeId&&state.items.some(x=>Array.isArray(x.parts)&&x.parts.length))saveCurrentWardrobe();
- const rows=[];
- const allParts=[];state.wardrobes.forEach(w=>(w.items||[]).forEach(item=>(item.parts||[]).forEach(part=>allParts.push({part,category:'body'}))));
- if(state.items.some(x=>Array.isArray(x.parts)&&x.parts.length)&&!state.wardrobes.some(w=>w.id===state.activeWardrobeId))state.items.forEach(item=>(item.parts||[]).forEach(part=>allParts.push({part,category:'body'})));
- state.wardrobes.forEach(w=>(w.facadeRows||[]).forEach(part=>allParts.push({part,category:'facade'})));
- allParts.forEach(({part,category:source})=>{
-  const three=/^3MM$/i.test(String(part.name||'').trim())||/3\s*MM|3MM|سه\s*میل|۳\s*میل/i.test(String(part.name||''));
+ const rows=[],allParts=[];
+ state.wardrobes.forEach(w=>{
+  if(wardrobeId&&w.id!==wardrobeId)return;
+  if(sourceFilter!=='facade')(w.items||[]).forEach(item=>(item.parts||[]).forEach(part=>allParts.push({part,source:'body'})));
+  if(sourceFilter!=='body')(w.facadeRows||[]).forEach(part=>allParts.push({part,source:'facade'}));
+ });
+ if(!wardrobeId&&state.items.some(x=>Array.isArray(x.parts)&&x.parts.length)&&!state.wardrobes.some(w=>w.id===state.activeWardrobeId)&&sourceFilter!=='facade')
+  state.items.forEach(item=>(item.parts||[]).forEach(part=>allParts.push({part,source:'body'})));
+ const grouped=new Map();
+ allParts.forEach(({part,source})=>{
+  const three=source==='body'&&isWardrobeThreeMM(part);
   if((source==='facade'?'16':(three?'3':'16'))!==category)return;
   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
   const hasCNC=/CNC/i.test(JSON.stringify(part));
-  const description=[source==='facade'?String(part.edge||''):wardrobeSmartCutEdgeCode(part),part.color||'',part.note||'',hasCNC?'CNC':''].filter(Boolean).join('+ ');
-  rows.push({length,width,qty,description});
+  const description=[wardrobeSmartCutEdgeCode(part),String(part.color||'').trim(),String(part.note||'').trim(),hasCNC?'CNC':''].filter(Boolean).join('+ ');
+  const key=[length,width,category,description].join('|');
+  if(!grouped.has(key))grouped.set(key,{length,width,qty:0,description});
+  grouped.get(key).qty+=qty;
  });
+ grouped.forEach(row=>rows.push(row));
  return rows;
 }
 function downloadWardrobeSmartCutCSV(category){
