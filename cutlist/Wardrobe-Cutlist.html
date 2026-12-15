@@ -564,7 +564,7 @@ function wardrobeSmartCutRows(category,wardrobeId=null,sourceFilter=null){
   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
   const hasCNC=/CNC/i.test(JSON.stringify(part));
   const description=[wardrobeSmartCutEdgeCode(part),String(part.color||'').trim(),String(part.note||'').trim(),hasCNC?'CNC':''].filter(Boolean).join('+ ');
-  const key=[length,width,category,description].join('|');
+  const key=[source,length,width,category,description].join('|');
   if(!grouped.has(key))grouped.set(key,{length,width,qty:0,description});
   grouped.get(key).qty+=qty;
  });
