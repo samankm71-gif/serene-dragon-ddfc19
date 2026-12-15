@@ -465,7 +465,7 @@ function downloadWardrobeSmartCutCSV(category){
  const rows=wardrobeSmartCutRows(category);
  if(!rows.length){alert('برای این دسته قطعه‌ای جهت خروجی وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
- const csv=rows.map((r,i)=>[i+1,r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.description].join(',')).join('\r\n');
+ const csv=rows.map((r,i)=>[r.qty,'',num(r.length)+' cm',num(r.width)+' cm','',r.description,'',''].join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=category==='16'?'zibasazan-wardrobe-MDF-16mm.csv':'zibasazan-wardrobe-MDF-3mm.csv';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
