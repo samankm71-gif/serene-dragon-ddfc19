@@ -852,7 +852,7 @@ function exportCSV(){
  const num=n=>String(Number(n.toFixed(3)));
  const files=[...grouped.entries()].map(([color,rows])=>{
   // کد لبه و فقط توضیح CNC در ستون توضیحات SmartCUT
-  const csv=rows.map((r,i)=>[i+1,r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.description].join(',')).join('\r\n');
+  const csv=rows.map((r,i)=>[i+1,'','',r.qty,num(r.length)+' cm',num(r.width)+' cm','','','',r.description].join(',')).join('\r\n');
   const safeColor=color.replace(/[\\\\/:*?"<>|]/g,'-').replace(/\\s+/g,'-');
   return {name:'zibasazan-Fronts-MDF-16mm-'+safeColor+'.csv',blob:new Blob([csv],{type:'text/csv;charset=utf-8;'})};
  });
