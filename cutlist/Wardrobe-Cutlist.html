@@ -140,6 +140,7 @@
 <script>
 const $=id=>document.getElementById(id),KEY='zibasazan_wardrobe_draft_v3';
 let state={mode:'body',door:1,items:[],itemsByMode:{body:[],frame:[]},materials:[''],wardrobes:[],activeWardrobeId:null,activeWardrobeName:'',activeFacadeRows:null};
+document.addEventListener('click',e=>{if(e.target.closest('#clearWardrobe'))clearWardrobePage()});
  $('wardrobeItemsSection').classList.remove('hidden');
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const jalaliFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',{day:'numeric',month:'long',year:'numeric'});
@@ -555,7 +556,7 @@ $('printWardrobeAll').addEventListener('click',printWardrobeProject);
 $('wardrobeCsv16').addEventListener('click',()=>downloadWardrobeSmartCutCSV('16'));
 $('wardrobeCsv3').addEventListener('click',()=>downloadWardrobeSmartCutCSV('3'));
 
-$('clearWardrobe').addEventListener('click',()=>{
+function clearWardrobePage(){
  if(!confirm('تمام اطلاعات واردشده، کمدهای ثبت‌شده، باکس‌ها/فریم‌ها و خروجی قطعات این صفحه پاک شوند؟ فایل ذخیره‌شده دستی شما حذف نخواهد شد.'))return;
  clearTimeout(wardrobeSaveTimer);
  if(wardrobeHistoryBase){wardrobeUndoStack.push(wardrobeHistoryBase);if(wardrobeUndoStack.length>30)wardrobeUndoStack.shift();}
@@ -584,7 +585,8 @@ $('clearWardrobe').addEventListener('click',()=>{
  wardrobeHistoryBase=blankSnapshot;
  wardrobeHistoryButtons();
  $('wardrobeSaveStatus').textContent='صفحه پاکسازی شد؛ آماده ثبت پروژه جدید';
- });
+ }
+
 document.querySelector('.app').addEventListener('input',e=>{if(e.target.closest('#items')||e.target.closest('#frontMaterials'))return;wardrobeRecordHistory();wardrobeScheduleSave()});
 document.querySelector('.app').addEventListener('change',()=>{wardrobeRecordHistory();wardrobeScheduleSave()});
 const originalWardrobeSave=save;
