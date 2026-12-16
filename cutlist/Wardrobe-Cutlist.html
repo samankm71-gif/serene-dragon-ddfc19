@@ -279,6 +279,11 @@ $('output').addEventListener('change',e=>{
  const item=state.items[Number(el.dataset.unit)],ids=el.dataset.indices.split(',').map(Number),field=el.dataset.wpartField,value=Number(el.value)||0;
  if(!item)return;
   if(field==='name'){ids.forEach(j=>{if(item.parts[j])item.parts[j].customName=el.value.trim()});renderWardrobeOutput();save();return;}
+ if(field==='qty'){
+  // Match Unit: keep the grouped quantity on the first source part only.
+  ids.forEach((j,k)=>{if(item.parts[j])item.parts[j].qty=k===0?value:0});
+  renderWardrobeOutput();save();return;
+ }
  const previousValues=new Map();
  ids.forEach(j=>{if(item.parts[j]){previousValues.set(item.parts[j],Number(item.parts[j][field])||0);item.parts[j][field]=value}});
  syncWardrobeThreeMM(item,ids.map(j=>item.parts[j]),field,previousValues);
@@ -714,6 +719,38 @@ const originalWardrobeSave=save;
 save=function(){originalWardrobeSave();wardrobeRecordHistory();wardrobeScheduleSave()};
 window.addEventListener('beforeunload',()=>{clearTimeout(wardrobeSaveTimer);wardrobeSaveNow()});
 wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
+
+// Wardrobe table navigation mirrors Unit grouped-part navigation.
+document.querySelector('.app').addEventListener('keydown',e=>{
+ const el=e.target;
+ const fieldSelectors=['[data-wpart-field]','[data-saved-body-field]','[data-saved-body-name]','[data-facade-field]'];
+ const selector=fieldSelectors.find(q=>el.matches?.(q));
+ if(!selector)return;
+ const table=el.closest('table');if(!table)return;
+ const row=el.closest('tr');
+ const rowFields=row?[...row.querySelectorAll('input:not([type=file]):not([readonly]),select,textarea')].filter(x=>!x.disabled):[];
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+  e.preventDefault();e.stopPropagation();
+  const attr=[...el.attributes].find(a=>a.name.startsWith('data-')&&a.name!=='data-indices');if(!attr)return;
+  const peers=[...table.querySelectorAll(selector)].filter(x=>x.getAttribute(attr.name)===el.getAttribute(attr.name));
+  const at=peers.indexOf(el),target=peers[at+(e.key==='ArrowUp'?-1:1)];if(target){target.focus();target.select?.()}return;
+ }
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();e.stopPropagation();const at=rowFields.indexOf(el),next=rowFields[at+(e.key==='ArrowLeft'?1:-1)];if(next){next.focus();next.select?.()}return;
+ }
+ if(e.key==='Enter'){
+  e.preventDefault();e.stopPropagation();
+  const all=[...table.querySelectorAll('input:not([type=file]):not([readonly]),select,textarea')].filter(x=>!x.disabled);
+  const at=all.indexOf(el),next=all[at+1];if(!next)return;
+  const attrs=[...next.attributes].filter(a=>a.name.startsWith('data-')).map(a=>[a.name,a.value]);
+  const tag=next.tagName,type=next.type;
+  el.dispatchEvent(new Event('change',{bubbles:true}));
+  if(next.isConnected){next.focus();next.select?.();return}
+  const scope=table.isConnected?table:document.querySelector('.app');
+  const rebuilt=[...scope.querySelectorAll('input,select,textarea')].find(x=>x.tagName===tag&&x.type===type&&attrs.every(([k,v])=>x.getAttribute(k)===v));
+  rebuilt?.focus();rebuilt?.select?.();
+ }
+},true);
 
 // پیمایش با Enter مثل فرم یونیت: هر فیلد به فیلد بعدی می‌رود.
 document.querySelector('.app').addEventListener('keydown',e=>{
