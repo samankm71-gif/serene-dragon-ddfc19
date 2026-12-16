@@ -142,7 +142,7 @@
 <script>
 const $=id=>document.getElementById(id),KEY='zibasazan_wardrobe_draft_v3';
 let state={mode:'body',door:1,items:[],itemsByMode:{body:[],frame:[]},materials:[''],wardrobes:[],activeWardrobeId:null,activeWardrobeName:'',activeFacadeRows:null,titleEdits:{}};
-document.addEventListener('click',e=>{if(e.target.closest('#clearWardrobe'))clearWardrobePage()});
+document.addEventListener('click',e=>{if(e.target.closest('#clearWardrobe')){clearWardrobePage();return}const build=e.target.closest('#buildItems');if(build){e.preventDefault();try{buildItems()}catch(err){console.error(err);alert('خطا در ساخت باکس‌ها: '+(err?.message||err))}return}const calc=e.target.closest('#buildWardrobe');if(calc){e.preventDefault();try{calculateWardrobe()}catch(err){console.error(err);alert('خطا در محاسبه قطعات: '+(err?.message||err))}}},true);
  $('wardrobeItemsSection').classList.remove('hidden');
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const jalaliFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',{day:'numeric',month:'long',year:'numeric'});
@@ -505,8 +505,8 @@ function addWardrobeBox(){
 function buildItems(){$('wardrobeItemsSection').classList.remove('hidden');const count=Math.max(1,Math.min(40,Math.floor(val('itemCount'))||1)),total=val('totalWidth');if(total<=0||val('totalHeight')<=0||val('totalDepth')<=0){alert('لطفاً طول، ارتفاع و عمق کلی کمد را وارد کن.');return}const old=state.items;state.items=Array.from({length:count},(_,i)=>{const prev=old[i]||{};return {width:prev.width!==undefined&&old.length===count?prev.width:(total/count).toFixed(1),widthLocked:old.length===count&&prev.widthLocked===true,drawers:prev.drawers||0,shelves:prev.shelves||0,sideType:prev.sideType||(prev.strip==='yes'?'strip':'full'),position:prev.position||(count===1?'middle':i===0?'left':i===count-1?'right':'middle'),topHeight:prev.topHeight||50,frameRightSide:old.length===count&&prev.frameRightSide!==undefined?prev.frameRightSide:frameSideDefaults(count,count-i).right,frameLeftSide:old.length===count&&prev.frameLeftSide!==undefined?prev.frameLeftSide:frameSideDefaults(count,count-i).left,storage:prev.storage||'yes',strip:prev.strip||'no'}});renderItems();save()}
 function setMode(mode){state.itemsByMode=state.itemsByMode||{body:[],frame:[]};state.itemsByMode[state.mode]=state.items;state.mode=mode;state.items=Array.isArray(state.itemsByMode[mode])?state.itemsByMode[mode]:[];state.door=1;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('bodyOptions').classList.toggle('hidden',mode!=='body');$('frameOptions').classList.toggle('hidden',mode!=='frame');$('itemCount').value=state.items.length||3;renderItems();save()}
 function setDoor(n){state.door=n;document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===n));updateSummary();save()}
-$('buildItems').addEventListener('click',buildItems);$('addWardrobeBox').addEventListener('click',addWardrobeBox);
-$('buildWardrobe').addEventListener('click',calculateWardrobe);
+$('addWardrobeBox').addEventListener('click',addWardrobeBox);
+
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 document.querySelectorAll('[data-door]').forEach(b=>b.addEventListener('click',()=>setDoor(Number(b.dataset.door))));
 $('items').addEventListener('input',e=>{const card=e.target.closest('[data-i]');if(!card)return;const x=state.items[Number(card.dataset.i)],k=e.target.dataset.key;if(!x||!k||k==='width')return;x[k]=e.target.value;updateSummary();updateWidths();save()});
