@@ -572,8 +572,8 @@ function wardrobeRestoreSnapshot(raw){
  $('bodyOptions').classList.toggle('hidden',state.mode!=='body');$('frameOptions').classList.toggle('hidden',state.mode!=='frame');
  document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===state.door));
  renderMaterials();renderItems();updateSummary();renderWardrobeOutput();renderWardrobeCollection();localStorage.setItem(KEY,raw);localStorage.setItem(WARDROBE_AUTO_KEY,raw);
- wardrobeHistoryBase=raw;wardrobeHistoryButtons();
- }catch(e){alert('بازیابی این مرحله انجام نشد.')}
+ wardrobeHistoryBase=raw;wardrobeHistoryButtons();return true;
+ }catch(e){alert('بازیابی این مرحله انجام نشد.');return false}
 }
 $('wardrobeUndo').addEventListener('click',()=>{if(!wardrobeUndoStack.length)return;wardrobeRedoStack.push(wardrobeProjectSnapshot());wardrobeRestoreSnapshot(wardrobeUndoStack.pop())});
 $('wardrobeRedo').addEventListener('click',()=>{if(!wardrobeRedoStack.length)return;wardrobeUndoStack.push(wardrobeProjectSnapshot());wardrobeRestoreSnapshot(wardrobeRedoStack.pop())});
@@ -779,4 +779,4 @@ document.querySelector('.app').addEventListener('keydown',e=>{
 wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
 
 if(!$('projectDate').value)setProjectDate(isoDate(new Date()));
-</script><script src="Wardrobe-Drive-Sync.js?v=20261209-4"></script></body></html>
+</script><script src="Wardrobe-Drive-Sync.js?v=20261216-5"></script></body></html>
