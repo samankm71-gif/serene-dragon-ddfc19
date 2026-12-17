@@ -321,7 +321,7 @@ function calculateWardrobe(){
     if(!drawerDepth)warnings.push(unit+': عمق '+D+' سانتی‌متر در بازه‌های تعریف‌شده عمق کشو نیست؛ قطعات کشو ساخته نشد.');
     else{
      const boxHeight=drawers*20,drawerSideDepth=drawerDepth-5;
-     const drawerFrontLength=state.door>=3?width-9.1:opening-2*fixed-9.1;
+     const drawerFrontLength=state.door>=3?width-9.3:opening-2*fixed-9.3;
      const topDepth=state.door>=3?D:53;
      add(unit,'سقف کشو',innerLength,topDepth,1,strip?'جای بغل‌ها داخل سقف کشو برش داده شود':'');
      if(state.door<=2){
@@ -354,7 +354,7 @@ function calculateWardrobe(){
     const drawerDepth=D>=58&&D<68?50:D>=68&&D<78?60:0;
     if(!drawerDepth)warnings.push(unit+': عمق '+D+' سانتی‌متر در بازه‌های تعریف‌شده عمق کشو نیست؛ قطعات کشو ساخته نشد.');
     else{
-     const boxHeight=drawers*20,frontLen=state.door>=3?opening-9.1:opening-2*fixed-9.1;
+     const boxHeight=drawers*20,frontLen=state.door>=3?opening-9.3:opening-2*fixed-9.3;
      add(unit,'بغل بدنه کشو',boxHeight,drawerDepth-5,2);
      if(state.door<=2)add(unit,'ثابتی کنار بدنه کشو',boxHeight,fixed,2);
      add(unit,'جلو و عقب کشو',frontLen,17,drawers*2,'جلو و عقب در یک ردیف مشترک');
