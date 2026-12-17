@@ -461,7 +461,7 @@ function wardrobeTapeSummaryData(){
 function wardrobeHardwareRecords(){const records=(state.wardrobes||[]).map(w=>({...w}));if(state.activeWardrobeId){const current=currentWardrobeRecord(),i=records.findIndex(w=>w.id===state.activeWardrobeId);if(i>=0)records[i]=current;else if(state.items.some(x=>(x.parts||[]).length))records.push(current)}else if(state.items.some(x=>(x.parts||[]).length))records.push(currentWardrobeRecord());return records;}
 function calculateWardrobeHardware(records=wardrobeHardwareRecords()){
  const result={bases:{},soft:0,ordinary:0,bifold180:0,rails:{}};
- const hingeCount=(height,width)=>{height=Number(height)||0;width=Number(width)||0;if(height<=0||height>245)return 0;if(height<=110)return 2;if(height<=180)return 3;if(height<=220)return 4;return width<=45?4:5};
+ const hingeCount=(height,width)=>{height=Number(height)||0;width=Number(width)||0;if(height<=0)return 0;if(height<=130)return 2;if(height<=180)return 3;if(height<=230)return 4;return width<=45?4:5};
  (records||[]).forEach(w=>{
   if(w.mode!=='frame'){const kick=Number(w.kickHeight)||10,key=String(kick===10?10:14);(w.items||[]).forEach(item=>{const width=Number(item.width)||0;if(width>0)result.bases[key]=(result.bases[key]||0)+(width<85?4:5)});}
   (w.facadeRows||[]).forEach(p=>{const name=String(p.name||'').trim(),qty=Math.max(0,Number(p.qty)||0),height=Number(p.length)||0,width=Number(p.width)||0;if(!qty||!height||!width||!name.includes('درب')||name.includes('کشو'))return;if(name.includes('بایفولدی'))result.bifold180+=4*qty;else if(name.includes('جکی'))result.ordinary+=hingeCount(height,width)*qty;else result.soft+=hingeCount(height,width)*qty;});
