@@ -458,10 +458,9 @@ function wardrobeTapeSummaryData(){
 function renderWardrobeTapeSummary(){
  const box=$('wardrobeTapeSummary');if(!box)return;
  const data=wardrobeTapeSummaryData(),meters=cm=>fa((cm/100).toFixed(2))+' متر';
- const renderColors=(map)=>{const colors=[...map.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa'));return colors.length?'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">'+colors.map(([color,cm])=>'<span style="padding:6px 10px;border:1px solid #dce5df;border-radius:8px;background:#f7faf8">'+esc(color)+': <b>'+meters(cm)+'</b></span>').join('')+'</div>':'<div style="margin-top:5px;color:#777">موردی ثبت نشده است.</div>'};
- box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><strong>متراژ کل نوار: '+meters(data.totalCm)+'</strong></div>'+
- '<div style="margin-top:10px;padding-top:8px;border-top:1px solid #e4ebe6"><b>قطعات کمد (مستقل از درب و نما): '+meters(data.bodyTotalCm)+'</b><div style="margin-top:5px">تفکیک رنگ قطعات کمد:</div>'+renderColors(data.bodyByColor)+'</div>'+
- '<div style="margin-top:10px;padding-top:8px;border-top:1px solid #e4ebe6"><b>درب و نما، همراه قطعات کمدِ دارای کد رنگ مشترک: '+meters(data.facadeTotalCm)+'</b><div style="margin-top:5px">متراژ نوار به تفکیک رنگ:</div>'+renderColors(data.facadeByColor)+'</div>';
+ const colors=new Map([...data.bodyByColor.entries(),...data.facadeByColor.entries()]);
+ box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;line-height:1.9"><b>متراژ کل نوار: '+meters(data.totalCm)+'</b><b>متراژ نوار بدنه‌ها: '+meters(data.bodyTotalCm)+'</b></div>'+
+ '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:3px;line-height:1.9"><b>متراژ نوار به تفکیک رنگ:</b> '+([...colors.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa')).map(([color,cm])=>'<span>'+esc(color)+' '+meters(cm)+'</span>').join('<span style="color:#aaa"> | </span>')||'<span style="color:#777">—</span>')+'</div>';
 }
 function renderWardrobeCollection(){
  const root=$('wardrobeCollection');if(!root)return;const outputNode=$('output');
