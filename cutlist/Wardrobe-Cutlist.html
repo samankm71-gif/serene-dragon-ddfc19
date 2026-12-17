@@ -857,13 +857,16 @@ document.querySelector('.app').addEventListener('keydown',e=>{
  const row=el.closest('tr');
  const rowFields=row?[...row.querySelectorAll('input:not([type=file]):not([readonly]),select,textarea')].filter(x=>!x.disabled):[];
  if(e.key==='ArrowUp'||e.key==='ArrowDown'){
-  e.preventDefault();e.stopPropagation();
   const attr=[...el.attributes].find(a=>a.name.startsWith('data-')&&a.name!=='data-indices');if(!attr)return;
   const peers=[...table.querySelectorAll(selector)].filter(x=>x.getAttribute(attr.name)===el.getAttribute(attr.name));
-  const at=peers.indexOf(el),target=peers[at+(e.key==='ArrowUp'?-1:1)];if(target){target.focus();target.select?.()}return;
+  const at=peers.indexOf(el),target=peers[at+(e.key==='ArrowUp'?-1:1)];
+  if(target){e.preventDefault();e.stopPropagation();target.focus();target.select?.()}return;
  }
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-  e.preventDefault();e.stopPropagation();const at=rowFields.indexOf(el),next=rowFields[at+(e.key==='ArrowLeft'?1:-1)];if(next){next.focus();next.select?.()}return;
+  // Keep native cursor movement inside editable text fields.
+  if(el.matches('input:not([type=number]),textarea'))return;
+  const at=rowFields.indexOf(el),next=rowFields[at+(e.key==='ArrowLeft'?1:-1)];
+  if(next){e.preventDefault();e.stopPropagation();next.focus();next.select?.()}return;
  }
  if(e.key==='Enter'){
   e.preventDefault();e.stopPropagation();
