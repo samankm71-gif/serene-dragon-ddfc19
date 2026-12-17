@@ -423,9 +423,9 @@ window.cycleWardrobeFacadeEdge=(wid,row,side)=>{
  if(w.id===state.activeWardrobeId)state.activeFacadeRows=w.facadeRows;renderWardrobeCollection();save();
 };
 function wardrobeTapeColorFromDescription(p){
- const description=String(p?.description||'').replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').trim();
- const match=description.match(/نوار(?:\\s*(?:رنگی|رنگ))?\\s*[:：\\-]?\\s*(مشکی|سفید|طوسی|خاکستری|خاکستری روشن|خاکستری تیره|کرم|قهوه‌ای|قهوه ای|گردویی|فندقی|بژ|طلایی|نقره‌ای|نقره ای|زرد|قرمز|سبز|آبی|چوبی|طرح چوب|ونگه|آنتراسیت)(?=\\s|$|،|,)/);
- return match?match[1].replace('قهوه ای','قهوه‌ای').replace('نقره ای','نقره‌ای'):''; 
+ const description=String(p?.description||'').replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').replace(/[\u200c\u200f\u0640]/g,' ').replace(/[ًٌٍَُِّْ]/g,'').trim();
+ const match=description.match(/نوار(?:\s*(?:رنگی|رنگ))?\s*[:：\-]?\s*(خاکستری روشن|خاکستری تیره|طرح چوب|قهوه‌ای|قهوه ای|نقره‌ای|نقره ای|آنتراسیت|مشکی|سفید|طوسی|خاکستری|کرم|گردویی|فندقی|بژ|طلایی|زرد|قرمز|سبز|آبی|چوبی|ونگه)(?=\s|$|،|,|؛|;)/);
+ return match?match[1].replace('قهوه ای','قهوه‌ای').replace('نقره ای','نقره‌ای'):'';
 }
 function wardrobeTapeSummaryData(){
  const bodyByColor=new Map(),facadeByColor=new Map();let bodyTotalCm=0,facadeTotalCm=0;
