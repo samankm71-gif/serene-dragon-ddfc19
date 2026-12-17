@@ -433,11 +433,15 @@ function wardrobeNormalizeTapeColor(value){
 function wardrobeDeclaredTapeColorFromDescription(p,declaredColors){
  const description=wardrobeNormalizeTapeColor(p?.description);
  if(!description)return '';
+ const marker=/(?:^|[^a-z0-9])(?:نوار|navar)(?=$|[^a-z0-9])/i.exec(description);
+ if(!marker)return '';
+ const afterMarker=description.slice(marker.index+marker[0].length).trim();
+ if(!afterMarker)return '';
  const candidates=[...new Set((declaredColors||[]).map(x=>String(x||'').trim()).filter(Boolean))]
   .map(color=>({color,normalized:wardrobeNormalizeTapeColor(color)}))
   .filter(x=>x.normalized)
   .sort((a,b)=>b.normalized.length-a.normalized.length);
- const found=candidates.find(x=>description.includes(x.normalized));
+ const found=candidates.find(x=>afterMarker.startsWith(x.normalized));
  return found?.color||'';
 }
 function wardrobeTapeSummaryData(){
