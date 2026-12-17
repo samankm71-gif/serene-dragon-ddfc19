@@ -718,7 +718,9 @@ function downloadWardrobeSmartCutCSV(category,wardrobeId=null){
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  const wardrobe=wardrobeId?state.wardrobes.find(w=>w.id===wardrobeId):null;
  const suffix=wardrobe?'-'+String(wardrobe.name||'wardrobe').replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-'):'';
- a.href=url;a.download=(category==='16'?'zibasazan-wardrobe-MDF-16mm':'zibasazan-wardrobe-MDF-3mm')+suffix+'.csv';
+ const rawMaterial=String($('bodyMdfType').value||'').trim().replace(/^MDF[\s_-]*/i,'').trim();
+ const safeMaterial=rawMaterial.replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-');
+ a.href=url;a.download=category==='16'?'MDF'+(safeMaterial?'-'+safeMaterial:'')+'.csv':'3MM-komod.csv';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function downloadWardrobeFacadeSmartCutCSV(wardrobeId=null){
@@ -752,7 +754,7 @@ function downloadWardrobeFacadeSmartCutCSV(wardrobeId=null){
   const safeColor=color.replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-');
   const wardrobe=wardrobeId?state.wardrobes.find(w=>w.id===wardrobeId):null;
   const wardrobeSuffix=wardrobe?'-'+String(wardrobe.name||'wardrobe').replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-'):'';
-  return {name:'zibasazan-Wardrobe-Fronts-MDF-16mm'+wardrobeSuffix+'-'+safeColor+'.csv',blob:new Blob([csv],{type:'text/csv;charset=utf-8;'})};
+return {name:'MDF-'+safeColor+'.csv',blob:new Blob([csv],{type:'text/csv;charset=utf-8;'})};
  });
  files.forEach((file,index)=>setTimeout(()=>{
   const url=URL.createObjectURL(file.blob),a=document.createElement('a');
