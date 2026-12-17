@@ -427,6 +427,19 @@ function wardrobeTapeColorFromDescription(p){
  const match=description.match(/نوار(?:\s*(?:رنگی|رنگ))?\s*[:：\-]?\s*(خاکستری روشن|خاکستری تیره|طرح چوب|قهوه‌ای|قهوه ای|نقره‌ای|نقره ای|آنتراسیت|مشکی|سفید|طوسی|خاکستری|کرم|گردویی|فندقی|بژ|طلایی|زرد|قرمز|سبز|آبی|چوبی|ونگه)(?=\s|$|،|,|؛|;)/);
  return match?match[1].replace('قهوه ای','قهوه‌ای').replace('نقره ای','نقره‌ای'):'';
 }
+function wardrobeNormalizeTapeColor(value){
+ return String(value||'').replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').replace(/[\u200c\u200f\u0640]/g,' ').replace(/[ًٌٍَُِّْ]/g,'').replace(/\s+/g,' ').trim().toLocaleLowerCase();
+}
+function wardrobeDeclaredTapeColorFromDescription(p,declaredColors){
+ const description=wardrobeNormalizeTapeColor(p?.description);
+ if(!description)return '';
+ const candidates=[...new Set((declaredColors||[]).map(x=>String(x||'').trim()).filter(Boolean))]
+  .map(color=>({color,normalized:wardrobeNormalizeTapeColor(color)}))
+  .filter(x=>x.normalized)
+  .sort((a,b)=>b.normalized.length-a.normalized.length);
+ const found=candidates.find(x=>description.includes(x.normalized));
+ return found?.color||'';
+}
 function wardrobeTapeSummaryData(){
  const bodyByColor=new Map(),facadeByColor=new Map();let bodyTotalCm=0,facadeTotalCm=0;
  const tapeCm=p=>{
@@ -436,12 +449,12 @@ function wardrobeTapeSummaryData(){
   let cm=0;if(e.top==='نوار')cm+=length;if(e.bottom==='نوار')cm+=length;if(e.left==='نوار')cm+=width;if(e.right==='نوار')cm+=width;
   return cm*qty;
  };
- const addBodyPart=(p,facadeColors)=>{
+ const addBodyPart=(p,facadeColors,declaredColors)=>{
   const cm=tapeCm(p);if(!cm)return;
-  const explicitTapeColor=wardrobeTapeColorFromDescription(p);
-  if(explicitTapeColor){
-   const label='نوار '+explicitTapeColor;
-   bodyTotalCm+=cm;bodyByColor.set(label,(bodyByColor.get(label)||0)+cm);return;
+  const matchedColor=wardrobeDeclaredTapeColorFromDescription(p,declaredColors);
+  if(matchedColor){
+   facadeByColor.set(matchedColor,(facadeByColor.get(matchedColor)||0)+cm);
+   facadeTotalCm+=cm;return;
   }
   const color=String(p.color||'').trim();
   if(color&&facadeColors.has(color)){
@@ -455,7 +468,8 @@ function wardrobeTapeSummaryData(){
   const items=w.id===state.activeWardrobeId&&state.items?.length?state.items:(w.items||[]);
   const facadeRows=Array.isArray(w.facadeRows)?w.facadeRows:[];
   const facadeColors=new Set(facadeRows.map(p=>String(p?.color||'').trim()).filter(Boolean));
-  items.forEach(item=>(item.parts||[]).forEach(p=>addBodyPart(p,facadeColors)));
+  const declaredColors=[...facadeColors,...(state.materials||[]),...(typeof materials==='function'?materials():[])];
+  items.forEach(item=>(item.parts||[]).forEach(p=>addBodyPart(p,facadeColors,declaredColors)));
   facadeRows.forEach(p=>{
    const cm=tapeCm(p);if(!cm)return;
    const color=String(p.color||'').trim()||'بدون رنگ مشخص';
@@ -463,7 +477,7 @@ function wardrobeTapeSummaryData(){
   });
  });
  if(state.activeWardrobeId&&!(state.wardrobes||[]).some(w=>w.id===state.activeWardrobeId))
-  (state.items||[]).forEach(item=>(item.parts||[]).forEach(p=>addBodyPart(p,new Set())));
+  (state.items||[]).forEach(item=>(item.parts||[]).forEach(p=>addBodyPart(p,new Set(),[...(state.materials||[]),...(typeof materials==='function'?materials():[])])));
  return {bodyTotalCm,facadeTotalCm,totalCm:bodyTotalCm+facadeTotalCm,bodyByColor,facadeByColor};
 }
 function wardrobeHardwareRecords(){const records=(state.wardrobes||[]).map(w=>({...w}));if(state.activeWardrobeId){const current=currentWardrobeRecord(),i=records.findIndex(w=>w.id===state.activeWardrobeId);if(i>=0)records[i]=current;else if(state.items.some(x=>(x.parts||[]).length))records.push(current)}else if(state.items.some(x=>(x.parts||[]).length))records.push(currentWardrobeRecord());return records;}
