@@ -718,7 +718,7 @@ function downloadWardrobeSmartCutCSV(category,wardrobeId=null){
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  const wardrobe=wardrobeId?state.wardrobes.find(w=>w.id===wardrobeId):null;
  const suffix=wardrobe?'-'+String(wardrobe.name||'wardrobe').replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-'):'';
- a.href=url;a.download=category==='16'?'MDF-Body.csv':'3MM-komod.csv';
+ a.href=url;a.download=category==='16'?'MDF-Body-Komod.csv':'3MM-komod.csv';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function downloadWardrobeFacadeSmartCutCSV(wardrobeId=null){
