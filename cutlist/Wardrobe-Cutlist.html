@@ -146,7 +146,7 @@ const $=id=>document.getElementById(id),KEY='zibasazan_wardrobe_draft_v3';
 let state={mode:'body',door:1,items:[],itemsByMode:{body:[],frame:[]},materials:[''],wardrobes:[],activeWardrobeId:null,activeWardrobeName:'',activeFacadeRows:null,titleEdits:{}};
 document.addEventListener('click',e=>{if(e.target.closest('#clearWardrobe')){clearWardrobePage();return}const build=e.target.closest('#buildItems');if(build){e.preventDefault();try{buildItems()}catch(err){console.error(err);alert('خطا در ساخت باکس‌ها: '+(err?.message||err))}return}const calc=e.target.closest('#buildWardrobe');if(calc){e.preventDefault();try{calculateWardrobe()}catch(err){console.error(err);alert('خطا در محاسبه قطعات: '+(err?.message||err))}}},true);
  $('wardrobeItemsSection').classList.remove('hidden');
-const fa=n=>String(n).replace(/[0-90-9]/g,d=>'0123456789'[('0123456789'.indexOf(d)>=0?'0123456789':'0123456789').indexOf(d)]);
+const fa=n=>String(n).replace(/[۰-۹٠-٩]/g,d=>String(d.charCodeAt(0)-(d.charCodeAt(0)>=1776?1776:1632)));
 const jalaliFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',{day:'numeric',month:'long',year:'numeric'});
 const jalaliParts=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'});
 const jalaliMonthFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',{month:'long',year:'numeric'});
