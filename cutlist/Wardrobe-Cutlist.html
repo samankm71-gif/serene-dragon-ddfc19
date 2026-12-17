@@ -492,11 +492,23 @@ function wardrobeHardwareRecords(){const records=(state.wardrobes||[]).map(w=>({
 function calculateWardrobeHardware(records=wardrobeHardwareRecords()){
  const result={bases:{},baseBoxes:{},soft:0,ordinary:0,bifold180:0,rails:{}};
  const hingeCount=(height,width)=>{height=Number(height)||0;width=Number(width)||0;if(height<=0)return 0;if(height<=130)return 2;if(height<=180)return 3;if(height<=230)return 4;return width<=45?4:5};
+ const normalizePartName=value=>String(value||'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f\u0640\s\u064b-\u065f]/g,'').trim();
  (records||[]).forEach(w=>{
   if(w.mode!=='frame'){const kick=Number(w.kickHeight)||10,key=String(kick===10?10:14);(w.items||[]).forEach(item=>{const width=Number(item.width)||0;if(width>0){const legs=width<85?4:5;result.bases[key]=(result.bases[key]||0)+legs;result.baseBoxes[key]=result.baseBoxes[key]||{four:0,five:0};result.baseBoxes[key][legs===4?'four':'five']++;}});}
   (w.facadeRows||[]).forEach(p=>{const name=String(p.name||'').trim(),qty=Math.max(0,Number(p.qty)||0),height=Number(p.length)||0,width=Number(p.width)||0;if(!qty||!height||!width||!name.includes('درب')||name.includes('کشو'))return;if(name.includes('بایفولدی'))result.bifold180+=4*qty;else if(name.includes('جکی'))result.ordinary+=hingeCount(height,width)*qty;else result.soft+=hingeCount(height,width)*qty;});
-  (w.items||[]).forEach(item=>{const sideCounts={};(item.parts||[]).forEach(p=>{if(String(p.name||'').trim()!=='بغل کشو')return;const sideLength=Math.max(0,Number(p.length)||0),sideQty=Math.max(0,Number(p.qty)||0);if(!sideLength||!sideQty)return;const railSize=Math.max(0,Math.round((sideLength-5)*10)/10),key=String(railSize);sideCounts[key]=(sideCounts[key]||0)+sideQty;});Object.entries(sideCounts).forEach(([key,sideQty])=>{result.rails[key]=(result.rails[key]||0)+Math.ceil(sideQty/2);});});
- });return result;
+  (w.items||[]).forEach(item=>{
+   const sideCounts={};
+   (item.parts||[]).forEach(p=>{
+    if(normalizePartName(p.name)!=='بغلکشو')return;
+    const sideLength=Number(p.length)||0,sideQty=Math.max(0,Number(p.qty)||0);
+    if(sideLength<=0||sideQty<=0)return;
+    const railSize=Math.max(0,Math.round((sideLength-5)*10)/10),key=String(railSize);
+    sideCounts[key]=(sideCounts[key]||0)+sideQty;
+   });
+   Object.entries(sideCounts).forEach(([key,sideQty])=>{result.rails[key]=(result.rails[key]||0)+Math.ceil(sideQty/2);});
+  });
+ });
+ return result;
 }
 function wardrobeHardwareValue(key,calculated){const manual=state.hardwareManualOverrides?.[key];return manual===undefined?calculated:Math.max(0,Number(manual)||0)}
 function wardrobeHardwareControl(key,value){return '<div class="wardrobe-hardware-edit"><button type="button" data-wh-step="-1" data-wh-key="'+key+'">−</button><input type="number" min="0" step="1" data-wh-value="'+key+'" value="'+Number(value||0)+'"><button type="button" data-wh-step="1" data-wh-key="'+key+'">+</button></div>'}
