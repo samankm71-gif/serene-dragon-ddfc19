@@ -26,7 +26,7 @@
 .wardrobe-output-unit{border:1px solid var(--line);border-radius:12px;background:#fff;margin:12px 0;padding:12px}
 .wardrobe-output-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .wardrobe-output-head strong{font-size:13px}.wardrobe-output-meta{font-size:10px;color:var(--muted)}
-.wardrobe-parts-table{width:100%;min-width:820px;border-collapse:collapse}.wardrobe-parts-table th,.wardrobe-parts-table td{padding:8px 7px;border-bottom:1px solid #e8e9e2;text-align:right;font-size:11px;white-space:nowrap}
+.wardrobe-parts-table{width:100%;min-width:980px;border-collapse:collapse}.wardrobe-parts-table th,.wardrobe-parts-table td{padding:8px 7px;border-bottom:1px solid #e8e9e2;text-align:right;font-size:11px;white-space:nowrap}
 .wardrobe-parts-table th{background:#f0f1eb;color:#596257}.wardrobe-parts-table .part-edit{width:76px;min-width:65px;border:1px solid #d9ddd5;border-radius:6px;padding:6px;background:#fff;color:var(--ink);font:inherit}
 /* فضای بیشتر برای نام قطعات بدنه؛ فقط ستون نام تغییر می‌کند */
 .wardrobe-parts-table input.part-edit[data-wpart-field="name"],.wardrobe-parts-table input.part-edit[data-saved-body-name]{width:190px;min-width:170px;max-width:240px;}
@@ -205,7 +205,7 @@ $('items').innerHTML=state.items.map((x,i)=>'<article class="unit" data-i="'+i+'
 
 
 function isWardrobeThreeMM(p){return /3\s*میل|3\s*میل|3mm|سه\s*میل/i.test(String(p?.name||''))}
-function wardrobeGroupedParts(parts){const groups=[],map=new Map();(parts||[]).forEach((p,index)=>{const e=p.edges||{},ek=['top','right','bottom','left'].map(k=>e[k]||'').join('|'),th=isWardrobeThreeMM(p)?3:16,custom=String(p.customName||''),description=String(p.description||''),key=[Number(p.length),Number(p.width),th,ek,p._copyGroup||'',custom,description].join('|');if(!map.has(key)){const g={part:p,indices:[index],names:[custom||p.name],types:[p.name],custom,description,qty:Number(p.qty)||0};map.set(key,g);groups.push(g)}else{const g=map.get(key);g.indices.push(index);g.qty+=Number(p.qty)||0;if(!g.names.includes(custom||p.name))g.names.push(custom||p.name);if(!g.types.includes(p.name))g.types.push(p.name)}});return groups.map(g=>({...g,displayName:(!g.custom&&g.types.includes('کف باکس')&&g.types.includes('سقف باکس')&&g.types.length===2?'کف + سقف':g.names.join(' + ')),thickness:isWardrobeThreeMM(g.part)?3:16}))}
+function wardrobeGroupedParts(parts){const groups=[],map=new Map();(parts||[]).forEach((p,index)=>{const e=p.edges||{},ek=['top','right','bottom','left'].map(k=>e[k]||'').join('|'),th=isWardrobeThreeMM(p)?3:16,custom=String(p.customName||''),description=String(p.description||''),color=String(p.color||'').trim(),key=[Number(p.length),Number(p.width),th,ek,p._copyGroup||'',custom,description,color].join('|');if(!map.has(key)){const g={part:p,indices:[index],names:[custom||p.name],types:[p.name],custom,description,color,qty:Number(p.qty)||0};map.set(key,g);groups.push(g)}else{const g=map.get(key);g.indices.push(index);g.qty+=Number(p.qty)||0;if(!g.names.includes(custom||p.name))g.names.push(custom||p.name);if(!g.types.includes(p.name))g.types.push(p.name)}});return groups.map(g=>({...g,displayName:(!g.custom&&g.types.includes('کف باکس')&&g.types.includes('سقف باکس')&&g.types.length===2?'کف + سقف':g.names.join(' + ')),thickness:isWardrobeThreeMM(g.part)?3:16}))}
 function wardrobeEdgeDiagram(p,unitIndex,indices){
  const e=p.edges||{},L=Math.max(1,Number(p.length)||1),W=Math.max(1,Number(p.width)||1);
  const scale=Math.min(48/L,28/W),rw=Math.max(14,L*scale),rh=Math.max(10,W*scale),x=(76-rw)/2,y=(48-rh)/2;
@@ -246,7 +246,7 @@ function removeWardrobeOutputUnit(index){
  renderWardrobeOutput();
  save();
 }
-function renderWardrobeOutput(){const root=$('output');if(!state.items.some(x=>Array.isArray(x.parts))){root.className='empty';root.textContent='پس از تعیین مشخصات هر باکس، دکمه «ساخت کمد» را بزن تا فهرست قطعات نمایش داده شود.';return}let totalRows=0,totalPieces=0,html='';state.items.forEach((item,i)=>{const parts=item.parts||[],groups=wardrobeGroupedParts(parts);totalRows+=groups.length;totalPieces+=groups.reduce((s,g)=>s+g.qty,0);const label=item.title||(state.mode==='frame'?'فریم ':'B')+(i+1)+(state.mode==='frame'?' · '+(item.position==='left'?'کناری چپ':item.position==='right'?'کناری راست':'وسط'):'');html+='<section class="wardrobe-output-unit"><div class="wardrobe-output-head"><strong>'+label+'</strong><span class="wardrobe-output-meta">عرض '+fa(item.width)+' × ارتفاع '+fa(val('totalHeight'))+' × عمق '+fa(val('totalDepth'))+' سانتی‌متر | '+fa(parts.length)+' قطعه</span></div><div class="table-wrap"><table class="wardrobe-parts-table"><thead><tr><th>قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>وضعیت لبه‌ها</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody>'+groups.map(g=>'<tr class="'+(g.thickness===3?'three-mm-row':'')+'"><td><input class="part-edit" type="text" data-wpart-field="name" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.displayName)+'"></td><td><input class="part-edit" type="number" step=".1" data-wpart-field="length" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.part.length)+'"></td><td><input class="part-edit" type="number" step=".1" data-wpart-field="width" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.part.width)+'"></td><td><input class="part-edit" type="number" step="1" data-wpart-field="qty" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+g.qty+'"></td><td class="wardrobe-edge-cell">'+(g.thickness===3?'<span class="three-mm-placeholder">—</span>':wardrobeEdgeDiagram(g.part,i,g.indices))+'</td><td><input class="part-edit" type="text" data-wpart-field="description" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.description||'')+'" placeholder="توضیحات"></td><td><div class="wardrobe-part-actions"><button type="button" class="soft" onclick="duplicateWardrobeParts('+i+','+JSON.stringify(g.indices)+')">⧉ کپی</button><button type="button" class="red" onclick="removeWardrobeParts('+i+','+JSON.stringify(g.indices)+')">حذف</button></div></td></tr>').join('')+'</tbody></table></div><div class="wardrobe-edge-legend"><b>━━ نوار</b><b>┆ شیار</b><b>F فارسی (45°)</b><b>سه‌میل: بدون نوارکاری</b></div><div class="wardrobe-unit-actions"><button type="button" class="soft" onclick="addWardrobePart('+i+')">＋ افزودن قطعه</button><button type="button" class="red" onclick="removeWardrobeOutputUnit('+i+')">حذف کامل '+(state.mode==='frame'?'فریم':'باکس')+'</button></div></section>'});root.className='';root.innerHTML='<div class="sumline"><span>تعداد ردیف قطعات: <b>'+fa(totalRows)+'</b></span><span>تعداد کل قطعات: <b>'+fa(totalPieces)+'</b></span><span>ابعاد بر حسب سانتی‌متر</span></div>'+html;applyWardrobeEditableTitles(root);}
+function renderWardrobeOutput(){const root=$('output');if(!state.items.some(x=>Array.isArray(x.parts))){root.className='empty';root.textContent='پس از تعیین مشخصات هر باکس، دکمه «ساخت کمد» را بزن تا فهرست قطعات نمایش داده شود.';return}let totalRows=0,totalPieces=0,html='';state.items.forEach((item,i)=>{const parts=item.parts||[],groups=wardrobeGroupedParts(parts);totalRows+=groups.length;totalPieces+=groups.reduce((s,g)=>s+g.qty,0);const label=item.title||(state.mode==='frame'?'فریم ':'B')+(i+1)+(state.mode==='frame'?' · '+(item.position==='left'?'کناری چپ':item.position==='right'?'کناری راست':'وسط'):'');html+='<section class="wardrobe-output-unit"><div class="wardrobe-output-head"><strong>'+label+'</strong><span class="wardrobe-output-meta">عرض '+fa(item.width)+' × ارتفاع '+fa(val('totalHeight'))+' × عمق '+fa(val('totalDepth'))+' سانتی‌متر | '+fa(parts.length)+' قطعه</span></div><div class="table-wrap"><table class="wardrobe-parts-table"><thead><tr><th>قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>رنگ / کد رنگ</th><th>وضعیت لبه‌ها</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody>'+groups.map(g=>'<tr class="'+(g.thickness===3?'three-mm-row':'')+'"><td><input class="part-edit" type="text" data-wpart-field="name" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.displayName)+'"></td><td><input class="part-edit" type="number" step=".1" data-wpart-field="length" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.part.length)+'"></td><td><input class="part-edit" type="number" step=".1" data-wpart-field="width" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.part.width)+'"></td><td><input class="part-edit" type="number" step="1" data-wpart-field="qty" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+g.qty+'"></td><td><input class="part-edit" type="text" data-wpart-field="color" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.color||'')+'" placeholder="رنگ / کد رنگ"></td><td class="wardrobe-edge-cell">'+(g.thickness===3?'<span class="three-mm-placeholder">—</span>':wardrobeEdgeDiagram(g.part,i,g.indices))+'</td><td><input class="part-edit" type="text" data-wpart-field="description" data-unit="'+i+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.description||'')+'" placeholder="توضیحات"></td><td><div class="wardrobe-part-actions"><button type="button" class="soft" onclick="duplicateWardrobeParts('+i+','+JSON.stringify(g.indices)+')">⧉ کپی</button><button type="button" class="red" onclick="removeWardrobeParts('+i+','+JSON.stringify(g.indices)+')">حذف</button></div></td></tr>').join('')+'</tbody></table></div><div class="wardrobe-edge-legend"><b>━━ نوار</b><b>┆ شیار</b><b>F فارسی (45°)</b><b>سه‌میل: بدون نوارکاری</b></div><div class="wardrobe-unit-actions"><button type="button" class="soft" onclick="addWardrobePart('+i+')">＋ افزودن قطعه</button><button type="button" class="red" onclick="removeWardrobeOutputUnit('+i+')">حذف کامل '+(state.mode==='frame'?'فریم':'باکس')+'</button></div></section>'});root.className='';root.innerHTML='<div class="sumline"><span>تعداد ردیف قطعات: <b>'+fa(totalRows)+'</b></span><span>تعداد کل قطعات: <b>'+fa(totalPieces)+'</b></span><span>ابعاد بر حسب سانتی‌متر</span></div>'+html;applyWardrobeEditableTitles(root);}
 function syncWardrobeThreeMM(item,changedParts,field,previousValues){
  if(!item||!Array.isArray(item.parts))return;
  const parts=item.parts,changed=changedParts.filter(Boolean);
@@ -280,6 +280,7 @@ $('output').addEventListener('change',e=>{
  const el=e.target.closest('[data-wpart-field]');if(!el)return;
  const item=state.items[Number(el.dataset.unit)],ids=el.dataset.indices.split(',').map(Number),field=el.dataset.wpartField;
  if(field==='description'){if(!item)return;ids.forEach(j=>{if(item.parts[j])item.parts[j].description=el.value.trim()});renderWardrobeOutput();save();return;}
+ if(field==='color'){if(!item)return;ids.forEach(j=>{if(item.parts[j])item.parts[j].color=el.value.trim()});renderWardrobeOutput();save();renderWardrobeTapeSummary();return;}
  const value=Number(el.value)||0;
  if(!item)return;
   if(field==='name'){ids.forEach(j=>{if(item.parts[j])item.parts[j].customName=el.value.trim()});renderWardrobeOutput();save();return;}
@@ -420,25 +421,25 @@ window.cycleWardrobeFacadeEdge=(wid,row,side)=>{
 };
 function wardrobeTapeSummaryData(){
  const byColor=new Map();let totalCm=0;
- const addPart=(p,includeColor=false)=>{
+ const addPart=(p,colorMode='none')=>{
   if(!p||isWardrobeThreeMM(p))return;
   const e=p.edges||{},qty=Math.max(0,Number(p.qty)||0),length=Math.max(0,Number(p.length)||0),width=Math.max(0,Number(p.width)||0);
   if(!qty||!length||!width)return;
   let cm=0;if(e.top==='نوار')cm+=length;if(e.bottom==='نوار')cm+=length;if(e.left==='نوار')cm+=width;if(e.right==='نوار')cm+=width;
   cm*=qty;if(!cm)return;
   totalCm+=cm;
-  if(includeColor){
-   const color=String(p.color||'').trim()||'بدون رنگ مشخص';
-   byColor.set(color,(byColor.get(color)||0)+cm);
+  if(colorMode!=='none'){
+   const rawColor=String(p.color||'').trim();
+   if(rawColor||colorMode==='facade'){const color=rawColor||'بدون رنگ مشخص';byColor.set(color,(byColor.get(color)||0)+cm)}
   }
  };
  (state.wardrobes||[]).forEach(w=>{
   const items=w.id===state.activeWardrobeId&&state.items?.length?state.items:(w.items||[]);
-  items.forEach(item=>(item.parts||[]).forEach(p=>addPart(p,false)));
-  (w.facadeRows||[]).forEach(p=>addPart(p,true));
+  items.forEach(item=>(item.parts||[]).forEach(p=>addPart(p,'body')));
+  (w.facadeRows||[]).forEach(p=>addPart(p,'facade'));
  });
  if(state.activeWardrobeId&&!(state.wardrobes||[]).some(w=>w.id===state.activeWardrobeId))
-  (state.items||[]).forEach(item=>(item.parts||[]).forEach(p=>addPart(p,false)));
+  (state.items||[]).forEach(item=>(item.parts||[]).forEach(p=>addPart(p,'body')));
  return {totalCm,byColor};
 }
 function renderWardrobeTapeSummary(){
@@ -458,7 +459,7 @@ function renderWardrobeCollection(){
   const bodyHtml=w.id===state.activeWardrobeId?'':items.map((item,bi)=>{
    const groups=wardrobeGroupedParts(item.parts||[]);if(!groups.length)return '';
    const label=w.mode==='frame'?'فریم '+(bi+1):'B'+(bi+1);
-   return '<div style="margin:10px 0;padding:10px;border:1px solid #e4ebe6;border-radius:10px"><b contenteditable="true" data-saved-box-title="'+esc(w.id)+'" data-box="'+bi+'">'+esc(item.title||label)+'</b><div style="overflow-x:auto;margin-top:7px"><table class="wardrobe-parts-table"><thead><tr><th>قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>وضعیت لبه‌ها</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody>'+groups.map(g=>'<tr class="'+(g.thickness===3?'three-mm-row':'')+'"><td><input class="part-edit" type="text" data-saved-body-name="1" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.displayName)+'"></td><td><input class="part-edit" type="number" step=".1" data-saved-body-field="length" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.part.length)+'"></td><td><input class="part-edit" type="number" step=".1" data-saved-body-field="width" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.part.width)+'"></td><td><input class="part-edit" type="number" step="1" data-saved-body-field="qty" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+g.qty+'"></td><td class="wardrobe-edge-cell">'+(g.thickness===3?'<span class="three-mm-placeholder">—</span>':wardrobeEdgeDiagram(g.part,0,g.indices).replace(/cycleWardrobeEdge\(0,/g,'cycleSavedWardrobeEdge(\''+esc(w.id)+'\','+bi+','))+'</td><td><input class="part-edit" type="text" data-saved-body-field="description" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.description||'')+'" placeholder="توضیحات"></td><td><div class="wardrobe-part-actions"><button type="button" class="soft" data-saved-body-copy="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'">⧉ کپی</button><button type="button" class="red" data-saved-body-delete="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'">حذف</button></div></td></tr>').join('')+'</tbody></table></div><div class="wardrobe-edge-legend"><b>━━ نوار</b><b>┆ شیار</b><b>F فارسی</b><b>سه‌میل: بدون نوارکاری</b></div><div class="wardrobe-unit-actions"><button type="button" class="soft" data-saved-body-add="'+esc(w.id)+'" data-box="'+bi+'">＋ افزودن قطعه</button></div></div>';
+   return '<div style="margin:10px 0;padding:10px;border:1px solid #e4ebe6;border-radius:10px"><b contenteditable="true" data-saved-box-title="'+esc(w.id)+'" data-box="'+bi+'">'+esc(item.title||label)+'</b><div style="overflow-x:auto;margin-top:7px"><table class="wardrobe-parts-table"><thead><tr><th>قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>رنگ / کد رنگ</th><th>وضعیت لبه‌ها</th><th>توضیحات</th><th>عملیات</th></tr></thead><tbody>'+groups.map(g=>'<tr class="'+(g.thickness===3?'three-mm-row':'')+'"><td><input class="part-edit" type="text" data-saved-body-name="1" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.displayName)+'"></td><td><input class="part-edit" type="number" step=".1" data-saved-body-field="length" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.part.length)+'"></td><td><input class="part-edit" type="number" step=".1" data-saved-body-field="width" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.part.width)+'"></td><td><input class="part-edit" type="number" step="1" data-saved-body-field="qty" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+g.qty+'"></td><td><input class="part-edit" type="text" data-saved-body-field="color" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.color||'')+'" placeholder="رنگ / کد رنگ"></td><td class="wardrobe-edge-cell">'+(g.thickness===3?'<span class="three-mm-placeholder">—</span>':wardrobeEdgeDiagram(g.part,0,g.indices).replace(/cycleWardrobeEdge\(0,/g,'cycleSavedWardrobeEdge(\''+esc(w.id)+'\','+bi+','))+'</td><td><input class="part-edit" type="text" data-saved-body-field="description" data-wid="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'" value="'+esc(g.description||'')+'" placeholder="توضیحات"></td><td><div class="wardrobe-part-actions"><button type="button" class="soft" data-saved-body-copy="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'">⧉ کپی</button><button type="button" class="red" data-saved-body-delete="'+esc(w.id)+'" data-box="'+bi+'" data-indices="'+g.indices.join(',')+'">حذف</button></div></td></tr>').join('')+'</tbody></table></div><div class="wardrobe-edge-legend"><b>━━ نوار</b><b>┆ شیار</b><b>F فارسی</b><b>سه‌میل: بدون نوارکاری</b></div><div class="wardrobe-unit-actions"><button type="button" class="soft" data-saved-body-add="'+esc(w.id)+'" data-box="'+bi+'">＋ افزودن قطعه</button></div></div>';
   }).join('');
   const bodySection=w.id===state.activeWardrobeId?'<h3 style="margin:14px 0 8px">قطعات بدنه '+esc(name)+'</h3><div data-active-body-slot></div>':'<h3 style="margin:14px 0 8px">قطعات بدنه '+esc(name)+'</h3>'+(bodyHtml||'<div class="empty">قطعات بدنه‌ای برای این کمد ثبت نشده است.</div>');
   const rows=Array.isArray(w.facadeRows)?w.facadeRows:newWardrobeFacadeRows();
@@ -485,7 +486,7 @@ $('wardrobeCollection').addEventListener('input',e=>{const boxTitle=e.target.clo
 $('wardrobeCollection').addEventListener('change',e=>{
  const nameEl=e.target.closest('[data-saved-body-name]');if(nameEl){const w=state.wardrobes.find(x=>x.id===nameEl.dataset.wid),item=w?.items?.[Number(nameEl.dataset.box)],ids=nameEl.dataset.indices.split(',').map(Number);if(item)ids.forEach(j=>{if(item.parts[j])item.parts[j].customName=nameEl.value.trim()});save();return;}const el=e.target.closest('[data-saved-body-field]');if(!el)return;
  const w=state.wardrobes.find(x=>x.id===el.dataset.wid),item=w?.items?.[Number(el.dataset.box)];
- if(el.dataset.savedBodyField==='description'){const ids=el.dataset.indices.split(',').map(Number);if(item)ids.forEach(j=>{if(item.parts[j])item.parts[j].description=el.value.trim()});renderWardrobeCollection();save();return;}
+ if(el.dataset.savedBodyField==='description'||el.dataset.savedBodyField==='color'){const ids=el.dataset.indices.split(',').map(Number),field=el.dataset.savedBodyField;if(item)ids.forEach(j=>{if(item.parts[j])item.parts[j][field]=el.value.trim()});renderWardrobeCollection();save();renderWardrobeTapeSummary();return;}
  if(!item||!Array.isArray(item.parts))return;
  const ids=el.dataset.indices.split(',').map(Number),field=el.dataset.savedBodyField,value=Number(el.value)||0,previousValues=new Map();
   if(field==='qty'){
@@ -611,6 +612,7 @@ function wardrobeSmartCutRows(category,wardrobeId=null,sourceFilter=null){
  allParts.forEach(({part,source})=>{
   const three=source==='body'&&isWardrobeThreeMM(part);
   if((source==='facade'?'16':(three?'3':'16'))!==category)return;
+  if(source==='body'&&category==='16'&&String(part.color||'').trim())return;
   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
   const hasCNC=/CNC/i.test(JSON.stringify(part));
@@ -635,6 +637,15 @@ function downloadWardrobeFacadeSmartCutCSV(wardrobeId=null){
  const grouped=new Map();
  (state.wardrobes||[]).forEach(w=>{
   if(wardrobeId&&w.id!==wardrobeId)return;
+  (w.items||[]).forEach(item=>(item.parts||[]).forEach(part=>{
+   const color=String(part.color||'').trim();if(!color||isWardrobeThreeMM(part))return;
+   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
+   if(!Number.isFinite(length)||!Number.isFinite(width)||!Number.isFinite(qty)||length<=0||width<=0||qty<=0)return;
+   const hasCNC=/CNC/i.test(JSON.stringify(part));
+   const description=[wardrobeSmartCutEdgeCode(part),hasCNC?'CNC':''].filter(Boolean).join('+ ');
+   if(!grouped.has(color))grouped.set(color,[]);
+   grouped.get(color).push({length,width,qty,description});
+  }));
   (w.facadeRows||[]).forEach(part=>{
    const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
    if(!Number.isFinite(length)||!Number.isFinite(width)||!Number.isFinite(qty)||length<=0||width<=0||qty<=0)return;
@@ -645,7 +656,7 @@ function downloadWardrobeFacadeSmartCutCSV(wardrobeId=null){
    grouped.get(color).push({length,width,qty,description});
   });
  });
- if(!grouped.size){alert('برای درب و نمای این کمدها اندازه معتبر و تعداد مثبت وجود ندارد.');return}
+ if(!grouped.size){alert('برای قطعات رنگی بدنه یا درب و نمای این کمدها اندازه معتبر و تعداد مثبت وجود ندارد.');return}
  const num=n=>String(Number(n.toFixed(3)));
  const files=[...grouped.entries()].map(([color,rows])=>{
   const csv=rows.map(r=>[r.qty,'',num(r.length)+' cm',num(r.width)+' cm','',r.description,'','','','','',''].join(',')).join('\r\n');
@@ -672,7 +683,7 @@ function printWardrobeProject(){
  const header='<header class="wardrobe-print-header"><h2>زیباسازان | برگه ریز قطعات کمد</h2><div>نام پروژه: '+esc(project)+' | کارفرما: '+esc(customer)+' | تاریخ: '+esc(date)+'</div></header>';
  const body=records.map((w,wi)=>{
   const groups=(w.items||[]).flatMap(item=>wardrobeGroupedParts(item.parts||[]));
-  const bodyHtml=groups.length?'<h4>قطعات بدنه '+esc(w.name||('کمد شماره '+(wi+1)))+'</h4><table class="wardrobe-print-table"><thead><tr><th>ردیف</th><th>نام قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>وضعیت لبه‌ها</th><th>توضیحات</th></tr></thead><tbody>'+groups.map((g,j)=>'<tr><td>'+fa(j+1)+'</td><td>'+esc(g.displayName)+'</td><td>'+fa(g.part.length)+'</td><td>'+fa(g.part.width)+'</td><td>'+fa(g.qty)+'</td><td class="wardrobe-print-edge">'+wardrobeEdgeDiagram(g.part,0,[])+'</td><td>'+esc(g.description||'')+'</td></tr>').join('')+'</tbody></table>':'';
+  const bodyHtml=groups.length?'<h4>قطعات بدنه '+esc(w.name||('کمد شماره '+(wi+1)))+'</h4><table class="wardrobe-print-table"><thead><tr><th>ردیف</th><th>نام قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>رنگ / کد رنگ</th><th>وضعیت لبه‌ها</th><th>توضیحات</th></tr></thead><tbody>'+groups.map((g,j)=>'<tr><td>'+fa(j+1)+'</td><td>'+esc(g.displayName)+'</td><td>'+fa(g.part.length)+'</td><td>'+fa(g.part.width)+'</td><td>'+fa(g.qty)+'</td><td>'+esc(g.color||'')+'</td><td class="wardrobe-print-edge">'+wardrobeEdgeDiagram(g.part,0,[])+'</td><td>'+esc(g.description||'')+'</td></tr>').join('')+'</tbody></table>':'';
   const facade=(w.facadeRows||[]).filter(p=>Number(p.qty)>0&&Number(p.length)>0&&Number(p.width)>0);
   const facadeHtml='<h4>درب و نمای '+esc(w.name||('کمد شماره '+(wi+1)))+'</h4>'+(facade.length?'<table class="wardrobe-print-table"><thead><tr><th>قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>شکل قطعه / وضعیت لبه</th><th>رنگ</th><th>توضیحات</th></tr></thead><tbody>'+facade.map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+fa(p.length)+'</td><td>'+fa(p.width)+'</td><td>'+fa(p.qty)+'</td><td class="wardrobe-print-edge">'+wardrobeEdgeDiagram(p,0,[])+'</td><td>'+esc(p.color)+'</td><td>'+esc(p.note)+'</td></tr>').join('')+'</tbody></table>':'<p>قطعه‌ای برای درب و نما ثبت نشده است.</p>');
   return '<section class="wardrobe-print-unit"><h3>'+esc(w.name||('کمد شماره '+(wi+1)))+'</h3><div class="wardrobe-print-meta">'+(w.mode==='frame'?'کمد چهارچوبی':'کمد بدنه‌دار')+' | ابعاد: '+fa(w.dimensions?.width||'—')+' × '+fa(w.dimensions?.height||'—')+' × '+fa(w.dimensions?.depth||'—')+' سانتی‌متر</div>'+bodyHtml+facadeHtml+'</section>';
