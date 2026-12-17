@@ -420,33 +420,48 @@ window.cycleWardrobeFacadeEdge=(wid,row,side)=>{
  if(w.id===state.activeWardrobeId)state.activeFacadeRows=w.facadeRows;renderWardrobeCollection();save();
 };
 function wardrobeTapeSummaryData(){
- const byColor=new Map();let totalCm=0;
- const addPart=(p,colorMode='none')=>{
-  if(!p||isWardrobeThreeMM(p))return;
+ const bodyByColor=new Map(),facadeByColor=new Map();let bodyTotalCm=0,facadeTotalCm=0;
+ const tapeCm=p=>{
+  if(!p||isWardrobeThreeMM(p))return 0;
   const e=p.edges||{},qty=Math.max(0,Number(p.qty)||0),length=Math.max(0,Number(p.length)||0),width=Math.max(0,Number(p.width)||0);
-  if(!qty||!length||!width)return;
+  if(!qty||!length||!width)return 0;
   let cm=0;if(e.top==='نوار')cm+=length;if(e.bottom==='نوار')cm+=length;if(e.left==='نوار')cm+=width;if(e.right==='نوار')cm+=width;
-  cm*=qty;if(!cm)return;
-  totalCm+=cm;
-  if(colorMode!=='none'){
-   const rawColor=String(p.color||'').trim();
-   if(rawColor||colorMode==='facade'){const color=rawColor||'بدون رنگ مشخص';byColor.set(color,(byColor.get(color)||0)+cm)}
-  }
+  return cm*qty;
  };
  (state.wardrobes||[]).forEach(w=>{
   const items=w.id===state.activeWardrobeId&&state.items?.length?state.items:(w.items||[]);
-  items.forEach(item=>(item.parts||[]).forEach(p=>addPart(p,'body')));
-  (w.facadeRows||[]).forEach(p=>addPart(p,'facade'));
+  const facadeRows=Array.isArray(w.facadeRows)?w.facadeRows:[];
+  const facadeColors=new Set(facadeRows.map(p=>String(p?.color||'').trim()).filter(Boolean));
+  items.forEach(item=>(item.parts||[]).forEach(p=>{
+   const cm=tapeCm(p);if(!cm)return;
+   const color=String(p.color||'').trim();
+   if(color&&facadeColors.has(color)){
+    facadeByColor.set(color,(facadeByColor.get(color)||0)+cm);facadeTotalCm+=cm;
+   }else{
+    bodyTotalCm+=cm;
+    if(color)bodyByColor.set(color,(bodyByColor.get(color)||0)+cm);
+   }
+  }));
+  facadeRows.forEach(p=>{
+   const cm=tapeCm(p);if(!cm)return;
+   const color=String(p.color||'').trim()||'بدون رنگ مشخص';
+   facadeByColor.set(color,(facadeByColor.get(color)||0)+cm);facadeTotalCm+=cm;
+  });
  });
  if(state.activeWardrobeId&&!(state.wardrobes||[]).some(w=>w.id===state.activeWardrobeId))
-  (state.items||[]).forEach(item=>(item.parts||[]).forEach(p=>addPart(p,'body')));
- return {totalCm,byColor};
+  (state.items||[]).forEach(item=>(item.parts||[]).forEach(p=>{
+   const cm=tapeCm(p);if(!cm)return;bodyTotalCm+=cm;
+   const color=String(p.color||'').trim();if(color)bodyByColor.set(color,(bodyByColor.get(color)||0)+cm);
+  }));
+ return {bodyTotalCm,facadeTotalCm,totalCm:bodyTotalCm+facadeTotalCm,bodyByColor,facadeByColor};
 }
 function renderWardrobeTapeSummary(){
  const box=$('wardrobeTapeSummary');if(!box)return;
  const data=wardrobeTapeSummaryData(),meters=cm=>fa((cm/100).toFixed(2))+' متر';
- const colors=[...data.byColor.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa'));
- box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><strong>متراژ کل نوار قطعات همه کمدها: '+meters(data.totalCm)+'</strong></div>'+(colors.length?'<div style="margin-top:8px"><b>متراژ نوار به تفکیک رنگ:</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">'+colors.map(([color,cm])=>'<span style="padding:6px 10px;border:1px solid #dce5df;border-radius:8px;background:#f7faf8">'+esc(color)+': <b>'+meters(cm)+'</b></span>').join('')+'</div></div>':'<div style="margin-top:6px;color:#777">هنوز قطعه‌ای با وضعیت لبه «نوار» و ابعاد و تعداد معتبر ثبت نشده است.</div>');
+ const renderColors=(map)=>{const colors=[...map.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa'));return colors.length?'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">'+colors.map(([color,cm])=>'<span style="padding:6px 10px;border:1px solid #dce5df;border-radius:8px;background:#f7faf8">'+esc(color)+': <b>'+meters(cm)+'</b></span>').join('')+'</div>':'<div style="margin-top:5px;color:#777">موردی ثبت نشده است.</div>'};
+ box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><strong>متراژ کل نوار: '+meters(data.totalCm)+'</strong></div>'+
+ '<div style="margin-top:10px;padding-top:8px;border-top:1px solid #e4ebe6"><b>قطعات کمد (مستقل از درب و نما): '+meters(data.bodyTotalCm)+'</b><div style="margin-top:5px">تفکیک رنگ قطعات کمد:</div>'+renderColors(data.bodyByColor)+'</div>'+
+ '<div style="margin-top:10px;padding-top:8px;border-top:1px solid #e4ebe6"><b>درب و نما، همراه قطعات کمدِ دارای کد رنگ مشترک: '+meters(data.facadeTotalCm)+'</b><div style="margin-top:5px">متراژ نوار به تفکیک رنگ:</div>'+renderColors(data.facadeByColor)+'</div>';
 }
 function renderWardrobeCollection(){
  const root=$('wardrobeCollection');if(!root)return;const outputNode=$('output');
