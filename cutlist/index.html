@@ -432,7 +432,9 @@ function downloadSmartCutCSV(category){
  const csv=rows.map((r,i)=>[r.qty,'',num(r.length)+' cm',num(r.width)+' cm','',r.description,'',''].join(',')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=({16:'zibasazan-MDF-16mm.csv',3:'zibasazan-MDF-3mm.csv'})[category];
+  const rawMaterial=String(meta().bodyMdfType||'').trim().replace(/^MDF[\s_-]*/i,'').trim();
+  const safeMaterial=rawMaterial.replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-');
+  a.href=url;a.download=category==='16'?'MDF'+(safeMaterial?'-'+safeMaterial:'')+'.csv':'3MM-cabinet.csv';
  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $('checkDimensions').onclick=checkPartDimensions;
