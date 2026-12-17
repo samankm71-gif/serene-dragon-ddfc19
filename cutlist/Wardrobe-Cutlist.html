@@ -281,7 +281,7 @@ function syncWardrobeThreeMM(item,changedParts,field,previousValues){
 $('output').addEventListener('change',e=>{
  const el=e.target.closest('[data-wpart-field]');if(!el)return;
  const item=state.items[Number(el.dataset.unit)],ids=el.dataset.indices.split(',').map(Number),field=el.dataset.wpartField;
- if(field==='description'){if(!item)return;ids.forEach(j=>{if(item.parts[j])item.parts[j].description=el.value.trim()});renderWardrobeOutput();save();return;}
+ if(field==='description'){if(!item)return;ids.forEach(j=>{if(item.parts[j])item.parts[j].description=el.value.trim()});renderWardrobeOutput();save();renderWardrobeTapeSummary();return;}
  if(field==='color'){if(!item)return;ids.forEach(j=>{if(item.parts[j])item.parts[j].color=el.value.trim()});renderWardrobeOutput();save();renderWardrobeTapeSummary();return;}
  const value=Number(el.value)||0;
  if(!item)return;
