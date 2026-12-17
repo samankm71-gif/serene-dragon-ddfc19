@@ -422,6 +422,11 @@ window.cycleWardrobeFacadeEdge=(wid,row,side)=>{
  const order=['','نوار','شیار','فارسی','FB'];p.edges=p.edges||{};p.edges[side]=order[(order.indexOf(p.edges[side]||'')+1)%order.length];
  if(w.id===state.activeWardrobeId)state.activeFacadeRows=w.facadeRows;renderWardrobeCollection();save();
 };
+function wardrobeTapeColorFromDescription(p){
+ const description=String(p?.description||'').replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').trim();
+ const match=description.match(/نوار(?:\\s*(?:رنگی|رنگ))?\\s*[:：\\-]?\\s*(مشکی|سفید|طوسی|خاکستری|خاکستری روشن|خاکستری تیره|کرم|قهوه‌ای|قهوه ای|گردویی|فندقی|بژ|طلایی|نقره‌ای|نقره ای|زرد|قرمز|سبز|آبی|چوبی|طرح چوب|ونگه|آنتراسیت)(?=\\s|$|،|,)/);
+ return match?match[1].replace('قهوه ای','قهوه‌ای').replace('نقره ای','نقره‌ای'):''; 
+}
 function wardrobeTapeSummaryData(){
  const bodyByColor=new Map(),facadeByColor=new Map();let bodyTotalCm=0,facadeTotalCm=0;
  const tapeCm=p=>{
@@ -431,20 +436,26 @@ function wardrobeTapeSummaryData(){
   let cm=0;if(e.top==='نوار')cm+=length;if(e.bottom==='نوار')cm+=length;if(e.left==='نوار')cm+=width;if(e.right==='نوار')cm+=width;
   return cm*qty;
  };
+ const addBodyPart=(p,facadeColors)=>{
+  const cm=tapeCm(p);if(!cm)return;
+  const explicitTapeColor=wardrobeTapeColorFromDescription(p);
+  if(explicitTapeColor){
+   const label='نوار '+explicitTapeColor;
+   bodyTotalCm+=cm;bodyByColor.set(label,(bodyByColor.get(label)||0)+cm);return;
+  }
+  const color=String(p.color||'').trim();
+  if(color&&facadeColors.has(color)){
+   facadeByColor.set(color,(facadeByColor.get(color)||0)+cm);facadeTotalCm+=cm;
+  }else{
+   bodyTotalCm+=cm;
+   if(color)bodyByColor.set(color,(bodyByColor.get(color)||0)+cm);
+  }
+ };
  (state.wardrobes||[]).forEach(w=>{
   const items=w.id===state.activeWardrobeId&&state.items?.length?state.items:(w.items||[]);
   const facadeRows=Array.isArray(w.facadeRows)?w.facadeRows:[];
   const facadeColors=new Set(facadeRows.map(p=>String(p?.color||'').trim()).filter(Boolean));
-  items.forEach(item=>(item.parts||[]).forEach(p=>{
-   const cm=tapeCm(p);if(!cm)return;
-   const color=String(p.color||'').trim();
-   if(color&&facadeColors.has(color)){
-    facadeByColor.set(color,(facadeByColor.get(color)||0)+cm);facadeTotalCm+=cm;
-   }else{
-    bodyTotalCm+=cm;
-    if(color)bodyByColor.set(color,(bodyByColor.get(color)||0)+cm);
-   }
-  }));
+  items.forEach(item=>(item.parts||[]).forEach(p=>addBodyPart(p,facadeColors)));
   facadeRows.forEach(p=>{
    const cm=tapeCm(p);if(!cm)return;
    const color=String(p.color||'').trim()||'بدون رنگ مشخص';
@@ -452,10 +463,7 @@ function wardrobeTapeSummaryData(){
   });
  });
  if(state.activeWardrobeId&&!(state.wardrobes||[]).some(w=>w.id===state.activeWardrobeId))
-  (state.items||[]).forEach(item=>(item.parts||[]).forEach(p=>{
-   const cm=tapeCm(p);if(!cm)return;bodyTotalCm+=cm;
-   const color=String(p.color||'').trim();if(color)bodyByColor.set(color,(bodyByColor.get(color)||0)+cm);
-  }));
+  (state.items||[]).forEach(item=>(item.parts||[]).forEach(p=>addBodyPart(p,new Set())));
  return {bodyTotalCm,facadeTotalCm,totalCm:bodyTotalCm+facadeTotalCm,bodyByColor,facadeByColor};
 }
 function wardrobeHardwareRecords(){const records=(state.wardrobes||[]).map(w=>({...w}));if(state.activeWardrobeId){const current=currentWardrobeRecord(),i=records.findIndex(w=>w.id===state.activeWardrobeId);if(i>=0)records[i]=current;else if(state.items.some(x=>(x.parts||[]).length))records.push(current)}else if(state.items.some(x=>(x.parts||[]).length))records.push(currentWardrobeRecord());return records;}
@@ -478,7 +486,7 @@ function renderWardrobeTapeSummary(){
  const data=wardrobeTapeSummaryData(),meters=cm=>'<span style="display:inline-block;border:1px solid #27845b;border-radius:6px;padding:1px 7px;background:#eff8f2;color:#17633f;font-weight:800;white-space:nowrap">'+fa((cm/100).toFixed(2))+' متر</span>';
  const colors=new Map([...data.bodyByColor.entries(),...data.facadeByColor.entries()]);
  box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;line-height:1.9"><b>متراژ کل نوار: '+meters(data.totalCm)+'</b><b>متراژ نوار بدنه‌ها: '+meters(data.bodyTotalCm)+'</b></div>'+
- '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:3px;line-height:1.9"><b>متراژ نوار به تفکیک رنگ:</b> '+([...colors.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa')).map(([color,cm])=>'<span>'+esc(color)+' '+meters(cm)+'</span>').join('<span style="color:#aaa"> | </span>')||'<span style="color:#777">—</span>')+'</div>';
+ '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:3px;line-height:1.9"><b>متراژ نوار به تفکیک رنگ:</b> '+([...colors.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa')).map(([color,cm])=>'<span style="'+(color.startsWith('نوار ')?'display:inline-block;padding:2px 7px;border:1px dashed #b7791f;border-radius:7px;background:#fff8e8;color:#80520b;font-weight:700':'')+'">'+esc(color)+(color.startsWith('نوار ')?' <small>(طبق توضیحات)</small>':'')+' '+meters(cm)+'</span>').join('<span style="color:#aaa"> | </span>')||'<span style="color:#777">—</span>')+'</div>';
 }
 function renderWardrobeCollection(){
  const root=$('wardrobeCollection');if(!root)return;const outputNode=$('output');
@@ -723,7 +731,7 @@ function printWardrobeProject(){
  const header='<header class="wardrobe-print-header"><h2>زیباسازان | برگه ریز قطعات کمد</h2><div class="wardrobe-print-project-grid">'+projectInfo+'</div></header>';
  const tapeData=wardrobeTapeSummaryData(),tapeColors=new Map(tapeData.bodyByColor);tapeData.facadeByColor.forEach((cm,color)=>tapeColors.set(color,(tapeColors.get(color)||0)+cm));
  const tapeMeters=cm=>fa((cm/100).toFixed(2))+' متر';
- const tapePrint='<section class="wardrobe-print-tape"><h3>خلاصه متراژ نوار</h3><div><b>متراژ کل نوار:</b> '+tapeMeters(tapeData.totalCm)+' <span class="tape-print-sep">|</span> <b>متراژ نوار بدنه‌ها:</b> '+tapeMeters(tapeData.bodyTotalCm)+'</div><div><b>متراژ نوار به تفکیک رنگ:</b> '+([...tapeColors.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa')).map(([color,cm])=>'<span class="tape-print-color">'+esc(color)+': '+tapeMeters(cm)+'</span>').join(' <span class="tape-print-sep">|</span> ')||'—')+'</div></section>';
+ const tapePrint='<section class="wardrobe-print-tape"><h3>خلاصه متراژ نوار</h3><div><b>متراژ کل نوار:</b> '+tapeMeters(tapeData.totalCm)+' <span class="tape-print-sep">|</span> <b>متراژ نوار بدنه‌ها:</b> '+tapeMeters(tapeData.bodyTotalCm)+'</div><div><b>متراژ نوار به تفکیک رنگ:</b> '+([...tapeColors.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa')).map(([color,cm])=>'<span class="tape-print-color"'+(color.startsWith('نوار ')?' style="border:1px dashed #b7791f;padding:2px 5px;border-radius:5px;background:#fff8e8"':'')+'>'+esc(color)+(color.startsWith('نوار ')?' (طبق توضیحات)':'')+': '+tapeMeters(cm)+'</span>').join(' <span class="tape-print-sep">|</span> ')||'—')+'</div></section>';
  const hw=calculateWardrobeHardware(records),hwN=v=>Number(v||0).toLocaleString('en-US'),hwRows=[];Object.entries(hw.bases).sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([size,count])=>{hwRows.push(['base:'+size,'پایه '+hwN(size)+' سانتی',count,'عدد']);});hwRows.push(['soft','لولای آرام‌بند',hw.soft,'عدد']);Object.entries(hw.rails).sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([size,count])=>hwRows.push(['rail:'+size,'ریل کشو - سایز '+hwN(size)+' سانتی‌متر',count,'جفت']));
  const hardwarePrint='<section class="wardrobe-print-hardware"><h3>محاسبه یراق‌آلات</h3><table><thead><tr><th>نوع یراق‌آلات / سایز</th><th>تعداد محاسبه‌شده</th><th>تعداد نهایی</th></tr></thead><tbody>'+hwRows.map(([key,label,count,unit])=>'<tr><td>'+label+'</td><td>'+hwN(count)+' '+unit+'</td><td>'+hwN(wardrobeHardwareValue(key,count))+' '+unit+'</td></tr>').join('')+'</tbody></table></section>';
  const body=records.map((w,wi)=>{
