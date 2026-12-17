@@ -606,7 +606,8 @@ function wardrobeSmartCutRows(category,wardrobeId=null,sourceFilter=null){
  });
  if(!wardrobeId&&state.items.some(x=>Array.isArray(x.parts)&&x.parts.length)&&!state.wardrobes.some(w=>w.id===state.activeWardrobeId)&&sourceFilter!=='facade')
   state.items.forEach(item=>(item.parts||[]).forEach(part=>allParts.push({part,source:'body'})));
- const grouped=new Map();
+ // دقیقاً مانند خروجی یونیت: هر قطعه یک ردیف مستقل؛ تعداد همان qty ثبت‌شده است.
+ // از جمع‌کردن ردیف‌های هم‌اندازه خودداری می‌کنیم تا تعداد در SmartCUT چندبرابر نشود.
  allParts.forEach(({part,source})=>{
   const three=source==='body'&&isWardrobeThreeMM(part);
   if((source==='facade'?'16':(three?'3':'16'))!==category)return;
@@ -614,11 +615,8 @@ function wardrobeSmartCutRows(category,wardrobeId=null,sourceFilter=null){
   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
   const hasCNC=/CNC/i.test(JSON.stringify(part));
   const description=[wardrobeSmartCutEdgeCode(part),hasCNC?'CNC':''].filter(Boolean).join('+ ');
-  const key=[source,length,width,category,description].join('|');
-  if(!grouped.has(key))grouped.set(key,{length,width,qty:0,description});
-  grouped.get(key).qty+=qty;
+  rows.push({length,width,qty,description});
  });
- grouped.forEach(row=>rows.push(row));
  return rows;
 }
 function downloadWardrobeSmartCutCSV(category,wardrobeId=null){
