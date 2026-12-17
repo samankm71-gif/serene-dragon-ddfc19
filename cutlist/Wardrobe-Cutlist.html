@@ -655,8 +655,23 @@ function wardrobeSmartCutRows(category,wardrobeId=null,sourceFilter=null){
   if(source==='body'&&category==='16'&&String(part.color||'').trim())return;
   const length=Number(part.length),width=Number(part.width),qty=Number(part.qty);
   if(!Number.isFinite(length)||!Number.isFinite(width)||length<=0||width<=0||!Number.isFinite(qty)||qty<=0)return;
-  const hasCNC=/CNC/i.test(JSON.stringify(part));
-  const description=[wardrobeSmartCutEdgeCode(part),hasCNC?'CNC':''].filter(Boolean).join('+ ');
+  const rawDescription=String(part.description||'').replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').trim();
+  let tapeLabel='';
+  if(source==='body'&&!three){
+   const tapeColor=wardrobeTapeColorFromDescription(part);
+   const tapeNames={'مشکی':'Meshki','سفید':'Sefid','طوسی':'Toosi','خاکستری':'Khakestari','خاکستری روشن':'Khakestari Roshan','خاکستری تیره':'Khakestari Tireh','کرم':'Kerem','قهوه‌ای':'Ghahveii','گردویی':'Gerdooee','فندقی':'Fandoghi','بژ':'Bezh','طلایی':'Talaei','نقره‌ای':'Noghreii','زرد':'Zard','قرمز':'Ghermez','سبز':'Sabz','آبی':'Abi','چوبی':'Choobi','طرح چوب':'Tarh Choob','ونگه':'Vengeh','آنتراسیت':'Antrasit'};
+   if(tapeColor&&tapeNames[tapeColor])tapeLabel='Navar '+tapeNames[tapeColor];
+  }
+  let cncLabel='';
+  if(source==='body'){
+   const hasCNC=/CNC|سی\s*ان\s*سی/i.test(rawDescription);
+   if(hasCNC){
+    if(/لاین|\bline\b/i.test(rawDescription))cncLabel='CNC LINE';
+    else if(/شیار/.test(rawDescription))cncLabel='CNC Shiar';
+    else cncLabel='CNC';
+   }
+  }else if(/CNC/i.test(JSON.stringify(part)))cncLabel='CNC';
+  const description=[wardrobeSmartCutEdgeCode(part),tapeLabel,cncLabel].filter(Boolean).join(' + ');
   rows.push({length,width,qty,description});
  });
  return rows;
