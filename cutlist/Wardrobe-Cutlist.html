@@ -457,7 +457,7 @@ function wardrobeTapeSummaryData(){
 }
 function renderWardrobeTapeSummary(){
  const box=$('wardrobeTapeSummary');if(!box)return;
- const data=wardrobeTapeSummaryData(),meters=cm=>fa((cm/100).toFixed(2))+' متر';
+ const data=wardrobeTapeSummaryData(),meters=cm=>'<span style="display:inline-block;border:1px solid #27845b;border-radius:6px;padding:1px 7px;background:#eff8f2;color:#17633f;font-weight:800;white-space:nowrap">'+fa((cm/100).toFixed(2))+' متر</span>';
  const colors=new Map([...data.bodyByColor.entries(),...data.facadeByColor.entries()]);
  box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;line-height:1.9"><b>متراژ کل نوار: '+meters(data.totalCm)+'</b><b>متراژ نوار بدنه‌ها: '+meters(data.bodyTotalCm)+'</b></div>'+
  '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:3px;line-height:1.9"><b>متراژ نوار به تفکیک رنگ:</b> '+([...colors.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa')).map(([color,cm])=>'<span>'+esc(color)+' '+meters(cm)+'</span>').join('<span style="color:#aaa"> | </span>')||'<span style="color:#777">—</span>')+'</div>';
