@@ -71,7 +71,14 @@
 #wardSearchResults button{display:block;width:100%;text-align:right;margin:3px 0;font-weight:normal}
 #wardSearchResults button.ws-current{background:#52765d;color:white}
 .ws-hit{outline:2px solid #c38b24!important;outline-offset:-2px;background-color:#fff1c8!important;color:#252b25!important}
-@media print{#wardSearch{display:none!important}.ws-hit{outline:none!important;background:transparent!important}}
+#wardSearch{position:sticky;top:var(--ws-top,0px);z-index:110;box-shadow:0 3px 12px #14271a22}
+#wardSearchResults:empty{display:none}
+#wardSearchResults{max-height:130px}
+#wardSearchCount{font-size:11px;color:#36533c;padding-top:4px}
+.app .ws-hit,.app input.ws-hit,.app select.ws-hit,.app textarea.ws-hit{outline:3px solid #d39200!important;outline-offset:-2px!important;background:#ffdf58!important;background-image:none!important;color:#191600!important;scroll-margin-top:160px}
+.app tr.ws-row-hit td{background-color:#fff1b0!important}
+.app tr.ws-row-hit td.ws-hit{background-color:#ffdf58!important}
+@media print{#wardSearch{display:none!important}.ws-hit{outline:none!important;background:transparent!important}.ws-row-hit td{background:transparent!important}}
 </style>
 </head>
 <body><div class="app">
@@ -916,55 +923,58 @@ wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
 
 if(!$('projectDate').value)setProjectDate(isoDate(new Date()));
 
+
 (function(){
- const input=document.getElementById('wardSearchInput'), list=document.getElementById('wardSearchResults'), count=document.getElementById('wardSearchCount');
- let hits=[], at=-1, marked=null, timer;
- const norm=v=>String(v||'').toLowerCase().replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]+/g,' ').trim();
+ const input=document.getElementById('wardSearchInput'), list=document.getElementById('wardSearchResults'), count=document.getElementById('wardSearchCount'), bar=document.getElementById('wardSearch');
+ const root=document.querySelector('.app'), toolbar=root.querySelector('.fixed-tools');
+ let hits=[], at=-1, marked=null, rowMark=null, timer, lastQuery='';
+ const norm=v=>String(v??'').toLowerCase().replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c\u200d\u0640]+/g,' ').trim();
+ function offset(){bar.style.setProperty('--ws-top',toolbar.offsetHeight+6+'px')}
+ new ResizeObserver(offset).observe(toolbar);offset();
+ function unmark(){marked?.classList.remove('ws-hit');rowMark?.classList.remove('ws-row-hit');marked=null;rowMark=null}
+ function go(i){
+  if(!hits.length)return;unmark();at=(i+hits.length)%hits.length;
+  marked=hits[at].el;marked.classList.add('ws-hit');rowMark=marked.closest('tr');rowMark?.classList.add('ws-row-hit');
+  const rect=marked.getBoundingClientRect(), top=bar.getBoundingClientRect().bottom+12;
+  if(rect.top<top||rect.bottom>window.innerHeight-90)window.scrollBy({top:rect.top-top-25,behavior:'smooth'});
+  const wrap=marked.closest('.table-wrap');if(wrap){const a=wrap.getBoundingClientRect(),b=marked.getBoundingClientRect();if(b.left<a.left||b.right>a.right)wrap.scrollLeft+=b.left-a.left-(a.width-b.width)/2}
+  [...list.children].forEach((b,j)=>b.classList.toggle('ws-current',j===at));
+  count.textContent='نتیجه '+(at+1)+' از '+hits.length;
+ }
  function scan(jump){
-  if(marked)marked.classList.remove('ws-hit'); marked=null;
-  const q=norm(input.value); hits=[];at=-1;list.replaceChildren();count.textContent='';
-  if(!q)return;
-  const root=document.querySelector('.app');
-  const nodes=root.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select,[contenteditable=true],.wardrobe-output-head strong,td, .unit-title, .section-head h2');
-  const seen=new Set();
+  const q=norm(input.value), old=marked;unmark();hits=[];list.replaceChildren();count.textContent='';
+  if(!q){at=-1;lastQuery='';return}
+  const numeric=/^[0-9]+(?:[.,٫][0-9]+)?$/.test(q);
+  const nodes=root.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select,[contenteditable=true],.wardrobe-output-head strong,td,.unit-title,.section-head h2');
   for(const el of nodes){
    if(el.closest('#wardSearch,nav,.hidden')||!el.getClientRects().length)continue;
    if(el.matches('td')&&el.querySelector('input,select,textarea,button'))continue;
    const val=el.matches('select')?el.selectedOptions[0]?.textContent:el.matches('input,textarea')?el.value:el.textContent;
-   if(!norm(val).includes(q))continue;
-   if(seen.has(el))continue;seen.add(el);
-   const unit=el.closest('.wardrobe-output-unit,.unit');
+   const v=norm(val);if(!v)continue;
+   const match=numeric?v.split(/[^0-9.,٫]+/).some(t=>t.replace(/٫/g,'.')===q.replace(/٫/g,'.')):v.includes(q);
+   if(!match)continue;
+   const unit=el.closest('.wardrobe-output-unit,.unit'), row=el.closest('tr');
    const title=unit?.querySelector('.wardrobe-output-head strong,.unit-title')?.textContent?.trim()||el.closest('.section')?.querySelector('.section-head h2')?.textContent?.trim()||'';
-   const label=el.closest('div')?.querySelector('label')?.textContent?.trim()||'';
-   const row=el.closest('tr'); const rowName=row?.querySelector('[data-wpart-field="name"]')?.value||'';
-   hits.push({el,label:[title,rowName,label,String(val).trim()].filter(Boolean).join(' · ')});
+   const label=el.parentElement?.querySelector('label')?.textContent?.trim()||'';
+   const rowName=row?.querySelector('[data-wpart-field="name"],[data-saved-body-name]')?.value||'';
+   const field=el.dataset.wpartField||el.dataset.savedBodyField||'';
+   const fieldName=({length:'طول',width:'عرض',qty:'تعداد',color:'رنگ',name:'نام',description:'توضیحات'})[field]||label;
+   hits.push({el,label:[title,rowName,fieldName,String(val).trim()].filter(Boolean).join(' · ')});
   }
-  count.textContent=hits.length? 'تعداد نتیجه: '+hits.length:'نتیجه‌ای پیدا نشد';
-  hits.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.textContent=h.label;b.addEventListener('click',()=>go(i));list.appendChild(b)});
-  if(hits.length&&jump)go(0);
+  hits.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.textContent=h.label;b.onclick=()=>go(i);list.appendChild(b)});
+  const keep=hits.findIndex(h=>h.el===old);
+  if(hits.length){if(jump||q!==lastQuery)go(0);else if(keep>=0){at=keep;marked=hits[at].el;marked.classList.add('ws-hit');rowMark=marked.closest('tr');rowMark?.classList.add('ws-row-hit');count.textContent='نتیجه '+(at+1)+' از '+hits.length;list.children[at]?.classList.add('ws-current')}else go(0)}
+  else{at=-1;count.textContent='نتیجه‌ای پیدا نشد'}
+  lastQuery=q;
  }
- function go(i){
-  if(!hits.length)return;at=(i+hits.length)%hits.length;
-  if(marked)marked.classList.remove('ws-hit');
-  marked=hits[at].el;marked.classList.add('ws-hit');
-  marked.scrollIntoView({block:'center',behavior:'smooth'});
-  [...list.children].forEach((b,j)=>b.classList.toggle('ws-current',j===at));
-  count.textContent='نتیجه '+(at+1)+' از '+hits.length;
- }
- input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>scan(true),220)});
- input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();go(at+1)}});
+ input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>scan(true),180)});
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();clearTimeout(timer);if(norm(input.value)!==lastQuery)scan(true);else go(at+1)}});
  document.getElementById('wardSearchNext').onclick=()=>go(at+1);
  document.getElementById('wardSearchPrev').onclick=()=>go(at-1);
  document.getElementById('wardSearchClear').onclick=()=>{clearTimeout(timer);input.value='';scan(false);input.focus()};
- // Refresh after the app rebuilds a table or switches wardrobe mode.
- const observer=new MutationObserver(records=>{
-  if(!input.value.trim())return;
-  if(records.some(r=>r.type==='childList'&&!r.target.closest?.('#wardSearch'))){
-   clearTimeout(timer);timer=setTimeout(()=>scan(false),250);
-  }
- });
- observer.observe(document.querySelector('.app'),{childList:true,subtree:true});
- document.querySelector('.app').addEventListener('change',e=>{if(e.target!==input&&input.value.trim()){clearTimeout(timer);timer=setTimeout(()=>scan(false),250)}});
+ const observer=new MutationObserver(records=>{if(input.value.trim()&&records.some(r=>!r.target.closest?.('#wardSearch'))){clearTimeout(timer);timer=setTimeout(()=>scan(false),300)}});
+ observer.observe(root,{childList:true,subtree:true});
+ root.addEventListener('change',e=>{if(e.target!==input&&input.value.trim()){clearTimeout(timer);timer=setTimeout(()=>scan(false),250)}});
 })();
 
 </script><script src="Wardrobe-Drive-Sync.js?v=20261216-5"></script></body></html>
