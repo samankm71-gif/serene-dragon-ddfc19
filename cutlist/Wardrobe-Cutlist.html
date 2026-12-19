@@ -465,11 +465,10 @@ function wardrobeTapeSummaryData(){
    facadeTotalCm+=cm;return;
   }
   const color=String(p.color||'').trim();
-  if(color&&facadeColors.has(color)){
+  if(color){
    facadeByColor.set(color,(facadeByColor.get(color)||0)+cm);facadeTotalCm+=cm;
   }else{
    bodyTotalCm+=cm;
-   if(color)bodyByColor.set(color,(bodyByColor.get(color)||0)+cm);
   }
  };
  (state.wardrobes||[]).forEach(w=>{
