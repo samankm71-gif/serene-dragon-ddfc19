@@ -62,7 +62,18 @@
 .wardrobe-drive-status{grid-column:1/-1;margin-top:6px;color:#d4eadb;font-size:9px;line-height:1.7;text-align:center}
 .wardrobe-drive-list{max-height:42vh;overflow-y:auto;margin-top:7px;color:#e7f6eb;font-size:10px}
 @media(max-width:650px){.toolbar-drive-menu #wardrobeDriveArchive{max-height:none}.wardrobe-drive-btn{min-height:42px;font-size:9px}}
-</style></head>
+</style><style>
+#wardSearch{background:#fff;border:1px solid #cbd6cb;padding:10px;margin-bottom:12px;position:relative}
+#wardSearch .ws-line{display:flex;gap:7px;align-items:center}
+#wardSearch input{flex:1;min-width:0;padding:10px;border:1px solid #aebdae;border-radius:5px}
+#wardSearch button{background:#e8eee8;color:#28432e;padding:9px;border-radius:4px}
+#wardSearchResults{max-height:230px;overflow:auto;margin-top:6px}
+#wardSearchResults button{display:block;width:100%;text-align:right;margin:3px 0;font-weight:normal}
+#wardSearchResults button.ws-current{background:#52765d;color:white}
+.ws-hit{outline:2px solid #c38b24!important;outline-offset:-2px;background-color:#fff1c8!important;color:#252b25!important}
+@media print{#wardSearch{display:none!important}.ws-hit{outline:none!important;background:transparent!important}}
+</style>
+</head>
 <body><div class="app">
 <nav class="fixed-tools noprint" aria-label="نوار ابزار سریع">
 <details class="toolbar-dropdown toolbar-drive-menu">
@@ -95,6 +106,7 @@
 <input id="importWardrobeFile" type="file" accept=".json,application/json" class="hidden">
 </nav>
 <header class="top"><div><div class="brand" dir="ltr"><span>Z</span>IBASAZAN</div><div class="sub">سامانه تخصصی برآورد و برش قطعات</div></div></header>
+<section id="wardSearch" class="noprint"><div class="ws-line"><input id="wardSearchInput" type="search" placeholder="🔍 جستجو در کمد؛ نام، عدد، رنگ..." autocomplete="off" aria-label="جستجو در کمد"><button id="wardSearchPrev" type="button" aria-label="نتیجه قبلی">‹</button><button id="wardSearchNext" type="button" aria-label="نتیجه بعدی">›</button><button id="wardSearchClear" type="button" aria-label="پاک کردن جستجو">×</button></div><div id="wardSearchCount" aria-live="polite"></div><div id="wardSearchResults"></div></section>
 <section class="intro"><div class="eyebrow">ماژول مستقل کمد</div><h1>محاسبه و ریز قطعات کمد</h1><p>ابعاد کلی کمد را وارد کن؛ سپس تعداد باکس‌ها یا فریم‌ها و جزئیات هرکدام را مشخص کن.</p></section>
 
 
@@ -903,4 +915,56 @@ document.querySelector('.app').addEventListener('keydown',e=>{
 wardrobeHistoryBase=wardrobeProjectSnapshot();wardrobeHistoryButtons();
 
 if(!$('projectDate').value)setProjectDate(isoDate(new Date()));
+
+(function(){
+ const input=document.getElementById('wardSearchInput'), list=document.getElementById('wardSearchResults'), count=document.getElementById('wardSearchCount');
+ let hits=[], at=-1, marked=null, timer;
+ const norm=v=>String(v||'').toLowerCase().replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c]+/g,' ').trim();
+ function scan(jump){
+  if(marked)marked.classList.remove('ws-hit'); marked=null;
+  const q=norm(input.value); hits=[];at=-1;list.replaceChildren();count.textContent='';
+  if(!q)return;
+  const root=document.querySelector('.app');
+  const nodes=root.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select,[contenteditable=true],.wardrobe-output-head strong,td, .unit-title, .section-head h2');
+  const seen=new Set();
+  for(const el of nodes){
+   if(el.closest('#wardSearch,nav,.hidden')||!el.getClientRects().length)continue;
+   if(el.matches('td')&&el.querySelector('input,select,textarea,button'))continue;
+   const val=el.matches('select')?el.selectedOptions[0]?.textContent:el.matches('input,textarea')?el.value:el.textContent;
+   if(!norm(val).includes(q))continue;
+   if(seen.has(el))continue;seen.add(el);
+   const unit=el.closest('.wardrobe-output-unit,.unit');
+   const title=unit?.querySelector('.wardrobe-output-head strong,.unit-title')?.textContent?.trim()||el.closest('.section')?.querySelector('.section-head h2')?.textContent?.trim()||'';
+   const label=el.closest('div')?.querySelector('label')?.textContent?.trim()||'';
+   const row=el.closest('tr'); const rowName=row?.querySelector('[data-wpart-field="name"]')?.value||'';
+   hits.push({el,label:[title,rowName,label,String(val).trim()].filter(Boolean).join(' · ')});
+  }
+  count.textContent=hits.length? 'تعداد نتیجه: '+hits.length:'نتیجه‌ای پیدا نشد';
+  hits.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.textContent=h.label;b.addEventListener('click',()=>go(i));list.appendChild(b)});
+  if(hits.length&&jump)go(0);
+ }
+ function go(i){
+  if(!hits.length)return;at=(i+hits.length)%hits.length;
+  if(marked)marked.classList.remove('ws-hit');
+  marked=hits[at].el;marked.classList.add('ws-hit');
+  marked.scrollIntoView({block:'center',behavior:'smooth'});
+  [...list.children].forEach((b,j)=>b.classList.toggle('ws-current',j===at));
+  count.textContent='نتیجه '+(at+1)+' از '+hits.length;
+ }
+ input.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>scan(true),220)});
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();go(at+1)}});
+ document.getElementById('wardSearchNext').onclick=()=>go(at+1);
+ document.getElementById('wardSearchPrev').onclick=()=>go(at-1);
+ document.getElementById('wardSearchClear').onclick=()=>{clearTimeout(timer);input.value='';scan(false);input.focus()};
+ // Refresh after the app rebuilds a table or switches wardrobe mode.
+ const observer=new MutationObserver(records=>{
+  if(!input.value.trim())return;
+  if(records.some(r=>r.type==='childList'&&!r.target.closest?.('#wardSearch'))){
+   clearTimeout(timer);timer=setTimeout(()=>scan(false),250);
+  }
+ });
+ observer.observe(document.querySelector('.app'),{childList:true,subtree:true});
+ document.querySelector('.app').addEventListener('change',e=>{if(e.target!==input&&input.value.trim()){clearTimeout(timer);timer=setTimeout(()=>scan(false),250)}});
+})();
+
 </script><script src="Wardrobe-Drive-Sync.js?v=20261216-5"></script></body></html>
