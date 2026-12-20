@@ -254,9 +254,9 @@ function wardrobeEdgeDiagram(p,unitIndex,indices){
  return out+'</svg>';
 }
 window.cycleWardrobeEdge=(i,indices,side)=>{const order=['','نوار','شیار','فارسی','FB'],item=state.items[i];if(!item)return;const next=order[(order.indexOf(item.parts[indices[0]]?.edges?.[side]||'')+1)%order.length];indices.forEach(j=>{const p=item.parts[j];if(p&&!isWardrobeThreeMM(p)){p.edges=p.edges||{};p.edges[side]=next}});renderWardrobeOutput();save()};
-window.duplicateWardrobeParts=(i,ids)=>{const item=state.items[i];if(!item)return;const token='copy-'+Date.now();ids.slice().sort((a,b)=>b-a).forEach(j=>{const p=item.parts[j];if(p)item.parts.splice(j+1,0,{...JSON.parse(JSON.stringify(p)),_copyGroup:token})});renderWardrobeOutput();save()};
+window.duplicateWardrobeParts=(i,ids)=>{const item=state.items[i];if(!item)return;const token='copy-'+Date.now();ids.slice().sort((a,b)=>b-a).forEach(j=>{const p=item.parts[j];if(p)item.parts.splice(j+1,0,{...JSON.parse(JSON.stringify(p)),_copyGroup:token,...(state.mode==='body'&&isWardrobeThreeMM(p)?{_threeMMManual:true}:{})})});renderWardrobeOutput();save()};
 window.removeWardrobeParts=(i,ids)=>{const item=state.items[i];if(!item||!confirm('تمام قطعات این ردیف حذف شوند؟'))return;ids.slice().sort((a,b)=>b-a).forEach(j=>item.parts.splice(j,1));renderWardrobeOutput();save()};
-window.addWardrobePart=i=>{const item=state.items[i];if(!item)return;const name=prompt('نام قطعه جدید:','قطعه جدید');if(!name)return;const length=Number(prompt('طول (سانتی‌متر):','0')||0),width=Number(prompt('عرض (سانتی‌متر):','0')||0),qty=Number(prompt('تعداد:','1')||1);item.parts=item.parts||[];item.parts.push({name,length,width,qty,edges:{}});renderWardrobeOutput();save()};
+window.addWardrobePart=i=>{const item=state.items[i];if(!item)return;const name=prompt('نام قطعه جدید:','قطعه جدید');if(!name)return;const length=Number(prompt('طول (سانتی‌متر):','0')||0),width=Number(prompt('عرض (سانتی‌متر):','0')||0),qty=Number(prompt('تعداد:','1')||1);item.parts=item.parts||[];item.parts.push({name,length,width,qty,edges:{},...(state.mode==='body'&&isWardrobeThreeMM({name})?{_threeMMManual:true}:{})});renderWardrobeOutput();save()};
 function removeWardrobeOutputUnit(index){
  if(!Number.isInteger(index)||index<0||index>=state.items.length)return;
  const frame=state.mode==='frame',label=(frame?'فریم ':'B')+(index+1);
@@ -271,6 +271,17 @@ function renderWardrobeOutput(){const root=$('output');if(!state.items.some(x=>A
 function syncWardrobeThreeMM(item,changedParts,field,previousValues){
  if(!item||!Array.isArray(item.parts))return;
  const parts=item.parts,changed=changedParts.filter(Boolean);
+ // Body wardrobes: only automatic 3MM rows follow their source dimensions.
+ if(state.mode==='body'){
+  const source=(name)=>changed.find(p=>p.name===name);
+  const base=source('کف باکس')||source('سقف باکس'),side=source('بغل کامل کمد'),front=source('جلو و عقب کشو'),drawerSide=source('بغل کشو');
+  parts.filter(p=>isWardrobeThreeMM(p)&&!p._threeMMManual).forEach(p=>{
+   const note=String(p.note||'');
+   if(note.includes('پشت کمد')){if(base&&field==='length')p.width=Number(base.length);if(side&&field==='length')p.length=Number((Number(side.length)+3.2).toFixed(1));}
+   if(note.includes('کف کشو')){if(front&&field==='length')p.length=Number((Number(front.length)+1.5).toFixed(1));if(drawerSide&&field==='length')p.width=Number((Number(drawerSide.length)-1.7).toFixed(1));}
+  });
+  return;
+ }
  const isBack=p=>isWardrobeThreeMM(p)&&/پشت کمد/.test(String(p.note||''));
  const isDrawerFloor=p=>isWardrobeThreeMM(p)&&/کف کشو/.test(String(p.note||''));
  const addDelta=(test,key,delta)=>{if(!delta)return;parts.filter(test).forEach(p=>p[key]=Number((Number(p[key]||0)+delta).toFixed(1)))};
@@ -311,7 +322,7 @@ $('output').addEventListener('change',e=>{
   renderWardrobeOutput();save();return;
  }
  const previousValues=new Map();
- ids.forEach(j=>{if(item.parts[j]){previousValues.set(item.parts[j],Number(item.parts[j][field])||0);item.parts[j][field]=value}});
+ ids.forEach(j=>{if(item.parts[j]){previousValues.set(item.parts[j],Number(item.parts[j][field])||0);if(state.mode==='body'&&isWardrobeThreeMM(item.parts[j])&&(field==='length'||field==='width'))item.parts[j]._threeMMManual=true;item.parts[j][field]=value}});
  syncWardrobeThreeMM(item,ids.map(j=>item.parts[j]),field,previousValues);
  renderWardrobeOutput();save()
 });
@@ -321,6 +332,7 @@ function calculateWardrobe(){
  if(!W||!H||!D||!state.items.length){alert('ابتدا ابعاد کلی و باکس‌ها یا فریم‌ها را کامل کن.');return}
  const sum=state.items.reduce((s,x)=>s+(Number(x.width)||0),0);
  if(Math.abs(sum-W)>.100001){alert('مجموع عرض باکس‌ها با طول کلی کمد برابر نیست. ابتدا عرض‌ها را اصلاح کن.');return}
+ const previousBodyThreeMM=!isFrame?state.items.map(item=>(item.parts||[]).filter(p=>isWardrobeThreeMM(p)&&p._threeMMManual).map(p=>JSON.parse(JSON.stringify(p)))):[];
  const rows=[],warnings=[];
  const add=(unit,name,l,w,q,note='')=>{if(q>0&&l>0&&w>0)rows.push({unit,name,l:(Math.round(l*10)/10).toFixed(1).replace(/\.0$/,''),w:(Math.round(w*10)/10).toFixed(1).replace(/\.0$/,''),q,note})};
  state.items.forEach((x,i)=>{
@@ -405,7 +417,14 @@ function calculateWardrobe(){
     else if(!isFixedSide&&isBase){edges.top='نوار'}
    }
    return {name,length:Number(r.l),width:Number(r.w),qty:r.q,note:r.note||'',edges};
-  })});
+  });
+  if(!isFrame){
+   const manual=previousBodyThreeMM[i]||[];
+   const replaced=new Set(manual.filter(p=>!p._copyGroup&&p.note).map(p=>p.note.includes('پشت کمد')?'back':p.note.includes('کف کشو')?'drawer':''));
+   item.parts=item.parts.filter(p=>!isWardrobeThreeMM(p)||!(replaced.has(String(p.note||'').includes('پشت کمد')?'back':String(p.note||'').includes('کف کشو')?'drawer':'')));
+   item.parts.push(...manual);
+  }
+ });
  if(warnings.length)alert(warnings.join('\n'));
  renderWardrobeOutput();
  $('wardrobeItemsSection').classList.add('hidden');
@@ -572,7 +591,7 @@ window.addSavedWardrobePart=(wid,boxIndex)=>{
  const w=state.wardrobes.find(x=>x.id===wid),item=w?.items?.[boxIndex];if(!item)return;
  const name=prompt('نام قطعه جدید:','قطعه جدید');if(!name)return;
  const length=Number(prompt('طول (سانتی‌متر):','0')||0),width=Number(prompt('عرض (سانتی‌متر):','0')||0),qty=Number(prompt('تعداد:','1')||1);
- item.parts=item.parts||[];item.parts.push({name,length,width,qty,edges:{}});renderWardrobeCollection();save();
+ item.parts=item.parts||[];item.parts.push({name,length,width,qty,edges:{},...(w.mode==='body'&&isWardrobeThreeMM({name})?{_threeMMManual:true}:{})});renderWardrobeCollection();save();
 };
 $('wardrobeCollection').addEventListener('input',e=>{const boxTitle=e.target.closest('[data-box-title]');if(boxTitle){const item=state.items[Number(boxTitle.dataset.boxTitle)];if(item){item.title=boxTitle.textContent.trim();save()}return;}const n=e.target.closest('[data-wardrobe-name]');if(n){const w=state.wardrobes.find(x=>x.id===n.dataset.wardrobeName);if(w){w.name=n.value;if(w.id===state.activeWardrobeId)state.activeWardrobeName=n.value;const h=n.closest('article').querySelector('h3');if(h)h.textContent='درب و نمای '+(w.name||'کمد');save()}return}const f=e.target.closest('[data-facade-field]');if(!f)return;const w=state.wardrobes.find(x=>x.id===f.dataset.wid),p=w?.facadeRows?.[Number(f.dataset.row)];if(p){p[f.dataset.facadeField]=f.value;save();renderWardrobeTapeSummary();updateWardrobeHardwareSummary()}});
 $('wardrobeCollection').addEventListener('change',e=>{
@@ -586,7 +605,7 @@ $('wardrobeCollection').addEventListener('change',e=>{
    ids.forEach((j,k)=>{if(item.parts[j])item.parts[j].qty=k===0?value:0});
    renderWardrobeCollection();save();return;
   }
-  ids.forEach(j=>{const p=item.parts[j];if(p){previousValues.set(p,Number(p[field])||0);p[field]=value}});
+  ids.forEach(j=>{const p=item.parts[j];if(p){previousValues.set(p,Number(p[field])||0);if(w.mode==='body'&&isWardrobeThreeMM(p)&&(field==='length'||field==='width'))p._threeMMManual=true;p[field]=value}});
   syncWardrobeThreeMM(item,ids.map(j=>item.parts[j]),field,previousValues);
   renderWardrobeCollection();save();
 });
