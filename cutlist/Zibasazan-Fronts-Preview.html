@@ -425,6 +425,14 @@ td .qty{font-weight:800;color:#24583b}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" sizes="192x192" href="./zibasazan-icon-192.png">
+<style id="zibasazan-print-finish">
+@media print {
+ @page { size: A4 portrait; margin: 12mm 12mm 20mm;
+   @bottom-center { content: counter(page) " / " counter(pages); font: 10pt Tahoma, Arial, sans-serif; color: #333; direction: ltr; vertical-align: middle; }
+ }
+ body::after { content: ""; position: fixed; top: -4mm; right: -4mm; bottom: -4mm; left: -4mm; border: 0.35mm solid #555; pointer-events: none; z-index: 9999; box-sizing: border-box; }
+}
+</style>
 </head>
 <body><main class="app">
 <header class="top"><div><div class="brand" dir="ltr"><span>Z</span>IBASAZAN</div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div><span id="lastSavedTime" class="last-saved-time">آخرین ذخیره: —</span></header>
