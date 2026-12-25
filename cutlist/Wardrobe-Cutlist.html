@@ -88,6 +88,12 @@
  body::after { content: ""; position: fixed; top: -4mm; right: -4mm; bottom: -4mm; left: -4mm; border: 0.35mm solid #555; pointer-events: none; z-index: 9999; box-sizing: border-box; }
 }
 </style>
+<style id="wardrobe-print-motivation">
+@media print {
+ .print-quote{position:fixed!important;bottom:0;left:0;right:0;display:flex!important;align-items:center;justify-content:center;gap:8px;margin:0;padding:1.5mm 0;background:#fff;border-top:1px solid #8eaa96;color:#315b40;text-align:center;font-size:9px;line-height:1.5;z-index:9999;break-inside:avoid;page-break-inside:avoid}
+ .print-quote-mark{color:#399363;font-size:12px}.print-quote-brand{font-size:8px;color:#71877a;white-space:nowrap}
+}
+</style>
 </head>
 <body><div class="app">
 <nav class="fixed-tools noprint" aria-label="نوار ابزار سریع">
@@ -809,7 +815,9 @@ function wardrobePrintEdgeText(part){
  const names=[['top','بالا'],['right','راست'],['bottom','پایین'],['left','چپ']].filter(([side])=>part.edges?.[side]).map(([side,label])=>label+': '+part.edges[side]);
  return names.length?names.join('، '):'—';
 }
-function printWardrobeProject(){
+async function getPrintMotivation(){const fallback=["کیفیت، حاصل توجه به جزئیاتیه که دیگران نمی‌بینن.","هر برش دقیق، یک قدم به اجرای بی‌نقص نزدیک‌تره.","کار خوب با دقت شروع می‌شه و با رضایت مشتری تموم می‌شه.","تفاوت کار حرفه‌ای، در جزئیاتیه که از چشم دیگران پنهانه.","ساختنِ درست، از اندازه‌گیری دقیق شروع می‌شه.","برای نتیجه‌ای ماندگار، هیچ جزئیاتی کوچک نیست.","مهارت یعنی هر بار، کمی بهتر از دفعه قبل کار کنی.","اعتماد مشتری، بهترین نتیجه‌ی یک اجرای دقیق و متعهده.","زیبایی در نگاه اول دیده می‌شه؛ کیفیت در گذر زمان.","هر پروژه فرصتیه برای ساختن چیزی بهتر از دیروز.","دقت امروز، آرامش فردای اجراست.","کار تمیز، امضای بی‌صدای یک حرفه‌ایه.","موفقیت از تصمیم‌های کوچک و اجرای درست ساخته می‌شه.","وقتی به جزئیات اهمیت بدی، نتیجه خودش حرف می‌زنه.","بهترین تبلیغ، کاریه که با افتخار تحویل می‌دی."];let list=fallback;try{const response=await fetch('motivational-quotes.json?v=1',{cache:'no-store'});if(response.ok){const data=await response.json();if(Array.isArray(data.quotes)&&data.quotes.length)list=data.quotes}}catch(e){}let index=Math.floor(Math.random()*list.length);try{const last=Number(sessionStorage.getItem('zibasazan_last_print_quote'));if(list.length>1&&index===last)index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;sessionStorage.setItem('zibasazan_last_print_quote',String(index))}catch(e){}return String(list[index]||fallback[0])}
+function printMotivationHTML(quote){return '<div class="print-quote"><span class="print-quote-mark">✦</span><span>'+esc(quote)+'</span><span class="print-quote-brand">زیباسازان</span></div>'}
+async function printWardrobeProject(){
  if(state.activeWardrobeId&&state.items.some(x=>Array.isArray(x.parts)&&x.parts.length))saveCurrentWardrobe();
  const records=state.wardrobes.length?state.wardrobes:(state.items.some(x=>Array.isArray(x.parts)&&x.parts.length)?[currentWardrobeRecord()]:[]);
  if(!records.length){alert('ابتدا کمد را بساز تا قطعات برای چاپ آماده شوند.');return}
@@ -840,8 +848,9 @@ function printWardrobeProject(){
   const facadeHtml='<h4>درب و نمای '+esc(w.name||('کمد شماره '+(wi+1)))+'</h4>'+(facade.length?'<table class="wardrobe-print-table"><thead><tr><th>قطعه</th><th>طول</th><th>عرض</th><th>تعداد</th><th>شکل قطعه / وضعیت لبه</th><th>رنگ</th><th>توضیحات</th></tr></thead><tbody class="print-keep-first-rows">'+facade.slice(0,3).map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+fa(p.length)+'</td><td>'+fa(p.width)+'</td><td>'+fa(p.qty)+'</td><td class="wardrobe-print-edge">'+wardrobeEdgeDiagram(p,0,[])+'</td><td>'+esc(p.color)+'</td><td>'+esc(p.note)+'</td></tr>').join('')+'</tbody>'+(facade.length>3?'<tbody>'+facade.slice(3).map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+fa(p.length)+'</td><td>'+fa(p.width)+'</td><td>'+fa(p.qty)+'</td><td class="wardrobe-print-edge">'+wardrobeEdgeDiagram(p,0,[])+'</td><td>'+esc(p.color)+'</td><td>'+esc(p.note)+'</td></tr>').join('')+'</tbody>':'')+'</table>':'<p>قطعه‌ای برای درب و نما ثبت نشده است.</p>');
   return '<section class="wardrobe-print-unit"><h3>'+esc(w.name||('کمد شماره '+(wi+1)))+'</h3><div class="wardrobe-print-meta">'+(w.mode==='frame'?'کمد چهارچوبی':'کمد بدنه‌دار')+' | ابعاد: '+fa(w.dimensions?.width||'—')+' × '+fa(w.dimensions?.height||'—')+' × '+fa(w.dimensions?.depth||'—')+' سانتی‌متر</div>'+bodyHtml+facadeHtml+'</section>';
  }).join('');
- $('wardrobePrintArea').innerHTML=header+tapePrint+hardwarePrint+body+'<div class="wardrobe-print-sign"><span>تحویل‌دهنده: ........................</span><span>نصاب / امضا: ........................</span></div>';
- applyWardrobeEditableTitles($('wardrobePrintArea'));$('wardrobePrintArea').classList.remove('hidden');window.addEventListener('afterprint',()=>$('wardrobePrintArea').classList.add('hidden'),{once:true});window.print();
+ const quote=await getPrintMotivation();
+ $('wardrobePrintArea').innerHTML=header+tapePrint+hardwarePrint+body+'<div class="wardrobe-print-sign"><span>تحویل‌دهنده: ........................</span><span>نصاب / امضا: ........................</span></div>'+printMotivationHTML(quote);
+ applyWardrobeEditableTitles($('wardrobePrintArea'));$('wardrobePrintArea').classList.remove('hidden');window.addEventListener('afterprint',()=>$('wardrobePrintArea').classList.add('hidden'),{once:true});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));await new Promise(resolve=>setTimeout(resolve,120));window.print();
 }
 $('saveWardrobeProject').addEventListener('click',()=>{try{const raw=wardrobeProjectSnapshot();localStorage.setItem(WARDROBE_MANUAL_KEY,raw);localStorage.setItem(KEY,raw);wardrobeSaveNow();alert('پروژه کمد در همین مرورگر ذخیره شد.')}catch(e){alert('ذخیره پروژه انجام نشد.')}});
 $('loadWardrobeProject').addEventListener('click',()=>{const raw=localStorage.getItem(WARDROBE_MANUAL_KEY);if(!raw){alert('پروژه ذخیره‌شده‌ای پیدا نشد.');return}if(!confirm('اطلاعات فعلی با آخرین پروژه ذخیره‌شده جایگزین شود؟'))return;wardrobeRestoreSnapshot(raw);wardrobeUndoStack=[];wardrobeRedoStack=[];wardrobeHistoryBase=raw;wardrobeHistoryButtons();wardrobeScheduleSave();alert('پروژه بازیابی شد.')});
