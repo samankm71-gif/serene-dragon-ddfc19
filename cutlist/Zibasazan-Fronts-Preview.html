@@ -433,6 +433,12 @@ td .qty{font-weight:800;color:#24583b}
  body::after { content: ""; position: fixed; top: -4mm; right: -4mm; bottom: -4mm; left: -4mm; border: 0.35mm solid #555; pointer-events: none; z-index: 9999; box-sizing: border-box; }
 }
 </style>
+<style id="fronts-unit-print-motivation">
+@media print {
+ .print-quote{position:fixed!important;bottom:0!important;left:0!important;right:0!important;display:flex!important;align-items:center;justify-content:center;gap:8px;margin:0;padding:1.5mm 0!important;background:#fff;border-top:1px solid #8eaa96;color:#315b40;text-align:center;font-size:9px!important;line-height:1.5!important;z-index:9999;break-inside:avoid;page-break-inside:avoid}
+ .print-quote-mark{color:#399363;font-size:12px!important}.print-quote-brand{font-size:8px!important;color:#71877a;white-space:nowrap}
+}
+</style>
 </head>
 <body><main class="app">
 <header class="top"><div><div class="brand" dir="ltr"><span>Z</span>IBASAZAN</div><div class="sub">مدیریت و محاسبه درب‌ها و نماهای کابینت</div></div><div class="tag">متصل به برنامه محاسبه بدنه</div><span id="lastSavedTime" class="last-saved-time">آخرین ذخیره: —</span></header>
