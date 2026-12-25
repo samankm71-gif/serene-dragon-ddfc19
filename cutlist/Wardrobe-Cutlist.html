@@ -80,6 +80,14 @@
 .app tr.ws-row-hit td.ws-hit{background-color:#ffdf58!important}
 @media print{#wardSearch{display:none!important}.ws-hit{outline:none!important;background:transparent!important}.ws-row-hit td{background:transparent!important}}
 </style>
+<style id="zibasazan-print-finish">
+@media print {
+ @page { size: A4 portrait; margin: 12mm 12mm 20mm;
+   @bottom-center { content: counter(page) " / " counter(pages); font: 10pt Tahoma, Arial, sans-serif; color: #333; direction: ltr; vertical-align: middle; }
+ }
+ body::after { content: ""; position: fixed; top: -4mm; right: -4mm; bottom: -4mm; left: -4mm; border: 0.35mm solid #555; pointer-events: none; z-index: 9999; box-sizing: border-box; }
+}
+</style>
 </head>
 <body><div class="app">
 <nav class="fixed-tools noprint" aria-label="نوار ابزار سریع">
