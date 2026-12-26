@@ -90,7 +90,7 @@
 </style>
 <style id="wardrobe-print-motivation">
 @media print {
- .print-quote{position:fixed!important;bottom:0;left:0;right:0;display:flex!important;align-items:center;justify-content:center;gap:8px;margin:0;padding:1.5mm 0;background:#fff;border-top:1px solid #8eaa96;color:#315b40;text-align:center;font-size:9px;line-height:1.5;z-index:9999;break-inside:avoid;page-break-inside:avoid}
+ .print-quote{position:fixed!important;bottom:0;left:0;right:0;display:flex!important;align-items:center;justify-content:center;gap:8px;margin:0;padding:1.5mm 0;background:#fff;border-top:0!important;color:#315b40;text-align:center;font-size:9px;line-height:1.5;z-index:9999;break-inside:avoid;page-break-inside:avoid}
  .print-quote-mark{color:#399363;font-size:12px}.print-quote-brand{font-size:8px;color:#71877a;white-space:nowrap}
 }
 </style>
@@ -844,8 +844,13 @@ async function printWardrobeProject(){
  const tapeData=wardrobeTapeSummaryData(),tapeColors=new Map(tapeData.bodyByColor);tapeData.facadeByColor.forEach((cm,color)=>tapeColors.set(color,(tapeColors.get(color)||0)+cm));
  const tapeMeters=cm=>fa((cm/100).toFixed(2))+' متر';
  const tapePrint='<section class="wardrobe-print-tape"><h3>خلاصه متراژ نوار</h3><div><b>متراژ کل نوار:</b> '+tapeMeters(tapeData.totalCm)+' <span class="tape-print-sep">|</span> <b>متراژ نوار بدنه‌ها:</b> '+tapeMeters(tapeData.bodyTotalCm)+'</div><div><b>متراژ نوار به تفکیک رنگ:</b> '+([...tapeColors.entries()].sort((a,b)=>a[0].localeCompare(b[0],'fa')).map(([color,cm])=>'<span class="tape-print-color"'+(color.startsWith('نوار ')?' style="border:1px dashed #b7791f;padding:2px 5px;border-radius:5px;background:#fff8e8"':'')+'>'+esc(color)+(color.startsWith('نوار ')?' (طبق توضیحات)':'')+': '+tapeMeters(cm)+'</span>').join(' <span class="tape-print-sep">|</span> ')||'—')+'</div></section>';
- const hw=calculateWardrobeHardware(records),hwN=v=>Number(v||0).toLocaleString('en-US'),hwRows=[];Object.entries(hw.bases).sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([size,count])=>{hwRows.push(['base:'+size,'پایه '+hwN(size)+' سانتی',count,'عدد']);});hwRows.push(['soft','لولای آرام‌بند',hw.soft,'عدد']);Object.entries(hw.rails).sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([size,count])=>hwRows.push(['rail:'+size,'ریل کشو - سایز '+hwN(size)+' سانتی‌متر',count,'جفت']));
- const hardwarePrint='<section class="wardrobe-print-hardware"><h3>محاسبه یراق‌آلات</h3><table><thead><tr><th>نوع یراق‌آلات / سایز</th><th>تعداد محاسبه‌شده</th><th>تعداد نهایی</th></tr></thead><tbody>'+hwRows.map(([key,label,count,unit])=>'<tr><td>'+label+'</td><td>'+hwN(count)+' '+unit+'</td><td>'+hwN(wardrobeHardwareValue(key,count))+' '+unit+'</td></tr>').join('')+'</tbody></table></section>';
+ const hw=calculateWardrobeHardware(records),hwN=v=>Number(v||0).toLocaleString('en-US'),hwRows=[];
+ const hidden=state.hardwareHiddenItems||{},labels=state.hardwareManualLabels||{};
+ Object.entries(hw.bases).sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([size,count])=>hwRows.push(['base:'+size,'پایه '+hwN(size)+' سانتی',count,'عدد']));
+ hwRows.push(['soft','لولای آرام‌بند',hw.soft,'عدد']);
+ Object.entries(hw.rails).sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([size,count])=>hwRows.push(['rail:'+size,'ریل کشو - سایز '+hwN(size)+' سانتی‌متر',count,'جفت']));
+ const visibleHwRows=hwRows.filter(([key])=>!hidden[key]);
+ const hardwarePrint='<section class="wardrobe-print-hardware"><h3>محاسبه یراق‌آلات</h3><table><thead><tr><th>نوع یراق‌آلات / سایز</th><th>تعداد محاسبه‌شده</th><th>تعداد نهایی</th></tr></thead><tbody>'+visibleHwRows.map(([key,label,count,unit])=>'<tr><td>'+esc(labels[key]??label)+'</td><td>'+hwN(count)+' '+unit+'</td><td>'+hwN(wardrobeHardwareValue(key,count))+' '+unit+'</td></tr>').join('')+'</tbody></table></section>';
  const body=records.map((w,wi)=>{
   const bodyHtml=(w.items||[]).map((item,bi)=>{
    const groups=wardrobeGroupedParts(item.parts||[]);if(!groups.length)return '';
@@ -859,7 +864,7 @@ async function printWardrobeProject(){
   return '<section class="wardrobe-print-unit"><h3>'+esc(w.name||('کمد شماره '+(wi+1)))+'</h3><div class="wardrobe-print-meta">'+(w.mode==='frame'?'کمد چهارچوبی':'کمد بدنه‌دار')+' | ابعاد: '+fa(w.dimensions?.width||'—')+' × '+fa(w.dimensions?.height||'—')+' × '+fa(w.dimensions?.depth||'—')+' سانتی‌متر</div>'+bodyHtml+facadeHtml+'</section>';
  }).join('');
  const quote=await getPrintMotivation();
- $('wardrobePrintArea').innerHTML=header+tapePrint+hardwarePrint+body+'<div class="wardrobe-print-sign"><span>تحویل‌دهنده: ........................</span><span>نصاب / امضا: ........................</span></div>'+printMotivationHTML(quote);
+ $('wardrobePrintArea').innerHTML=header+body+tapePrint+hardwarePrint+'<div class="wardrobe-print-sign"><span>تحویل‌دهنده: ........................</span><span>نصاب / امضا: ........................</span></div>'+printMotivationHTML(quote);
  applyWardrobeEditableTitles($('wardrobePrintArea'));$('wardrobePrintArea').classList.remove('hidden');window.addEventListener('afterprint',()=>$('wardrobePrintArea').classList.add('hidden'),{once:true});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));await new Promise(resolve=>setTimeout(resolve,120));window.print();
 }
 $('saveWardrobeProject').addEventListener('click',()=>{try{const raw=wardrobeProjectSnapshot();localStorage.setItem(WARDROBE_MANUAL_KEY,raw);localStorage.setItem(KEY,raw);wardrobeSaveNow();alert('پروژه کمد در همین مرورگر ذخیره شد.')}catch(e){alert('ذخیره پروژه انجام نشد.')}});
