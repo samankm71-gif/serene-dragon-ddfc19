@@ -1,5 +1,5 @@
-const CACHE_NAME='zibasazan-offline-v14';
-const APP_FILES=['./','./index.html','./Zibasazan-Fronts-Preview.html','./drive-sync.js','./Wardrobe-Drive-Sync.js','./motivational-quotes.json','./manifest.json','./zibasazan-icon-192.png','./zibasazan-icon-512.png'];
+const CACHE_NAME='zibasazan-offline-v15';
+const APP_FILES=['./','./index.html','./Wardrobe-Cutlist.html','./Zibasazan-Fronts-Preview.html','./drive-sync.js','./Wardrobe-Drive-Sync.js','./motivational-quotes.json','./manifest.json','./zibasazan-icon-192.png','./zibasazan-icon-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)).then(()=>self.skipWaiting()));
 });
@@ -33,6 +33,7 @@ self.addEventListener('fetch',event=>{
     return response;
    }catch(error){
     const cache=await caches.open(CACHE_NAME);
+    if(url.pathname.endsWith('/Wardrobe-Cutlist.html'))return (await cache.match('./Wardrobe-Cutlist.html'))||Response.error();
     if(url.pathname.endsWith('/Zibasazan-Fronts-Preview.html'))return (await cache.match('./Zibasazan-Fronts-Preview.html'))||(await cache.match('./index.html'));
     return (await cache.match('./index.html'))||(await cache.match('./'));
    }
