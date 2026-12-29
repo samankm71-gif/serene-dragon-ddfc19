@@ -706,13 +706,15 @@ function wardrobeRestoreSnapshot(raw){
  state.mode=d.state?.mode==='frame'?'frame':'body';state.door=Number(d.state?.door)||1;
  state.itemsByMode=d.state?.itemsByMode&&typeof d.state.itemsByMode==='object'?d.state.itemsByMode:{body:Array.isArray(d.state?.items)?d.state.items:[],frame:[]};
  state.items=Array.isArray(state.itemsByMode[state.mode])?state.itemsByMode[state.mode]:[];state.wardrobes=Array.isArray(d.state?.wardrobes)?d.state.wardrobes:[];state.activeWardrobeId=d.state?.activeWardrobeId||null;state.activeWardrobeName=d.state?.activeWardrobeName||'';state.titleEdits=d.state?.titleEdits&&typeof d.state.titleEdits==='object'?d.state.titleEdits:{};state.activeFacadeRows=Array.isArray(d.state?.activeFacadeRows)?d.state.activeFacadeRows:newWardrobeFacadeRows();state.hardwareManualOverrides=d.state?.hardwareManualOverrides&&typeof d.state.hardwareManualOverrides==='object'?{...d.state.hardwareManualOverrides}:{};
+ state.hardwareHiddenItems={...(d.state?.hardwareHiddenItems||{})};state.hardwareManualLabels={...(d.state?.hardwareManualLabels||{})};
  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
  $('bodyOptions').classList.toggle('hidden',state.mode!=='body');$('frameOptions').classList.toggle('hidden',state.mode!=='frame');
  document.querySelectorAll('[data-door]').forEach(b=>b.classList.toggle('active',Number(b.dataset.door)===state.door));
  renderMaterials();renderItems();updateSummary();renderWardrobeOutput();renderWardrobeCollection();localStorage.setItem(KEY,raw);localStorage.setItem(WARDROBE_AUTO_KEY,raw);
  wardrobeHistoryBase=raw;wardrobeHistoryButtons();return true;
- }catch(e){alert('بازیابی این مرحله انجام نشد.');return false}
+ }catch(e){console.error('Wardrobe restore:',e);return false}
 }
+window.wardrobeRestoreSnapshot=wardrobeRestoreSnapshot;
 $('wardrobeUndo').addEventListener('click',()=>{if(!wardrobeUndoStack.length)return;wardrobeRedoStack.push(wardrobeProjectSnapshot());wardrobeRestoreSnapshot(wardrobeUndoStack.pop())});
 $('wardrobeRedo').addEventListener('click',()=>{if(!wardrobeRedoStack.length)return;wardrobeUndoStack.push(wardrobeProjectSnapshot());wardrobeRestoreSnapshot(wardrobeRedoStack.pop())});
 
