@@ -258,6 +258,13 @@ function renderPartsPreview(){const name=currentUnitLabel();const door=$("door")
  const fixed=(selectedType==='زمینی'&&['زمینی معمولی','روی ستون','بایفولدی (کنج)'].includes(name))||(selectedType==='هوایی'&&['هوایی معمولی','هود','آبچکان'].includes(name))||(selectedType==='هوایی'&&name==='بالا یخچالی'&&$('fridgeVariant').value==='twin')||(selectedType==='ایستاده'&&name==='بدنه پکیج');
  if(fixed&&defaults){
   const u={type:selectedType,customName:name,w:defaults.w,h:defaults.h,d:defaults.d,parts:previewParts};
+  // عرض خارجی یونیت زمینی معمولی با طول کف یکسان است.
+  if(selectedType==='زمینی'&&['زمینی معمولی','روی ستون'].includes(name)){
+   const floor=previewParts.find(p=>p.name==='کف');
+   if(floor){const delta=+(defaults.w-Number(floor.length)).toFixed(1);
+    if(delta){recalcFromBase({type:selectedType,customName:name,w:defaults.w,h:defaults.h,d:defaults.d,parts:previewParts},floor,'length',delta);floor.length=defaults.w;}
+   }
+  }
   const base=previewParts.find(p=>p.name==='کف')||previewParts.find(p=>p.name==='کف و سقف');
   const side=previewParts.find(p=>p.name==='بغل');
   if(base&&w!==defaults.w){const delta=+(w-defaults.w).toFixed(1);recalcFromBase(u,base,'length',delta);base.length=+(Number(base.length)+delta).toFixed(1);}
