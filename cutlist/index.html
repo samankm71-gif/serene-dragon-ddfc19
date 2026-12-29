@@ -260,9 +260,9 @@ function renderPartsPreview(){const name=currentUnitLabel();const door=$("door")
   const u={type:selectedType,customName:name,w:defaults.w,h:defaults.h,d:defaults.d,parts:previewParts};
   const base=previewParts.find(p=>p.name==='کف')||previewParts.find(p=>p.name==='کف و سقف');
   const side=previewParts.find(p=>p.name==='بغل');
-  if(base&&w!==defaults.w){recalcFromBase(u,base,'length',+(w-defaults.w).toFixed(1));}
-  if(side&&h!==defaults.h){recalcFromBase(u,side,'length',+(h-defaults.h).toFixed(1));}
-  if(base&&d!==defaults.d){recalcFromBase(u,base,'width',+(d-defaults.d).toFixed(1));}
+  if(base&&w!==defaults.w){const delta=+(w-defaults.w).toFixed(1);recalcFromBase(u,base,'length',delta);base.length=+(Number(base.length)+delta).toFixed(1);}
+  if(side&&h!==defaults.h){const delta=+(h-defaults.h).toFixed(1);recalcFromBase(u,side,'length',delta);side.length=+(Number(side.length)+delta).toFixed(1);}
+  if(base&&d!==defaults.d){const delta=+(d-defaults.d).toFixed(1);recalcFromBase(u,base,'width',delta);base.width=+(Number(base.width)+delta).toFixed(1);}
   if(name==='بالا یخچالی'&&w!==defaults.w){
    const inner=+(w-4.8).toFixed(1),large=Math.floor(inner*2/3);
    const a=previewParts.find(p=>p.name==='طبقه ۱'),b=previewParts.find(p=>p.name==='طبقه ۲');
